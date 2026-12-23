@@ -1,0 +1,45 @@
+.demo {
+  --ink: #16243e;
+  --blue: #204cce;
+  --muted: #52647f;
+  --line: #dce3ee;
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.demo .wrap {max-width: 1220px}
+.demo header {background: white}
+.demo .bar {gap: 20px; flex-wrap: wrap}
+.demo .brand {font-size: 18px; white-space: nowrap}
+.demo nav {display: flex; align-self: stretch; gap: 24px; margin-right: auto}
+.demo nav a {display: flex; align-items: center; color: var(--muted); padding: 10px 2px;
+  text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent}
+.demo nav a:hover,.demo nav [aria-current] {color: var(--blue); border-color: var(--blue)}
+.demo .bar-actions a {text-decoration: none; font-weight: 600; margin-right: 8px}
+.demo .bar-actions a:hover {text-decoration: underline}
+.demo #save {background: var(--blue); border-color: var(--blue)}
+.demo #save:hover {background: #193b9b}
+.demo .intro p {font-size: 15px; margin-top: 7px}
+.demo .server-actions {flex-wrap: wrap}
+.demo #serverArea {background: #f4f7fe; border-color: #d7e1f5}
+.demo .server small {display: none}
+.demo .server input {padding: 10px 12px; font-size: 17px}
+.demo #example {color: var(--blue)}
+.demo footer a {margin-inline: 3px}
+@media (max-width: 900px) {
+  .demo .bar {gap: 5px; padding: 10px 0 0}
+  .demo nav {order: 3; width: 100%}
+  .demo .bar-actions {flex-wrap: wrap}
+}
+@media (max-width: 580px) {
+  .demo .brand {font-size: 16px}
+  .demo .bar-actions {display: contents}
+  .demo .bar-actions a {font-size: 13px; margin: 0}
+  .demo nav {width: auto; gap: 12px}
+  .demo #save,.demo #print {order: 4; font-size: 12px; padding-inline: 7px}
+  .demo .server-actions > * {font-size: 13px; padding-inline: 8px}
+  .demo .filters {display: flex}
+  .demo .filters .search {min-width: 100%}
+  .demo #filter {max-width: 100%}
+  .demo .metric span {font-size: 12px}
+}

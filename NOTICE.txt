@@ -1,0 +1,55 @@
+오프라인 오픈소스 점검기 1.5
+이 파일을 기준 자료와 함께 보관하세요.
+
+• web-ui, online-update, source 배포 ZIP에는 Python 실행 환경이 포함되지 않습니다.
+  기존 runtime 폴더가 있는 Windows x64 작업본은 Python Software Foundation의 Windows embeddable package 3.14.11을 사용합니다.
+  https://www.python.org/downloads/release/python-31411/
+  원본 SHA-256  52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964
+  원본의 일부 런타임 파일만 포함하며 python314._pth에 프로그램 폴더를 추가했습니다.
+  Python과 포함 라이브러리의 고지는 runtime/LICENSE.txt에 있습니다.
+
+• GitHub Advisory Database, GitHub, Inc. and contributors
+  https://github.com/github/advisory-database
+  CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+  검토된 권고와 패키지·영향 버전을 확인한 미검토 공지를 구분합니다.
+  패키지 키와 영향 구간을 정규화하고 중복 공지를 묶었습니다.
+  일부 v3 벡터는 FIRST 산식으로 기본 점수를 계산했습니다. 설명과 확인 지침은 별도로 작성했습니다.
+  https://www.first.org/cvss/v3.1/specification-document
+
+• NIST National Vulnerability Database (NVD)
+  https://nvd.nist.gov/vuln/data-feeds
+  This product uses data from the NVD but is not endorsed or certified by the NVD.
+  공개 JSON 2.0 자료에서 패키지와 버전, 점수, 약점 유형 정보를 발췌했습니다.
+
+• CVE List 및 CWE
+  https://github.com/CVEProject/cvelistV5
+  https://www.cve.org/Legal/TermsOfUse
+  https://cwe.mitre.org/about/termsofuse.html
+  CVE® 및 CWE™는 MITRE의 표장입니다. 제품별 영향 범위에 CVE ID와 일부 점수,
+  약점 번호를 연결했습니다. 한국어 표기는 점검 편의를 위해 요약한 것입니다.
+
+• endoflife.date contributors, Copyright 2020. MIT License.
+  https://github.com/endoflife-date/endoflife.date
+  지원 종료일과 최신 유지보수 버전 정보를 추출했습니다. LICENSE-endoflife.txt 참조.
+
+• 제품별 공지 및 배포 기준
+  https://tomcat.apache.org/security.html
+  https://github.com/redis/redis/security/advisories
+  https://github.com/redis/redis/releases
+  https://redis.io/legal/licenses/
+  https://openjdk.org/groups/vulnerability/advisories/
+  https://www.oracle.com/security-alerts/
+  https://github.com/eGovFramework/egovframe-runtime/releases
+  https://maven.egovframe.go.kr/maven/
+  https://repo.maven.apache.org/maven2/
+  https://maven-central.storage-download.googleapis.com/maven2/
+  기준 DB와 audit/class_index.json에는 Maven Central 공개 JAR에서 추출한
+  대표 클래스 경로 또는 패키지별 클래스 수, 크기와 SHA-256 비교값을 수록합니다.
+  원본 클래스와 JAR은 배포하지 않습니다.
+  https://code.jquery.com/
+  https://docs.sheetjs.com/docs/installation/standalone/
+  패키지 정보는 Maven Central, npm, PyPI, NuGet, Go proxy, crates.io, Packagist,
+  RubyGems 등 공개 배포처를 참조합니다. 개별 근거 주소는 JSON과 HTML에 포함됩니다.
+
+자료 수집일, 공개 공지의 범위, 배포 채널에 따라 결과가 달라질 수 있습니다.
+이 도구와 한국어 요약은 원 배포처가 보증하거나 인증한 결과가 아닙니다.

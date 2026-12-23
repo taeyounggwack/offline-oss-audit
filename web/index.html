@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>오픈소스 점검기</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/libraries.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="appbar">
+  <div class="shell upper">
+    <a href="#scan" class="brand"><img src="/mark.svg" alt="" width="35" height="35">오픈소스 점검기</a>
+    <nav aria-label="점검 메뉴">
+      <a href="#scan" data-tab="scan" aria-current="page"><i data-i="scan"></i>프로젝트 검사</a>
+      <a href="#servers" data-tab="servers"><i data-i="server"></i>서버 버전</a>
+      <a href="#libraries" data-tab="libraries"><i data-i="cube"></i>라이브러리</a>
+      <a href="#history" data-tab="history"><i data-i="clock"></i>검사 기록</a>
+      <a href="#database" data-tab="database"><i data-i="database"></i>DB 업데이트</a>
+    </nav>
+    <div class="tools"><span id="live"><b></b>연결 중</span><button class="power" id="power" title="로컬 서버 종료" aria-label="로컬 서버 종료"><i data-i="power"></i><span>종료</span></button></div>
+  </div>
+</header>
+<div id="alerts" class="shell" role="status"></div>
+<main class="shell" id="main">
+  <noscript>이 로컬 화면에는 JavaScript가 필요합니다. 사용할 수 없다면 check.cmd로 검사하세요.</noscript>
+  <section id="page-scan" class="page">
+    <div class="heading"><h1>프로젝트 검사</h1><a href="#database" class="date-link"><i data-i="database"></i>기준 DB <strong class="stamp">확인 중</strong><i data-i="right"></i></a></div>
+    <form id="projectForm" class="paper target">
+      <div class="target-inner">
+        <label for="path" class="label">프로젝트 폴더</label>
+        <div class="launch-row">
+          <div class="folder-box">
+            <i data-i="folder"></i>
+            <input id="path" name="path" placeholder="경로를 입력하거나 폴더를 선택하세요" spellcheck="false" autocomplete="off" aria-describedby="pathHint" required>
+            <button id="pick" class="small" type="button" aria-haspopup="dialog">폴더 선택</button>
+          </div>
+          <button type="submit" class="primary large" id="start"><i data-i="scan"></i>검사 시작</button>
+        </div>
+        <div id="pathHint" class="sub">프로젝트 파일과 배포 파일을 읽어 버전, 라이선스, 보안 공지를 대조합니다.</div>
+        <div class="options">
+          <label class="check"><input type="checkbox" id="artifacts" checked>빌드 결과 포함</label>
+          <label class="check" title="구성요소와 서버 후보를 확인하고 버전을 입력한 후 대조합니다."><input type="checkbox" id="review">목록 먼저 확인</label>
+          <button type="button" class="link" aria-expanded="false" aria-controls="manualBox" id="toggleInputs"><i data-i="plus"></i>서버 버전 입력</button>
+        </div>
+      </div>
+      <img class="art" src="/project.svg" alt="">
+      <div id="manualBox" hidden>
+        <div class="strip"><span>알고 있는 운영 버전만 입력하세요.</span><div id="projectControls" class="cluster"></div></div>
+        <div class="fields" id="projectFields"></div>
+      </div>
+      <div id="projectError" class="warn inline" role="alert" hidden></div>
+    </form>
+    <section id="jobBox" hidden aria-label="검사 진행 상황"></section>
+    <section id="recent">
+      <div class="section-title"><h2>최근 검사</h2><a href="#history" class="more">전체 기록<i data-i="right"></i></a></div>
+      <div id="recentTable" class="paper table"></div>
+    </section>
+  </section>
+  <section id="page-servers" class="page" hidden>
+    <div class="heading"><h1>서버 버전 검사</h1><a href="#database" class="date-link"><i data-i="database"></i>기준 DB <strong class="stamp"></strong><i data-i="right"></i></a></div>
+    <div class="paper block">
+      <div class="spread"><div><h2>운영 서버</h2><p>실제 버전을 입력하면 바로 검사합니다. 서버에 접속하지 않습니다.</p></div>
+      <div id="serverControls" class="cluster"></div></div>
+      <div id="serverFields" class="server-list"></div>
+      <div class="footrow"><span id="serverHelp">Redis와 Tomcat은 패치 번호까지 입력하세요.</span><button class="primary" id="makeReport"><i data-i="file"></i>보고서 만들기</button></div>
+    </div>
+    <p class="tip"><i data-i="info"></i>Redis와 Tomcat은 공식 공지, Java와 Oracle Database, MySQL은 수록된 공급사 공지 범위를 대조합니다. 나머지 서버는 주로 버전과 지원 종료일을 확인합니다.</p>
+    <div id="serverJob"></div>
+  </section>
+  <section id="page-libraries" class="page" hidden>
+    <div class="heading"><h1>라이브러리 조회</h1><a href="#database" class="date-link"><i data-i="database"></i>기준 DB <strong class="stamp"></strong><i data-i="right"></i></a></div>
+    <div class="paper block">
+      <div id="libraryFields"></div>
+      <div class="footrow">
+        <button type="button" id="addLibrary" class="link"><i data-i="plus"></i>라이브러리 추가</button>
+        <button type="button" id="libraryReport" class="primary" disabled><i data-i="file"></i>보고서 만들기</button>
+      </div>
+    </div>
+    <p class="tip"><i data-i="info"></i>이름으로 조회하면 해당 라이브러리만 검사합니다. JAR 파일을 선택하거나 끌어 놓으면 내부 JAR과 합쳐진 클래스도 검사합니다.</p>
+    <div id="libraryJob"></div>
+  </section>
+  <section id="page-history" class="page" hidden>
+    <div class="heading"><h1>검사 기록 <span id="historyCount"></span></h1><button class="secondary" data-open="reports" data-native><i data-i="folder"></i>결과 폴더 열기</button></div>
+    <div class="toolbar">
+      <label class="searchbox"><i data-i="search"></i><input type="search" id="historyQuery" aria-label="검사 기록 검색" placeholder="프로젝트명 또는 날짜 검색"></label>
+      <button class="secondary" id="refresh"><i data-i="refresh"></i>새로고침</button>
+    </div>
+    <div id="historyTable" class="paper table"></div>
+    <p class="tip"><i data-i="info"></i>기록마다 검사 당시의 기준 DB를 사용합니다. 새 DB를 반영하려면 프로젝트를 다시 검사하세요.</p>
+  </section>
+  <section id="page-database" class="page" hidden>
+    <div class="heading"><h1>DB 업데이트</h1><button class="secondary" data-open="catalogs" data-native><i data-i="folder"></i>DB 폴더 열기</button></div>
+    <div class="paper block current">
+      <div class="spread"><h2>사용 중인 기준 DB</h2><button id="export" class="link"><i data-i="download"></i>현재 DB 내보내기</button></div>
+      <div id="dbSummary"></div>
+    </div>
+    <div class="db-grid">
+      <div class="paper block import">
+        <h2>새 DB 가져오기</h2>
+        <p>인터넷 PC에서 생성한 ZIP을 압축 그대로 선택하세요.</p>
+        <button type="button" id="drop">
+          <i data-i="upload"></i><strong>ZIP 파일 선택</strong>
+          <span>catalog-날짜.zip을 여기로 끌어 놓아도 됩니다.</span>
+        </button>
+        <label for="checksum" class="checkLabel">SHA-256 대조 <span>선택 사항</span></label>
+        <input id="checksum" placeholder=".sha256 파일에 적힌 값" autocomplete="off" spellcheck="false">
+        <input type="file" accept=".zip,.sha256" id="zip" hidden multiple>
+        <div id="dbError" role="alert" hidden class="warn inline"></div>
+        <div id="preview" aria-live="polite"></div>
+      </div>
+      <div class="paper block steps">
+        <h2>폐쇄망 DB 갱신 방법</h2>
+        <ol>
+          <li><strong>인터넷 PC에서 기준 자료 수집</strong><p>Python 3.11 이상이 설치된 PC에서 <code>online-update-날짜.zip</code>을 풀고 <code>update.cmd</code>를 실행하세요.</p></li>
+          <li><strong>폐쇄망으로 파일 반입</strong><p>생성된 <code>catalog-날짜.zip</code>과 <code>.sha256</code>을 승인된 절차에 따라 옮기세요.</p></li>
+          <li><strong>기준일과 클래스 색인 범위를 확인한 뒤 적용</strong><p>조회 중인 JAR도 새 DB로 다시 검사합니다. 이전 DB와 검사 기록은 그대로 남습니다.</p></li>
+        </ol>
+        <p>대표 클래스 경로로 라이브러리를 찾고 클래스 해시로 버전을 추정합니다. 기본 식별 규칙은 항상 적용하며, DB에 클래스 색인이 없으면 검사기의 기본 색인을 사용합니다.</p>
+        <details><summary>압축을 직접 풀어 넣는 방법</summary>
+          <p>DB 폴더 안에 <code>YYYY-MM-DD</code> 또는 <code>YYYY-MM-DD_HHMMSS</code> 폴더를 만들고 같은 시점의 세 파일을 넣으세요. 자동 선택 모드에서는 다음 검사 때 검증된 최근 폴더를 읽습니다.</p>
+          <dl><dt>advisories.json.gz</dt><dd>보안 공지, 영향 범위, 수정 버전, CWE와 심각도</dd><dt>versions.json</dt><dd>배포 버전, 라이선스, 기준일, 공지 파일의 해시, 대표 클래스 경로와 버전별 해시</dd><dt>manual.json</dt><dd>직접 추가한 제품과 공지</dd></dl>
+        </details>
+      </div>
+    </div>
+    <div class="section-title"><h2>보관된 DB</h2><button class="link" id="reloadDB"><i data-i="refresh"></i>폴더 다시 읽기</button></div>
+    <div class="paper block" id="dbHistory"></div>
+    <p class="tip"><i data-i="info"></i>파일 검증은 전송 오류를 확인합니다. 출처가 확인된 자료만 가져오세요. 기준일 이후의 공지는 자동으로 포함되지 않습니다.</p>
+  </section>
+  <footer><span><i data-i="shield"></i>검사 자료와 결과는 이 PC에 저장됩니다.</span><span id="version"></span></footer>
+</main>
+<dialog id="confirm"><form method="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div class="cluster"><button value="no" class="secondary" autofocus>취소</button><button value="yes" class="primary" id="dialogYes">적용</button></div></form></dialog>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <div class="spread"><h2 id="pickerTitle">프로젝트 폴더 선택</h2><button class="icon-btn" id="closePicker" aria-label="닫기"><i data-i="close"></i></button></div>
+  <form id="folderNav" class="cluster">
+    <button class="secondary small" id="goUp" type="button" aria-label="상위 폴더" title="상위 폴더"><i data-i="left"></i></button>
+    <input aria-label="현재 폴더 경로" id="atPath" autocomplete="off" placeholder="내 PC" spellcheck="false">
+    <button class="secondary small">이동</button>
+  </form>
+  <div class="spread"><div id="roots" class="cluster"></div><input type="search" id="searchFolders" aria-label="하위 폴더 검색" placeholder="하위 폴더 검색" autocomplete="off"></div>
+  <div id="pickerError" role="alert" class="warn inline" hidden></div>
+  <div id="folders" aria-live="polite"></div>
+  <div class="footrow"><span id="folderHelp"></span><div class="cluster"><button class="secondary" id="backPicker">취소</button><button class="primary" id="chooseFolder" disabled>이 폴더 선택</button></div></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<section id="offline" class="shell" hidden><div class="paper block"><img src="/mark.svg" alt="" width="48"><h1 id="endTitle">로컬 서버를 종료했습니다.</h1><p id="endMessage">이 창을 닫아도 됩니다. 다시 사용하려면 start-web.cmd를 실행하세요.</p></div></section>
+</body>
+</html>

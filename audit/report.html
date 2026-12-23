@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title><!--TITLE--> · 오픈소스 점검 보고서</title>
+<style>/*INLINE_STYLE*/</style>
+</head>
+<body>
+<noscript>이 보고서의 표와 로컬 버전 대조 기능은 JavaScript가 필요합니다. 사용할 수 없다면 함께 저장된 results.json을 확인하세요.</noscript>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M4 2h12l6 6v16H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 2v7h7M8 15l3 3 7-7" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></svg>오픈소스 점검 보고서</div>
+  <div class="bar-actions no-print">
+    <button id="save" title="현재 입력한 서버 버전을 포함하여 HTML 파일 저장">보고서 저장</button>
+    <button id="print"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h2"/></svg>인쇄</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="title"></h1><p id="info"></p></div>
+    <div class="dates" id="dates"></div>
+  </div>
+  <div id="warnings"></div>
+  <section aria-label="점검 요약" id="summary"></section>
+  <div class="disclaimer" id="context"></div>
+  <div id="differences"></div>
+  <section id="serverArea" aria-labelledby="serverTitle">
+    <div class="section-top">
+      <div><h2 id="serverTitle">운영 서버 버전 확인</h2>
+      <p id="serverHelp">실제 서버 버전을 입력하면 이 파일 안에서 바로 대조합니다. 비워 둔 항목은 집계에서 제외됩니다.</p></div>
+      <div class="server-actions no-print">
+        <select aria-label="서버 종류 추가" id="addProduct"><option value="">＋ 서버 추가</option></select>
+        <button id="saveServers" title="다음 검사에서 --servers 옵션으로 사용할 파일">입력값 저장</button>
+      </div>
+    </div>
+    <div id="serverInputs"></div>
+    <p id="saveNote" class="no-print" role="status"></p>
+  </section>
+  <section id="detailArea">
+    <div class="section-top">
+      <h2>항목별 결과 <span class="muted" id="count" aria-live="polite"></span></h2>
+      <div class="filters no-print">
+        <select id="category" aria-label="검사 구분"><option value="">모든 구분</option></select>
+        <select id="filter" aria-label="판정 조건">
+          <option value="">모든 판정</option><option value="risk">보안 공지 일치</option><option value="high">높음 이상</option>
+          <option value="dependency">하위 의존성 공지</option><option value="uncovered">보안 자료 미수록</option>
+          <option value="embedded">JAR 내부 라이브러리</option>
+          <option value="patch">보안 수정 발표</option><option value="eol">지원 종료</option>
+          <option value="unknown">확인 필요</option><option value="missing">버전 미확인</option><option value="license">라이선스 미확인</option>
+          <option value="multiple">여러 버전 발견</option><option value="unlisted">배포 이력 미확인</option>
+          <option value="new">업데이트 있음</option><option value="current">최신 일치</option>
+        </select>
+        <label class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8.4" cy="8.4" r="5.7"/><path d="m13 13 5 5"/></svg>
+          <input id="query" type="search" placeholder="이름, CVE, CWE, 경로 검색" aria-label="결과 검색"></label>
+        <button id="reset">초기화</button>
+      </div>
+    </div>
+    <div class="table-note"><span>항목을 펼치면 근거 파일, 의존 경로, 공지 범위와 수정 버전을 볼 수 있습니다.</span><button id="expand" class="text-btn no-print">모두 펼치기</button></div>
+    <table id="grid">
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"></colgroup>
+      <thead><tr><th scope="col">검사 구분</th><th scope="col">구성요소 / 출처</th><th scope="col">사용 버전</th><th scope="col">계열 최신</th><th scope="col">전체 최신</th><th scope="col">라이선스</th><th scope="col">보안 공지 / 상태</th></tr></thead>
+    </table>
+    <div id="empty" hidden>조건에 맞는 항목이 없습니다.</div>
+    <div id="pagination" class="no-print"></div>
+  </section>
+  <details id="method"><summary>점검 범위와 자료 출처</summary><div id="methodBody"></div></details>
+  <footer>이 보고서는 로컬 파일로 작동합니다. 원문 링크를 열 때만 외부 연결이 필요합니다.</footer>
+</main>
+<script id="data" type="application/json"><!--DATA--></script>
+<script>/*INLINE_CODE*/</script>
+</body>
+</html>

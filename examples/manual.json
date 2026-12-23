@@ -1,0 +1,26 @@
+{
+  "packages": {
+    "Maven:org.example:demo": {
+      "latest": "2.1.1",
+      "lines": { "1.2": "1.2.9", "2.1": "2.1.1" },
+      "license": "Apache-2.0",
+      "license_version": "2.1.1",
+      "url": "https://example.org/demo/releases",
+      "note": "형식 설명을 위한 가상 패키지입니다."
+    }
+  },
+  "advisories": {
+    "Maven:org.example:demo": [
+      {
+        "id": "DEMO-001",
+        "title": "형식 설명용 예시 공지",
+        "from": "1.2.0",
+        "fix": "1.2.9",
+        "score": 7.5,
+        "cvss": "3.1",
+        "cwes": ["CWE-20"],
+        "url": "https://example.org/demo/notices/001"
+      }
+    ]
+  }
+}

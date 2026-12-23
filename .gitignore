@@ -1,0 +1,25 @@
+# Local scan results, web sessions, and generated packages
+/reports/
+/.cache/
+/dist/
+/runtime/
+
+# Keep only the reviewed offline catalog bundled with the source.
+/catalogs/*
+!/catalogs/2026-12-22_174131/
+/catalogs/2026-12-22_174131/*
+!/catalogs/2026-12-22_174131/versions.json
+!/catalogs/2026-12-22_174131/advisories.json.gz
+!/catalogs/2026-12-22_174131/manual.json
+
+# Local development files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
