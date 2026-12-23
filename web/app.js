@@ -24,7 +24,7 @@ const icons={
 const icon=k=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 all('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const num=x=>Number(x||0).toLocaleString('ko-KR');
+const num=x=>Number(x||0).toLocaleString(document.documentElement.lang);
 const date=x=>esc(String(x||'').slice(0,10).replace(/-/g,'.'));
 const timed=x=>date(x)+' <span class="time">'+esc(String(x).slice(11,16))+'</span>';
 const finished=j=>!j||['done','failed','cancelled'].includes(j.phase);
@@ -99,7 +99,7 @@ function go(){
     if(a.dataset.tab===tab)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  document.title=$('page-'+tab).querySelector('h1').firstChild.textContent.trim()+' | 오픈소스 점검기';
+  document.title=$('page-'+tab).querySelector('h1').firstChild.textContent.trim()+' | Offline OSS Audit';
   window.scrollTo(0,0);
   if(!app||closed)return;
   if(tab==='history')refreshHistory().catch(e=>notify(e.message));
@@ -119,9 +119,9 @@ function reportTable(list,full=false){
   const filtered=full&&$('historyQuery').value.trim();
   if(!list.length)return '<div class="empty">'+icon(filtered?'search':'clock')+'<div><strong>'+
     (filtered?'검색 결과가 없습니다.':'첫 검사를 시작해 보세요.')+'</strong><p>'+
-    (filtered?'다른 프로젝트명이나 날짜로 검색하세요.':'검사가 끝나면 이곳에서 HTML 보고서를 다시 열 수 있습니다.')+'</p></div>'+
-    (full&&!filtered?'<a class="secondary" href="#scan">프로젝트 검사</a>':'')+'</div>';
-  return '<table class="reports"><thead><tr><th>프로젝트</th><th>검사 일시</th>'+
+    (filtered?'다른 검사 대상이나 날짜로 검색하세요.':'검사가 끝나면 이곳에서 HTML 보고서를 다시 열 수 있습니다.')+'</p></div>'+
+    (full&&!filtered?'<a class="secondary" href="#scan">폴더 검사</a>':'')+'</div>';
+  return '<table class="reports"><thead><tr><th>검사 대상</th><th>검사 일시</th>'+
     (full?'<th>기준 DB</th>':'')+'<th>구성요소</th><th>공지 일치</th><th>높음 이상</th><th>결과</th></tr></thead><tbody>'+
     list.map(r=>'<tr><th scope="row"><div class="project-name">'+icon(r.library_only?'cube':r.visited?'folder':'server')+
       '<span title="'+esc(r.folder)+'">'+esc(r.project)+'</span></div></th><td data-col="검사 일시">'+timed(r.time)+'</td>'+
@@ -560,7 +560,7 @@ $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');uploa
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>e.preventDefault());
 $('power').onclick=async()=>{
-  if(!await confirmAction('로컬 서버를 종료할까요?',finished(job)?'검사 기록은 이 PC에 보관됩니다. 다시 사용하려면 start-web.cmd를 실행하세요.':'진행 중인 검사가 중지됩니다. 완료한 검사 기록은 유지됩니다.','종료'))return;
+  if(!await confirmAction('로컬 서버를 종료할까요?',finished(job)?'검사 기록은 이 PC에 보관됩니다.':'진행 중인 검사가 중지됩니다. 완료한 검사 기록은 유지됩니다.','종료'))return;
   try{await request('quit',{})}catch(e){if(!closed)notify(e.message)}
   sessionStorage.removeItem('version.key');end();
 };
@@ -569,11 +569,15 @@ async function init(){
   try{
     $('start').disabled=true;
     app=await request('state');
+    window.auditLocale.setup(app.language,async language=>{
+      try{await request('language',{language});return true}
+      catch(e){notify(e.message);return false}
+    });
     $('version').textContent='오픈소스 점검기 v'+app.version;
     $('live').innerHTML='<b></b>로컬 실행 중';$('live').className='connected';
     all('[data-native]').forEach(el=>el.hidden=!app.native);
     libraryForm.init();dbUI();historyUI();fields('server');watch(app.job);
-    if(app.job&&!finished(app.job)&&jobTab(app.job)==='scan'&&tab==='servers')notify('프로젝트 검사에서 진행 상황을 확인하세요.');
+    if(app.job&&!finished(app.job)&&jobTab(app.job)==='scan'&&tab==='servers')notify('폴더 검사에서 진행 상황을 확인하세요.');
   }catch(e){
     if(!closed)end('로컬 서버에 연결할 수 없습니다.',e.message);
   }

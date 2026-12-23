@@ -115,7 +115,7 @@ def parse_args(argv):
     parser.add_argument('--redis',metavar='버전')
     parser.add_argument('--tomcat',metavar='버전')
     parser.add_argument('--servers',type=Path,metavar='JSON', help='운영 환경 버전 파일')
-    parser.add_argument('--server-form',action='store_true',help='프로젝트 정보 없이 서버 버전을 직접 확인할 HTML 만들기')
+    parser.add_argument('--server-form',action='store_true',help='폴더를 선택하지 않고 서버 버전을 직접 확인할 HTML 만들기')
     parser.add_argument('--catalog',metavar='날짜 또는 경로',help='생략하면 웹에서 지정한 자료 또는 검증된 최근 날짜를 사용')
     parser.add_argument('--out',type=Path,metavar='폴더',help='비어 있는 결과 폴더 지정')
     parser.add_argument('--ask',action='store_true',help='서버 사용 흔적을 찾으면 실제 운영 버전 입력 요청')
@@ -153,7 +153,7 @@ def main(argv=None):
     if not target and not values:
         output('오프라인 오픈소스 점검   |   경로를 붙여 넣거나 폴더를 이 창에 끌어 놓으세요.')
         output('서버만 검사하려면  redis 7.2.4  또는  redis 7.2.4 tomcat 10.1.46  형식으로 입력하세요.')
-        target = ask('프로젝트 경로 또는 서버 > ')
+        target = ask('폴더 경로 또는 서버 > ')
         if not target:
             raise ValueError('입력이 없습니다.')
         prompt = True
@@ -171,7 +171,7 @@ def main(argv=None):
 def report_identity(root,libraries,server_form=False):
     """Keep the job title, saved report and history folder consistent."""
     if root:
-        project = root.name or '프로젝트'
+        project = root.name or '폴더'
         return project,re.sub(r'[^\w.-]+','-',project)[:65]
     if libraries:
         first = libraries[0]
@@ -184,7 +184,7 @@ def execute(root,catalog,values,args,*,prompt=False,observer=None,log=output,lib
     """Shared scan pipeline. The desktop UI observes the same inventory, rows and report as the CLI."""
     output = log
     if libraries and (root or values or args.server_form):
-        raise ValueError('라이브러리 직접 검사는 프로젝트나 서버 검사와 따로 실행하세요.')
+        raise ValueError('라이브러리 직접 검사는 폴더 검사나 서버 검사와 따로 실행하세요.')
     project,slug = report_identity(root,libraries,args.server_form)
     target = project if libraries else (root or '운영 서버 직접 입력')
     output(f'\n기준일 {catalog.date}   |   인터넷 연결 없이 점검   |   {target}')

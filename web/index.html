@@ -7,6 +7,8 @@
   <title>오픈소스 점검기</title>
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/app.css">
+  <script src="/languages.js" defer></script>
+  <script src="/translate.js" defer></script>
   <script src="/libraries.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
@@ -15,23 +17,30 @@
   <div class="shell upper">
     <a href="#scan" class="brand"><img src="/mark.svg" alt="" width="35" height="35">오픈소스 점검기</a>
     <nav aria-label="점검 메뉴">
-      <a href="#scan" data-tab="scan" aria-current="page"><i data-i="scan"></i>프로젝트 검사</a>
+      <a href="#scan" data-tab="scan" aria-current="page"><i data-i="scan"></i>폴더 검사</a>
       <a href="#servers" data-tab="servers"><i data-i="server"></i>서버 버전</a>
       <a href="#libraries" data-tab="libraries"><i data-i="cube"></i>라이브러리</a>
       <a href="#history" data-tab="history"><i data-i="clock"></i>검사 기록</a>
       <a href="#database" data-tab="database"><i data-i="database"></i>DB 업데이트</a>
     </nav>
-    <div class="tools"><span id="live"><b></b>연결 중</span><button class="power" id="power" title="로컬 서버 종료" aria-label="로컬 서버 종료"><i data-i="power"></i><span>종료</span></button></div>
+    <div class="tools">
+      <label class="language" title="언어">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <select aria-label="언어" id="language"></select>
+      </label>
+      <span id="live"><b></b>연결 중</span>
+      <button class="power" id="power" title="로컬 서버 종료" aria-label="로컬 서버 종료"><i data-i="power"></i><span>종료</span></button>
+    </div>
   </div>
 </header>
 <div id="alerts" class="shell" role="status"></div>
 <main class="shell" id="main">
   <noscript>이 로컬 화면에는 JavaScript가 필요합니다. 사용할 수 없다면 check.cmd로 검사하세요.</noscript>
   <section id="page-scan" class="page">
-    <div class="heading"><h1>프로젝트 검사</h1><a href="#database" class="date-link"><i data-i="database"></i>기준 DB <strong class="stamp">확인 중</strong><i data-i="right"></i></a></div>
+    <div class="heading"><h1>폴더 검사</h1><a href="#database" class="date-link"><i data-i="database"></i>기준 DB <strong class="stamp">확인 중</strong><i data-i="right"></i></a></div>
     <form id="projectForm" class="paper target">
       <div class="target-inner">
-        <label for="path" class="label">프로젝트 폴더</label>
+        <label for="path" class="label">검사할 폴더</label>
         <div class="launch-row">
           <div class="folder-box">
             <i data-i="folder"></i>
@@ -40,7 +49,7 @@
           </div>
           <button type="submit" class="primary large" id="start"><i data-i="scan"></i>검사 시작</button>
         </div>
-        <div id="pathHint" class="sub">프로젝트 파일과 배포 파일을 읽어 버전, 라이선스, 보안 공지를 대조합니다.</div>
+        <div id="pathHint" class="sub">폴더 안의 설정 파일과 배포 파일을 읽어 버전, 라이선스, 보안 공지를 대조합니다.</div>
         <div class="options">
           <label class="check"><input type="checkbox" id="artifacts" checked>빌드 결과 포함</label>
           <label class="check" title="구성요소와 서버 후보를 확인하고 버전을 입력한 후 대조합니다."><input type="checkbox" id="review">목록 먼저 확인</label>
@@ -86,11 +95,11 @@
   <section id="page-history" class="page" hidden>
     <div class="heading"><h1>검사 기록 <span id="historyCount"></span></h1><button class="secondary" data-open="reports" data-native><i data-i="folder"></i>결과 폴더 열기</button></div>
     <div class="toolbar">
-      <label class="searchbox"><i data-i="search"></i><input type="search" id="historyQuery" aria-label="검사 기록 검색" placeholder="프로젝트명 또는 날짜 검색"></label>
+      <label class="searchbox"><i data-i="search"></i><input type="search" id="historyQuery" aria-label="검사 기록 검색" placeholder="검사 대상 또는 날짜 검색"></label>
       <button class="secondary" id="refresh"><i data-i="refresh"></i>새로고침</button>
     </div>
     <div id="historyTable" class="paper table"></div>
-    <p class="tip"><i data-i="info"></i>기록마다 검사 당시의 기준 DB를 사용합니다. 새 DB를 반영하려면 프로젝트를 다시 검사하세요.</p>
+    <p class="tip"><i data-i="info"></i>기록마다 검사 당시의 기준 DB를 사용합니다. 새 DB를 반영하려면 같은 대상을 다시 검사하세요.</p>
   </section>
   <section id="page-database" class="page" hidden>
     <div class="heading"><h1>DB 업데이트</h1><button class="secondary" data-open="catalogs" data-native><i data-i="folder"></i>DB 폴더 열기</button></div>
@@ -134,7 +143,7 @@
 </main>
 <dialog id="confirm"><form method="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div class="cluster"><button value="no" class="secondary" autofocus>취소</button><button value="yes" class="primary" id="dialogYes">적용</button></div></form></dialog>
 <dialog id="picker" aria-labelledby="pickerTitle">
-  <div class="spread"><h2 id="pickerTitle">프로젝트 폴더 선택</h2><button class="icon-btn" id="closePicker" aria-label="닫기"><i data-i="close"></i></button></div>
+  <div class="spread"><h2 id="pickerTitle">폴더 선택</h2><button class="icon-btn" id="closePicker" aria-label="닫기"><i data-i="close"></i></button></div>
   <form id="folderNav" class="cluster">
     <button class="secondary small" id="goUp" type="button" aria-label="상위 폴더" title="상위 폴더"><i data-i="left"></i></button>
     <input aria-label="현재 폴더 경로" id="atPath" autocomplete="off" placeholder="내 PC" spellcheck="false">

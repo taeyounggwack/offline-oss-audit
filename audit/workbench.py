@@ -41,7 +41,7 @@ def drives():
 
 def local_folder(raw,*,browse=False):
     if not isinstance(raw,str) or len(raw)>4096 or any(ord(c)<32 for c in raw):
-        raise ValueError('프로젝트 폴더의 전체 경로를 입력하세요.')
+        raise ValueError('검사할 폴더의 전체 경로를 입력하세요.')
     raw=raw.strip().strip('"').strip()
     if not raw or raw.replace('/','\\').startswith('\\\\') or not Path(raw).is_absolute():
         raise ValueError('이 PC의 로컬 폴더 전체 경로를 입력하세요.')
@@ -51,10 +51,10 @@ def local_folder(raw,*,browse=False):
     if os.name=='nt' and src.anchor.upper() not in {x.upper() for x in drives()}:
         raise ValueError('네트워크 드라이브를 제외한 이 PC의 로컬 폴더를 선택하세요.')
     if src==Path(src.anchor) and not browse:
-        raise ValueError('드라이브 전체 대신 프로젝트 폴더를 선택하세요.')
+        raise ValueError('드라이브 안에서 검사할 폴더를 선택하세요.')
     for part in (*reversed(src.parents),src):
         if is_link(part):
-            raise ValueError('바로가기 대신 실제 프로젝트 폴더를 선택하세요.')
+            raise ValueError('바로가기 대신 실제 폴더를 선택하세요.')
     root=src.resolve()
     if (root==Path(root.anchor) and not browse) or not root.is_dir():
         raise ValueError('폴더가 없거나 열 수 없습니다. 경로와 읽기 권한을 확인하세요.')
@@ -313,7 +313,7 @@ class Workbench:
             catalog=None
             if 'libraries' in data:
                 if set(data)-{'libraries','jar_warnings'}:
-                    raise ValueError('라이브러리 직접 검사는 프로젝트나 서버 검사와 따로 실행하세요.')
+                    raise ValueError('라이브러리 직접 검사는 폴더 검사나 서버 검사와 따로 실행하세요.')
                 warnings=data.get('jar_warnings',[])
                 if not isinstance(warnings,list) or len(warnings)>240 or any(not isinstance(w,str) or len(w)>500 for w in warnings):
                     raise ValueError('JAR 검사 경고 정보가 올바르지 않습니다.')

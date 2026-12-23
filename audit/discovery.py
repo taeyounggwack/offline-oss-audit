@@ -101,5 +101,5 @@ def discover(root,catalog,source_only=False,heartbeat=None):
                             for src in inv.manifests if src.endswith('pom.xml') for a in inv.archives):
         inv.warn('현재 POM보다 오래된 배포 파일이 있습니다. 최신 빌드와 일치하는지 확인하세요.')
     if not inv.items:
-        inv.warn('지원하는 구성요소를 찾지 못했습니다. 프로젝트 루트 또는 SBOM 파일을 확인하세요.')
+        inv.warn('지원하는 구성요소를 찾지 못했습니다. 선택한 폴더 또는 SBOM 파일을 확인하세요.')
     return inv

@@ -38,6 +38,24 @@ nav a[aria-current],nav a:hover,.more:hover,.date-link:hover,.power:hover{color:
 nav a[aria-current]{font-weight:730}
 nav a[aria-current]::after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:var(--blue)}
 .tools{margin-left:auto;font-size:13px;color:var(--soft);white-space:nowrap}
+.language{position:relative;display:flex;padding:8px;margin-inline-end:9px;color:var(--soft);border-radius:7px}
+.language:hover,.language:focus-within{background:var(--bluewash);color:var(--blue)}
+.language select{position:absolute;inset:0;opacity:0;width:100%;min-height:0}
+html:not(:lang(ko)){letter-spacing:normal;word-break:normal}
+html:not(:lang(ko)) nav{gap:15px;overflow-x:auto;min-width:0}
+html:not(:lang(ko)) .upper{column-gap:18px}
+html:not(:lang(ko)) .options{flex-wrap:wrap;row-gap:8px}
+html:not(:lang(ko)) :is(.cluster,.spread,.footrow,.heading){flex-wrap:wrap;gap:10px}
+html:not(:lang(ko)) :is(.secondary,.primary){white-space:normal}
+html[dir=rtl] .tools{margin:0 auto 0 0}
+html[dir=rtl] .art{left:2%;right:auto}
+html[dir=rtl] :is(.power,#live){padding-inline:9px;border:none}
+html[dir=rtl] :is(#path,#atPath,#checksum,.stamp,code){direction:ltr}
+@media(max-width:580px){
+  .language{padding:4px;margin-inline-end:4px}
+  .tools #live{font-size:0;gap:0}
+  html:not(:lang(ko)) nav{gap:15px;justify-content:start}
+}
 #live{gap:8px;padding-right:18px;border-right:1px solid var(--line);line-height:17px}
 #live b,.danger-num b{width:7px;height:7px;background:#94a1b5;border-radius:50%}
 #live.connected b{background:#09a479;box-shadow:0 0 0 3px #e1f7ef}

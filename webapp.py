@@ -18,6 +18,7 @@ import secrets
 import socket
 from socketserver import TCPServer
 import threading
+from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit, quote, unquote
 
 from audit import __version__
@@ -29,6 +30,8 @@ from audit.workbench import Workbench, directories
 
 HOST='127.0.0.1'
 ASSETS={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),
+        '/languages.js':('languages.js','text/javascript; charset=utf-8'),
+        '/translate.js':('translate.js','text/javascript; charset=utf-8'),
         '/libraries.js':('libraries.js','text/javascript; charset=utf-8'),
         '/app.css':('app.css','text/css; charset=utf-8'),'/mark.svg':('mark.svg','image/svg+xml'),
         '/project.svg':('project.svg','image/svg+xml')}
@@ -40,6 +43,29 @@ REPORT_CSP=("default-src 'none'; connect-src 'none'; script-src 'unsafe-inline';
 
 
 OPEN_TARGETS=set()
+LANGUAGES=frozenset('ko en es ja zh-CN zh-TW pl hi ru ar fa pt-BR pt-PT fr th tr id it bn-BD'.split())
+
+
+def saved_language(home):
+    file=home/'.language'
+    try:
+        if file.is_file() and not file.is_symlink() and file.stat().st_size<=16:
+            value=file.read_text('ascii').strip()
+            if value in LANGUAGES:
+                return value
+    except (OSError,UnicodeError):
+        pass
+    return 'ko'
+
+
+def translated_report(raw,language):
+    if language=='ko' or language not in LANGUAGES:
+        return raw
+    # Inline trusted UI resources only. Exported reports work without a network.
+    scripts=b'\n'.join((APP/'web'/name).read_bytes() for name in ('languages.js','translate.js'))
+    script=b'<script>'+scripts+b'\n</script>\n'
+    raw=raw.replace(b'<html lang="ko">',b'<html lang="'+language.encode('ascii')+b'">',1)
+    return raw.replace(b'</head>',script+b'</head>',1)
 
 
 def guard(event,args):
@@ -105,8 +131,11 @@ class LocalServer(ThreadingHTTPServer):
         TCPServer.server_bind(self)
         self.server_name,self.server_port=self.server_address[:2]
 
-    def __init__(self,home,instance=None):
+    def __init__(self,home,instance=None,*,open_folder=None):
         self.work=Workbench(home)
+        self.language=saved_language(self.work.home)
+        self.desktop=open_folder is not None
+        self.open_folder=open_folder if open_folder is not None else getattr(os,'startfile',None)
         self.instance=instance
         self.connected=threading.Event()
         self.token=secrets.token_urlsafe(32)
@@ -212,14 +241,16 @@ class Handler(BaseHTTPRequestHandler):
             file=work.history.file(tag,name)
             html=name=='report.html'
             attachment='' if html and 'download' not in query else (file.parent.name+'.html' if html else name)
-            return self.send_bytes(200,file.read_bytes(),'text/html; charset=utf-8' if html else 'application/json',
+            raw=file.read_bytes()
+            return self.send_bytes(200,translated_report(raw,srv.language) if html else raw,'text/html; charset=utf-8' if html else 'application/json',
                                    attachment,report=True)
         token=self.headers.get('X-Local-Token','')
         if not token.isascii() or not secrets.compare_digest(token,srv.token) or (post and self.headers.get_all('Origin')!=[srv.origin]):
             return self.reply({'error':'start-web.cmd를 다시 열어 이 화면에 연결하세요.'},403)
         if not post:
             if path=='/api/state':
-                self.reply({**work.state(),'version':__version__,'native':hasattr(os,'startfile')})
+                self.reply({**work.state(),'version':__version__,'native':bool(srv.open_folder),
+                            'desktop':srv.desktop,'language':srv.language})
                 if srv.instance and not srv.connected.is_set():
                     srv.connected.set()
                     print('브라우저에서 점검 화면에 연결했습니다.',flush=True)
@@ -259,6 +290,16 @@ class Handler(BaseHTTPRequestHandler):
         data=json.loads(raw)
         if not isinstance(data,dict):
             raise ValueError('올바르지 않은 요청입니다.')
+        if path=='/api/language':
+            value=data.get('language')
+            if not isinstance(value,str) or value not in LANGUAGES:
+                raise ValueError('지원하지 않는 언어입니다.')
+            with work.lock, TemporaryDirectory(dir=work.home,prefix='.language-') as tmp:
+                pending=Path(tmp)/'language'
+                pending.write_text(value,'ascii')
+                os.replace(pending,work.home/'.language')
+                srv.language=value
+            return self.reply({'language':value})
         if path=='/api/scan':
             return self.reply(work.start(data))
         if path=='/api/verify':
@@ -286,11 +327,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(work.library.select(data['name']))
         if path=='/api/directories':
             return self.reply(directories(data.get('path','')))
-        if path=='/api/open' and hasattr(os,'startfile'):
+        if path=='/api/open' and srv.open_folder:
             name=data.get('folder')
             if name not in ('catalogs','reports'):
                 raise ValueError('해당 폴더를 열 수 없습니다.')
-            os.startfile(str(work.home/name))
+            folder=work.home/name
+            if folder.resolve()!=folder or not folder.is_dir():
+                raise ValueError('해당 폴더를 열 수 없습니다.')
+            srv.open_folder(str(folder))
             return self.reply({'ok':True})
         if path=='/api/quit':
             self.reply({'ok':True})

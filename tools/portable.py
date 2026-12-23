@@ -89,7 +89,7 @@ def package(target=None, *, windows_runtime=None):
         'catalog':data+credits,
         'online-update':updater+[ROOT/'audit'/f for f in ('__init__.py','versions.py','catalog.py','java.py',
              'maven_deps.py','fingerprints.py','class_signatures.py')]+docs,
-        'source':core+data+updater+[ROOT/'tools/portable.py',ROOT/'tools/update.cmd']+tests,
+        'source':core+data+updater+[ROOT/'tools/portable.py',ROOT/'tools/update.cmd',ROOT/'desktop.py']+tests,
     }
     for name,files in packs.items():
         dest=target/f'{name}-{stamp}.zip'
