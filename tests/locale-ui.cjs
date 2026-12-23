@@ -14,7 +14,7 @@ const screens = {
   scan: '폴더 검사', servers: '서버 버전 검사', libraries: '라이브러리 조회',
   history: '검사 기록', database: 'DB 업데이트'
 };
-const widths = [1280, 768, 390, 320];
+const widths = [1280, 1120, 992, 870, 850, 768, 690, 540, 390, 320];
 const name = '예제 프로젝트';
 const failures = [];
 
@@ -122,6 +122,8 @@ async function exercise(browser, url, home, project) {
     const link = await page.locator('#jobBox a.primary').getAttribute('href');
     await report.goto(new URL(link, origin).href);
     await checkReport(report, code, labels);
+    await report.locator('#grid .name').first().click();
+    await report.locator('#grid .detail:visible').first().waitFor();
     for (const width of widths) {
       const size = {width, height: 840};
       await Promise.all([page.setViewportSize(size), report.setViewportSize(size)]);
@@ -154,7 +156,8 @@ async function exercise(browser, url, home, project) {
 }
 
 async function run() {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'oss-locale-'));
+  const tmp = fs.realpathSync(os.tmpdir());
+  const home = fs.mkdtempSync(path.join(tmp, 'oss-locale-'));
   let browser, child;
   try {
     const project = prepare(home);
@@ -177,7 +180,8 @@ async function run() {
       child.kill();
       await exited;
     }
-    fs.rmSync(home, {recursive: true, force: true});
+    assert.equal(path.dirname(fs.realpathSync(home)), tmp);
+    fs.rmSync(home, {recursive: true, force: true, maxRetries: 3});
   }
 }
 

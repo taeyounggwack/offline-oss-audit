@@ -5,12 +5,15 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from audit.catalog import Catalog
 from audit.discovery import discover
 from audit.fingerprints import compile_index, detect_fingerprints, merge_index, validate_index
 from audit.library_lookup import lookup_jar
+from audit.jar_lookup import ArchiveScan
+from audit.model import Inventory
 
 
 MODULE = 'org.example:codec'
@@ -41,6 +44,42 @@ def detect(index, files, read=None):
 
 
 class DynamicIndexes(unittest.TestCase):
+    def test_nested_class_limits_are_local_and_preserve_later_metadata(self):
+        catalog = copy(Catalog())
+        catalog.class_index = compile_index({MODULE: module()})
+        size = sum(map(len, FILES.values()))
+        war = jar({'WEB-INF/lib/one.jar': jar(FILES), 'WEB-INF/lib/two.jar': jar(FILES),
+                   'WEB-INF/lib/spring-aop.jar': jar({
+                       'META-INF/maven/org.springframework/spring-aop/pom.properties':
+                           'groupId=org.springframework\nartifactId=spring-aop\nversion=6.2.11\n',
+                       'LICENSE': 'MIT License\n'})})
+        for total,expected in [(size*2,2),(size,1)]:
+            with self.subTest(total=total), patch('audit.jar_lookup.MAX_CLASS_BYTES',size), \
+                    patch('audit.jar_lookup.MAX_TREE_CLASS_BYTES',total), ZipFile(BytesIO(war)) as archive:
+                scan=ArchiveScan(Inventory(catalog))
+                scan.scan(archive,'app.war','app.war')
+                self.assertEqual(sum(r['version']=='1.2.3' for r in scan.rows),expected)
+                last=scan.rows[-1]
+                self.assertEqual((last['key'],last['version'],last['license']),
+                                 ('Maven:org.springframework:spring-aop','6.2.11','MIT'))
+                self.assertEqual(scan.classes_left,0)
+                self.assertEqual(len(scan.warnings),2-expected)
+
+    def test_versioned_pom_does_not_mask_a_second_module_or_its_sibling(self):
+        catalog = copy(Catalog())
+        other='org/example/other/'
+        nested={name.replace(ROOT,other):data for name,data in FILES.items()}
+        catalog.class_index=compile_index({MODULE: module(), 'org.example:other':module(nested,other)})
+        first={**FILES,**nested,'META-INF/maven/org.example/codec/pom.properties':
+               'groupId=org.example\nartifactId=codec\nversion=2.0\n'}
+        war=jar({'codec.jar':jar(first),'another.jar':jar(FILES)})
+        with patch('audit.jar_lookup.MAX_CLASS_BYTES',sum(map(len,FILES.values()))), ZipFile(BytesIO(war)) as archive:
+            scan=ArchiveScan(Inventory(catalog))
+            scan.scan(archive,'app.war','app.war')
+        self.assertFalse(scan.warnings)
+        self.assertEqual({(r['key'],r['version']) for r in scan.rows if r['key']},
+                         {('Maven:'+MODULE,'2.0'), ('Maven:'+MODULE,'1.2.3'),('Maven:org.example:other','1.2.3')})
+
     def test_validate_structure_and_paths(self):
         item = module()
         validate_index({MODULE: item})

@@ -22,6 +22,8 @@ READ_ERRORS = ARCHIVE_ERRORS + (zlib.error, struct.error, KeyError)
 MAX_DEPTH = 4
 MAX_ENTRIES = 100000
 MAX_METADATA = 64*1024*1024
+MAX_CLASS_BYTES = 64*1024*1024
+MAX_TREE_CLASS_BYTES = 512*1024*1024
 MAX_DIRECT = 512
 
 
@@ -211,7 +213,9 @@ class ArchiveScan:
         self.limit=limit
         self.rows=[]
         self.warnings=[]
-        self.remaining=MAX_METADATA
+        self.metadata_left=MAX_METADATA
+        self.classes_left=MAX_TREE_CLASS_BYTES
+        self.exhausted=set()
         self.nested_bytes=MAX_NESTED
         self.entries_left=MAX_ENTRIES*3
         self.nested=0
@@ -222,6 +226,9 @@ class ArchiveScan:
 
     def scan(self, archive, filename, path, depth=0):
         entries=archive.infolist()
+        # This counter belongs to the current ZIP only. The two shared pools
+        # below are never reset when descending into a sibling or child JAR.
+        local_classes=MAX_CLASS_BYTES
         self.entries_left-=len(entries)
         if len(entries)>MAX_ENTRIES or self.entries_left<0:
             raise ValueError('내부 파일 개수 제한 초과')
@@ -229,6 +236,7 @@ class ArchiveScan:
             self.warn(clean(path,200)+' · '+msg)
 
         def read(entry,limit,*,header=False):
+            nonlocal local_classes
             if (entry.flag_bits & 1 or entry.compress_type not in (ZIP_STORED,ZIP_DEFLATED)
                     or entry.orig_filename!=entry.filename):
                 warn('지원하지 않는 압축 형식 또는 암호화된 항목 생략')
@@ -237,10 +245,24 @@ class ArchiveScan:
                 warn('메타데이터 또는 클래스 크기 제한 초과')
                 return b''
             size=min(limit,entry.file_size)
-            if size>self.remaining:
-                warn('클래스와 메타데이터 총 읽기 제한 초과')
-                return b''
-            self.remaining-=size
+            if entry.filename.endswith(('.class','.classdata')):
+                if size>self.classes_left:
+                    if 'classes' not in self.exhausted:
+                        warn('전체 압축 묶음의 클래스 읽기 한도 도달 · 일부 내부 버전 추정 생략, 메타데이터 검사는 계속합니다.')
+                        self.exhausted.add('classes')
+                    return b''
+                if size>local_classes:
+                    warn('개별 압축 파일의 클래스 읽기 한도 도달 · 일부 내부 버전 추정 생략')
+                    return b''
+                local_classes-=size
+                self.classes_left-=size
+            else:
+                if size>self.metadata_left:
+                    if 'metadata' not in self.exhausted:
+                        warn('전체 압축 묶음의 메타데이터 읽기 한도 도달 · 일부 버전과 라이선스 확인 생략')
+                        self.exhausted.add('metadata')
+                    return b''
+                self.metadata_left-=size
             try:
                 with archive.open(entry) as stream:
                     return stream.read(size)
@@ -252,10 +274,13 @@ class ArchiveScan:
         poms=_metadata(archive,read,warn)
         markers=detect_classes(archive,read)
         index=getattr(self.inv.catalog,'class_index',None) if self.inv else None
-        indexed=detect_fingerprints(archive,read,index)
+        # _combine already prefers versioned Maven metadata in this JAR.
+        # Still inspect other packages, including shaded and nested libraries.
+        confirmed={row['key'][6:] for row in poms if row['version']}
+        indexed=detect_fingerprints(archive,read,index,confirmed=confirmed)
         fingerprints=[row for row in indexed if row['version']]
         markers.extend(row for row in indexed if not row['version'])
-        markers+=_catalog_classes(entries,self.inv,markers+fingerprints,read)
+        markers+=_catalog_classes(entries,self.inv,markers+fingerprints+poms,read)
         has_classes=any(e.filename.endswith(('.class','.classdata')) for e in entries)
         primary=_identity(filename,manifest,poms,markers+fingerprints,self.inv,has_classes)
         components=_combine(primary,poms,markers,packages,fingerprints)

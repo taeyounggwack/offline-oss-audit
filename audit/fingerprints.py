@@ -162,7 +162,7 @@ def _marker(entry, index, hints):
         start = slash + 1
 
 
-def detect_fingerprints(archive, read, index=None):
+def detect_fingerprints(archive, read, index=None, *, confirmed=()):
     """Confirm complete class sets first, then return unversioned implementation hints."""
     index = _index() if index is None else index
     trees, partition, hints = defaultdict(list), defaultdict(list), defaultdict(dict)
@@ -181,9 +181,15 @@ def detect_fingerprints(archive, read, index=None):
         # Also try the disjoint trees produced by separate JARs merged together.
         owned = partition.get((path, root), ())
         variants = (entries, owned) if owned and len(entries) != len(owned) else (entries,)
+        variants = [(files, index.groups[root].get((len(files), sum(f.file_size for f in files))))
+                    for files in variants]
+        # Never filter individual owners out of a shared signature. That could
+        # turn an ambiguous class set into a false identification.
+        if confirmed and all(name in confirmed for _, candidates in variants if candidates
+                             for owners in candidates.values() for name, _ in owners):
+            continue
         hits = set()
-        for files in variants:
-            candidates = index.groups[root].get((len(files), sum(f.file_size for f in files)))
+        for files, candidates in variants:
             if candidates:
                 digest = class_digest(files, path, read, cache)
                 hits.update(candidates.get(digest, ()))
@@ -192,7 +198,7 @@ def detect_fingerprints(archive, read, index=None):
             matched.add(path)
             found.append(dict(key='Maven:' + name, version=version, source=SOURCE, path=path))
     for (prefix, name), entries in hints.items():
-        if len(entries) < 2 or prefix + index.roots[name] in matched:
+        if name in confirmed or len(entries) < 2 or prefix + index.roots[name] in matched:
             continue
         verified = 0
         for entry in entries.values():
