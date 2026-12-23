@@ -176,6 +176,16 @@ class ServerTests(unittest.TestCase):
             time.sleep(.05)
         self.fail('timeout '+phase)
 
+    def test_language_is_local_and_persistent(self):
+        self.assertEqual(self.call('/api/state')['language'],'ko')
+        self.call('/api/language',{'language':'ja'},headers={'X-Local-Token':''},status=403)
+        self.call('/api/language',{'language':'unsupported'},status=400)
+        self.assertFalse((self.home/'.language').exists())
+        self.assertEqual(self.call('/api/language',{'language':'fr'}),{'language':'fr'})
+        with LocalServer(self.home) as reopened:
+            self.assertEqual(reopened.language,'fr')
+        self.assertEqual(self.call('/api/state')['language'],'fr')
+
     def test_auth_and_file_boundaries(self):
         self.assertEqual(self.s.server_address[0],'127.0.0.1')
         self.assertNotIn(self.s.token.encode(),self.call('/',raw=True))

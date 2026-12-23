@@ -39,6 +39,7 @@ small,.muted,.dates,.intro p,#serverHelp,.table-note,footer,#methodBody,.server 
 .metric:first-child:before{display:none}
 .metric[aria-pressed=true]{box-shadow:inset 0 -3px var(--blue);background:#f1f6fc}
 .metric span{font-size:14px}
+html:not(:lang(ko)) .metric span{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start}
 .metric b{font-size:30px;letter-spacing:-.8px;line-height:1.25}
 .risk,.high,.sev4,.sev3{color:var(--risk)}
 .current{color:var(--teal)}

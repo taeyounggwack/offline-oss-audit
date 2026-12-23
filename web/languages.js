@@ -23,6 +23,7 @@ window.auditMessages={
   },
   "values": {
     "en": {
+      "기업·기관 사용 문의": "Business and institutional licensing",
       "오픈소스 점검기": "OSS Audit",
       "폴더 검사": "Folder scan",
       "서버 버전": "Servers",
@@ -294,6 +295,7 @@ window.auditMessages={
       "개": ""
     },
     "es": {
+      "기업·기관 사용 문의": "Licencias para empresas e instituciones",
       "오픈소스 점검기": "OSS Audit",
       "폴더 검사": "Analizar carpeta",
       "서버 버전": "Servidores",
@@ -433,6 +435,7 @@ window.auditMessages={
       "언어": "Idioma"
     },
     "ja": {
+      "기업·기관 사용 문의": "企業・団体での利用について",
       "오픈소스 점검기": "OSS 点検ツール",
       "폴더 검사": "フォルダー検査",
       "서버 버전": "サーバーバージョン",
@@ -572,6 +575,7 @@ window.auditMessages={
       "언어": "言語"
     },
     "zh-CN": {
+      "기업·기관 사용 문의": "企业及机构使用咨询",
       "오픈소스 점검기": "开源软件检查工具",
       "폴더 검사": "文件夹扫描",
       "서버 버전": "服务器版本",
@@ -711,6 +715,7 @@ window.auditMessages={
       "언어": "语言"
     },
     "zh-TW": {
+      "기업·기관 사용 문의": "企業與機構使用洽詢",
       "오픈소스 점검기": "開源軟體檢查工具",
       "폴더 검사": "資料夾掃描",
       "서버 버전": "伺服器版本",
@@ -850,6 +855,7 @@ window.auditMessages={
       "언어": "語言"
     },
     "pl": {
+      "기업·기관 사용 문의": "Licencje dla firm i instytucji",
       "오픈소스 점검기": "OSS Audit",
       "폴더 검사": "Skanowanie folderu",
       "서버 버전": "Serwery",
@@ -989,6 +995,7 @@ window.auditMessages={
       "언어": "Język"
     },
     "hi": {
+      "기업·기관 사용 문의": "कंपनियों और संस्थाओं के लिए लाइसेंस",
       "오픈소스 점검기": "ओपन सोर्स जाँच",
       "폴더 검사": "फ़ोल्डर जाँच",
       "서버 버전": "सर्वर",
@@ -1128,6 +1135,7 @@ window.auditMessages={
       "언어": "भाषा"
     },
     "ru": {
+      "기업·기관 사용 문의": "Лицензии для компаний и организаций",
       "오픈소스 점검기": "Аудит ПО с открытым кодом",
       "폴더 검사": "Проверка папки",
       "서버 버전": "Серверы",
@@ -1267,6 +1275,7 @@ window.auditMessages={
       "언어": "Язык"
     },
     "fa": {
+      "기업·기관 사용 문의": "درخواست مجوز برای شرکت‌ها و سازمان‌ها",
       "오픈소스 점검기": "بررسی نرم‌افزارهای متن‌باز",
       "폴더 검사": "بررسی پوشه",
       "서버 버전": "سرورها",
@@ -1406,6 +1415,7 @@ window.auditMessages={
       "언어": "زبان"
     },
     "ar": {
+      "기업·기관 사용 문의": "تراخيص الشركات والمؤسسات",
       "오픈소스 점검기": "تدقيق البرمجيات مفتوحة المصدر",
       "폴더 검사": "فحص مجلد",
       "서버 버전": "الخوادم",
@@ -1545,6 +1555,7 @@ window.auditMessages={
       "언어": "اللغة"
     },
     "pt-BR": {
+      "기업·기관 사용 문의": "Licenças para empresas e instituições",
       "오픈소스 점검기": "OSS Audit",
       "폴더 검사": "Analisar pasta",
       "서버 버전": "Servidores",
@@ -1684,6 +1695,7 @@ window.auditMessages={
       "언어": "Idioma"
     },
     "pt-PT": {
+      "기업·기관 사용 문의": "Licenças para empresas e instituições",
       "오픈소스 점검기": "OSS Audit",
       "폴더 검사": "Analisar pasta",
       "서버 버전": "Servidores",
@@ -1823,6 +1835,7 @@ window.auditMessages={
       "언어": "Idioma"
     },
     "fr": {
+      "기업·기관 사용 문의": "Licences pour entreprises et organismes",
       "오픈소스 점검기": "OSS Audit",
       "폴더 검사": "Analyse de dossier",
       "서버 버전": "Serveurs",
@@ -1962,6 +1975,7 @@ window.auditMessages={
       "언어": "Langue"
     },
     "th": {
+      "기업·기관 사용 문의": "สอบถามสิทธิ์การใช้งานสำหรับบริษัทและองค์กร",
       "오픈소스 점검기": "ตรวจสอบ OSS",
       "폴더 검사": "สแกนโฟลเดอร์",
       "서버 버전": "เวอร์ชันเซิร์ฟเวอร์",
@@ -2101,6 +2115,7 @@ window.auditMessages={
       "언어": "ภาษา"
     },
     "tr": {
+      "기업·기관 사용 문의": "Şirket ve kurum lisansları",
       "오픈소스 점검기": "Açık kaynak denetimi",
       "폴더 검사": "Klasör taraması",
       "서버 버전": "Sunucular",
@@ -2240,6 +2255,7 @@ window.auditMessages={
       "언어": "Dil"
     },
     "id": {
+      "기업·기관 사용 문의": "Lisensi untuk perusahaan dan lembaga",
       "오픈소스 점검기": "Audit OSS",
       "폴더 검사": "Pindai folder",
       "서버 버전": "Versi server",
@@ -2379,6 +2395,7 @@ window.auditMessages={
       "언어": "Bahasa"
     },
     "it": {
+      "기업·기관 사용 문의": "Licenze per aziende ed enti",
       "오픈소스 점검기": "OSS Audit",
       "폴더 검사": "Analisi cartella",
       "서버 버전": "Server",
@@ -2518,6 +2535,7 @@ window.auditMessages={
       "언어": "Lingua"
     },
     "bn-BD": {
+      "기업·기관 사용 문의": "প্রতিষ্ঠান ও সংস্থার জন্য লাইসেন্স",
       "오픈소스 점검기": "ওএসএস নিরীক্ষা",
       "폴더 검사": "ফোল্ডার স্ক্যান",
       "서버 버전": "সার্ভার সংস্করণ",
