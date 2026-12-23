@@ -63,7 +63,9 @@ def package(target=None, *, windows_runtime=None):
     stamp=folder.name
     server_form=target/f'servers-{stamp}.html'
     credits=[ROOT/name for name in NOTICES]
-    docs=[ROOT/'README.md',ROOT/'LICENSE.txt']+credits
+    # Keep the full offline manual in each ZIP, including when rebuilding a source ZIP.
+    guide=ROOT/'GUIDE.md' if (ROOT/'GUIDE.md').is_file() else ROOT/'README.md'
+    docs=[guide,ROOT/'LICENSE.txt']+credits
     with TemporaryDirectory(dir=target) as tmp, redirect_stdout(StringIO()):
         scan.main(['--server-form','--catalog',str(folder),'--out',tmp])
         # The HTML is also offered as a standalone download without the ZIP.
@@ -103,7 +105,7 @@ def package(target=None, *, windows_runtime=None):
             for file in files:
                 if file.suffix not in ALLOWED or file.is_symlink():
                     raise ValueError('배포 대상 파일을 확인하세요 · '+str(file))
-                out.write(file,file.relative_to(ROOT).as_posix())
+                out.write(file,'README.md' if file==guide else file.relative_to(ROOT).as_posix())
         with ZipFile(dest) as archive:
             if archive.testzip() or len(set(archive.namelist()))!=len(archive.namelist()):
                 raise ValueError('압축 데이터 오류')

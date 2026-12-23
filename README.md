@@ -1,180 +1,112 @@
-# Offline OSS Audit · 오프라인 오픈소스 점검기
+<p align="center">
+  <a href="https://taeyounggwack.github.io/offline-oss-audit/">
+    <img src="docs/images/banner.jpg" alt="Offline OSS Audit — 오픈소스 점검, 내 PC에서. 인터넷 없이 보안 공지와 수정 버전 확인" width="100%">
+  </a>
+</p>
 
-프로젝트의 의존성과 운영 서버 버전을 로컬 DB의 보안 공지, 수정 버전, 지원 종료일과 대조합니다. 검사할 때는 인터넷 연결이 필요 없으며, 결과는 HTML과 JSON으로 저장됩니다.
+<p align="center">
+  <b>개인 프로젝트를 위한 오프라인 오픈소스 점검기</b><br>
+  폴더나 JAR 파일을 선택하면 사용 중인 라이브러리를 찾아 보안 공지와 수정 버전을 보여줍니다.
+</p>
 
-**[Windows x64 무설치 ZIP 다운로드](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip)** · [전체 배포 파일](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)
+<p align="center">
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip"><b>Windows 무설치판 받기</b></a> ·
+  <a href="https://taeyounggwack.github.io/offline-oss-audit/"><b>라이브 데모</b></a> ·
+  <a href="https://taeyounggwack.github.io/offline-oss-audit/project.html">예제 보고서</a> ·
+  <a href="#시작하기">시작하기</a> ·
+  <a href="#명령행">명령행</a> ·
+  <a href="GUIDE.md">사용 설명서</a> ·
+  <a href="#라이선스">라이선스</a>
+</p>
 
-압축을 모두 풀고 **`start-web.cmd`**를 더블클릭하세요. Windows x64 무설치판에는 Python과 기준 DB가 포함됩니다.
+<p align="center">
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="최신 릴리스"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64 무설치판"></a>
+  <a href="#시작하기"><img src="https://img.shields.io/badge/Python-3.11%2B-527DCB" alt="소스 실행 환경 Python 3.11 이상"></a>
+  <a href="GUIDE.md#결과-파일과-보관"><img src="https://img.shields.io/badge/reports-HTML%20%2B%20JSON-098579" alt="HTML 및 JSON 보고서"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-Personal%20Use-6957C3" alt="개인 비상업용 라이선스"></a>
+</p>
 
-**[라이브 데모 열기](https://taeyounggwack.github.io/offline-oss-audit/)** · [예제 프로젝트 보고서](https://taeyounggwack.github.io/offline-oss-audit/project.html)
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <b>의존성 검사</b><br>
+      프로젝트 설정 파일과 JAR에서 라이브러리 이름과 버전을 찾습니다.
+    </td>
+    <td width="33%" valign="top">
+      <b>서버 점검</b><br>
+      Redis, Tomcat 등의 버전만 입력하면 관련 공지와 지원 이력을 보여줍니다.
+    </td>
+    <td width="33%" valign="top">
+      <b>로컬 저장</b><br>
+      소스 코드를 올릴 필요 없이 내 PC에서 검사하고 HTML과 JSON으로 저장합니다.
+    </td>
+  </tr>
+</table>
 
-데모에서 Redis와 Tomcat의 예시 버전을 바꾸거나 서버를 추가해 보세요. 입력값은 브라우저 안에서만 처리합니다. 프로젝트 폴더와 JAR 파일 검사는 아래 방법으로 설치한 로컬 프로그램에서 실행하세요.
+## 이렇게 사용합니다
 
-**개인 비상업용으로만 무료로 사용할 수 있습니다.** 회사·기관·단체의 업무, 유료 점검, 상용 제품 및 서비스에는 사용할 수 없습니다. [개인용 라이선스 전문](LICENSE.txt)과 [제3자 자료 고지](NOTICE.txt)를 확인하세요.
+<p align="center">
+  <a href="https://taeyounggwack.github.io/offline-oss-audit/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/servers.png">
+      <img src="docs/images/walkthrough.webp" alt="서버 버전 화면에서 Redis와 Tomcat 버전을 입력하고 Redis의 보안 공지와 수정 버전을 펼치는 과정" width="100%">
+    </picture>
+  </a><br>
+  <sub>Redis와 Tomcat의 예시 버전을 바꿔 보세요. <a href="https://taeyounggwack.github.io/offline-oss-audit/">브라우저에서 직접 비교하기</a></sub>
+</p>
 
-## 저장소에서 바로 실행하기
+## 시작하기
 
-저장소를 복제했다면 Python 3.11 이상을 준비하세요. Windows에서는 `start-web.cmd`, 다른 운영체제에서는 `python webapp.py`로 시작합니다. 기본 DB가 포함되어 있어 첫 검사 전에 따로 내려받을 자료는 없습니다.
+### Windows x64 무설치판
 
-## Windows에서 시작하기
+1. [Windows x64 ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip)을 내려받아 새 폴더에 모두 풉니다. Python과 기준 DB가 들어 있습니다.
+2. `start-web.cmd`를 더블클릭하면 기본 브라우저에서 점검기가 열립니다.
+3. **프로젝트 검사**에서 폴더를 고르고 **검사 시작**을 누릅니다. 검사가 끝나면 **보고서 열기**에서 결과를 확인하세요.
 
-1. `offline-oss-audit-windows-x64.zip`을 쓰기 가능한 새 로컬 폴더에 모두 풉니다. Python 3.11 이상이 이미 설치돼 있다면 `web-ui-날짜.zip` 경량판도 사용할 수 있습니다. 둘 다 추가 패키지나 DB 서버가 필요 없습니다.
-2. **`start-web.cmd`**를 더블클릭합니다. 이 PC의 `127.0.0.1`에서만 임시 포트로 서버가 실행되고 기본 브라우저가 열립니다. 창이 열리지 않으면 콘솔에 표시된 주소 전체를 브라우저에 붙여 넣으세요. 이 주소에는 접속 키가 포함되므로 공유하지 마세요.
-3. **프로젝트 검사**에서 폴더를 고르거나 전체 경로를 붙여 넣습니다. **목록 먼저 확인**을 선택한 뒤 **검사 시작**을 누르면 파일 목록을 만든 후 대기합니다. 운영 서버 후보가 있으면 실제 버전을 입력하고 **버전 검사 시작**을 누르세요. 모르는 버전은 비워 두세요. 서버 주소나 계정 정보는 필요 없습니다.
-4. 진행 중에는 항목별 결과가 표시됩니다. 완료 후 **보고서 열기**를 누르세요. **검사 기록**에서 이전 결과를 다시 열고 HTML로 저장할 수 있습니다. 파일은 `reports\프로젝트명-검사시각\report.html`에 보관됩니다.
-5. 화면의 **종료**를 누르면 로컬 서버가 끝납니다. 탭만 닫았다면 `start-web.cmd`로 실행 중인 화면을 다시 열 수 있습니다. 시작할 때 열린 콘솔에서 Ctrl+C로 종료해도 됩니다.
+사용을 마치면 화면 오른쪽 위의 **종료**를 누르세요. 로컬 화면 주소에는 접속 키가 포함되므로 공유하지 마세요.
 
-웹 화면은 로컬 프로젝트 폴더를 대상으로 합니다. 네트워크 공유, 연결된 네트워크 드라이브, 바로가기 및 드라이브 전체는 선택할 수 없습니다. 검사 대상의 코드를 실행하거나 서버에 접속하지 않습니다. DB나 보고서는 해당 폴더에 쓰기 권한이 있는 사용자만 관리하도록 보관하세요.
+### 다른 실행 방법
 
-## Redis와 Tomcat 같은 운영 서버만 확인하기
+| 원하는 작업 | 실행 방법 |
+| --- | --- |
+| 서버 버전만 확인 | [릴리스](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)에서 `servers-날짜.html`을 받아 브라우저로 열기 |
+| Python 3.11 이상이 설치된 PC에서 실행 | 저장소나 [경량판](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)의 폴더에서 `python webapp.py` 실행 |
+| 오프라인 PC의 DB 갱신 | 인터넷이 연결된 PC에서 갱신기로 ZIP을 만든 뒤 [DB 업데이트](GUIDE.md#zip으로-반입하기)에서 가져오기 |
 
-**서버 버전** 화면에서 Redis와 Tomcat의 실제 버전을 입력하면 수록된 보안 공지, 수정 버전과 지원 이력을 바로 대조합니다. **서버 추가**에서 다른 제품을 고를 수 있습니다. 직접 입력한 결과는 HTML 보고서로도 남길 수 있습니다. 프로젝트의 Spring Data Redis나 Redis 연결 설정만으로 운영 Redis 버전을 알 수 없으므로 실제 서버 버전을 따로 입력하세요.
+## 검사 화면
 
-Python을 사용할 수 없는 PC에서도 **`servers-날짜.html`**을 단독으로 열어 서버 버전을 확인할 수 있습니다. 이 파일에는 생성 당시 기준 자료가 포함되며 DB를 바꿔도 기존 HTML은 바뀌지 않습니다. 새 기준을 반영한 서버 전용 HTML은 Python이 있는 PC에서 다음 명령으로 만듭니다.
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/images/project.png"><img src="docs/images/project.png" width="100%" alt="프로젝트 폴더 선택과 빌드 결과 포함 옵션"></a></td>
+    <td width="50%" valign="top"><a href="docs/images/libraries.png"><img src="docs/images/libraries.png" width="100%" alt="Log4j Core 2.14.1의 보안 공지, 영향 범위와 수정 버전"></a></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>프로젝트 검사</b><br>폴더를 선택해 소스와 빌드 결과를 함께 점검합니다.</td>
+    <td valign="top"><b>라이브러리 조회</b><br>이름과 버전을 입력하거나 JAR 파일을 끌어 놓습니다.</td>
+  </tr>
+</table>
+
+[예제 프로젝트 보고서](https://taeyounggwack.github.io/offline-oss-audit/project.html)에서 `log4j`를 검색하고 항목을 펼쳐 보세요. 어떤 파일에서 버전을 확인했는지, 각 공지에서 안내하는 수정 버전은 무엇인지 볼 수 있습니다.
+
+## 명령행
 
 ```powershell
-.\check.cmd --server-form
+.\check.cmd "C:\work\my-project"
+.\check.cmd --redis 7.2.4 --tomcat 10.1.46
+.\check.cmd "C:\work\my-project" --fail-on high
 ```
 
-## 라이브러리나 JAR 파일 바로 조회하기
+마지막 명령은 높음 이상 등급의 보안 공지와 일치하는 항목이 있으면 종료 코드 `2`를 반환합니다. [전체 옵션 보기](GUIDE.md#명령행에서-실행하기)
 
-**라이브러리** 화면에서 프로젝트 폴더 없이 조회할 수 있습니다. 웹 화면을 열려면 `start-web.cmd`를 실행하세요.
+## 결과 해석과 검사 범위
 
-- **라이브러리 이름 또는 JAR 파일명**에 `opentelemetry-javaagent.jar`, `org.apache.logging.log4j:log4j-core`, `npm:lodash`, `PyPI:requests` 등을 입력하세요. 이름 일부로 검색해도 됩니다. 이름이 같으면 패키지 종류와 Maven 그룹을 확인해 선택하세요.
-- **사용 버전**을 입력하면 해당 버전과 일치하는 공지, 심각도, 영향 범위와 수정 버전을 표시합니다. `log4j-core-2.14.1.jar`처럼 이름에 버전이 있으면 자동으로 채웁니다. 버전을 비워 두면 라이브러리에 수록된 공지 범위만 표시하며 취약 여부는 판정하지 않습니다.
-- **JAR 파일 선택**을 누르거나 입력 영역에 JAR 한 개를 끌어 놓으세요. 이 PC에서 파일을 실행하거나 디스크에 복사하지 않고 `pom.properties`, `META-INF/MANIFEST.MF`와 파일명을 확인합니다. 최대 80 MB까지 지원합니다. `opentelemetry-javaagent.jar`처럼 버전이 생략된 이름도 내부에 버전이 있으면 읽을 수 있습니다. 자동으로 채운 이름과 버전이 실제 사용 중인 배포판과 같은지 확인하세요.
-- **라이브러리 추가**로 여러 라이브러리나 같은 라이브러리의 다른 버전을 한 번에 20개까지 비교할 수 있습니다. **보고서 만들기**를 누르면 입력한 버전의 결과를 **검사 기록**에서 다시 열 수 있습니다.
+공지가 일치하면 해당 버전이 공지의 영향 범위에 들어갑니다. 실제 적용 여부는 사용 중인 기능과 공급사 패치를 확인하세요. 일치하는 공지가 없어도 기준 DB에 자료가 빠져 있을 수 있습니다.
 
-조회는 현재 선택한 로컬 DB의 배포 정보, 보안 공지와 클래스 색인을 모두 검색합니다. 배포 이력이 없어도 보안 공지가 있으면 대조합니다. **보안 자료 미수록**이나 **일치 공지 없음**만으로 안전하다고 판단할 수 없습니다.
+[지원 형식과 한계](GUIDE.md#검사-범위) · [JAR 내부 분석](GUIDE.md#jar에-합쳐진-라이브러리-확인하기) · [보고서 읽기](GUIDE.md#보고서-읽는-순서) · [폐쇄망 DB 업데이트](GUIDE.md#폐쇄망-db-업데이트)
 
-### JAR에 합쳐진 라이브러리 확인하기
+## 라이선스
 
-**라이브러리 → JAR 파일 선택**과 **프로젝트 검사**가 같은 방식으로 압축 내부를 읽습니다. 이름만 검색할 때는 파일 내부를 볼 수 없습니다. 프로젝트의 `target`, `build`, `out`을 검사하려면 **빌드 결과 포함**을 켜세요.
+**개인의 비상업적 용도로만 무료로 사용할 수 있습니다.** 회사·기관·단체의 업무, 유료 점검, 상용 제품 및 서비스에는 사용할 수 없습니다. 재배포에는 저작권자의 별도 서면 허락이 필요합니다.
 
-1. **JAR 내부 라이브러리**에서 발견한 모듈과 버전을 확인하세요. 바깥 JAR이 기준 DB에 없어도 안쪽 모듈을 대조합니다. HTML 보고서에서는 같은 이름의 필터로 찾고 항목을 펼쳐 경로와 버전 근거를 확인할 수 있습니다.
-2. `9.4.9.v20180320`처럼 날짜가 붙은 버전은 숫자 버전을 먼저 비교하고 같은 번호 안에서는 유효한 날짜를 비교합니다. `jetty-server`와 `jetty-util`은 공지가 다를 수 있습니다. 한 모듈의 버전이나 바깥 JAR의 버전을 다른 모듈에 일괄 적용하지 않습니다.
-3. **버전 미확인**은 취약 여부를 판단할 근거가 부족한 상태입니다. 직접 조회에서 항목을 펼쳐 **버전 직접 입력**을 누른 후 SBOM이나 빌드 기록에서 확인한 실제 버전으로 추가 비교할 수 있습니다. 원래의 미확인 항목은 근거로 남습니다.
-
-검사기는 중첩 JAR과 합쳐진 클래스(Shaded JAR)를 모두 조사합니다. Maven의 `pom.properties`와 `pom.xml`, 패키지별 매니페스트, 대표 구현 클래스와 일부 클래스의 버전 상수를 확인합니다. 클래스 파일 경로가 기준 DB의 패키지 이름과 일치해서 추정한 좌표는 원래 패키지인지 확인하세요. 단순한 라이선스 문구나 다른 라이브러리를 호출하는 코드만으로는 포함 여부를 판정하지 않습니다.
-
-**DB 업데이트**에서 현재 선택한 DB와 가져올 DB의 클래스 색인 범위를 확인할 수 있습니다. 검사기에 내장된 대표 클래스 규칙 58종은 계속 사용합니다. DB에서 새로 배운 경로로 모듈을 추정할 때는 같은 위치에서 해당 모듈만의 대표 클래스가 2개 이상 확인되어야 합니다. 이 방식은 앞에 경로가 붙은 클래스와 `.classdata`도 확인합니다.
-
-메타데이터가 제거된 경우에는 지정된 패키지의 전체 클래스 경로와 내용 해시가 수록된 배포판 한 개에만 일치할 때 **버전 추정**으로 표시합니다. 여러 버전의 해시가 같으면 해시만으로 버전을 결정하지 않습니다. 색인에 없는 버전도 같은 코드를 쓸 수 있습니다. 클래스가 일부만 포함되거나 변경·난독화된 경우, 경로와 이름이 모두 바뀐 경우에는 탐지나 버전 확인이 어려울 수 있습니다.
-
-내부 JAR은 최대 4단계까지 읽습니다. 항목당 80 MB, 내부 JAR 합계 768 MB, 클래스·메타데이터 읽기 합계 64 MB 등의 한도를 넘으면 경고를 확인하세요. 직접 조회에서 한 파일당 내부 항목을 최대 512개 표시합니다. 실제 실행 여부와 공지 적용 조건은 별도로 확인하세요.
-
-클래스 색인이 없는 예전 DB를 선택하면 검사기에 포함된 `audit/class_index.json`의 기본 해시를 사용합니다. 보안 공지와 클래스 색인은 선택한 DB를 따라가며, 이미 저장한 보고서는 변경되지 않습니다.
-
-## 명령행에서 실행하기
-
-`check.cmd`를 더블클릭해 경로를 붙여 넣거나 폴더를 창에 끌어 놓을 수 있습니다. 서버만 확인하려면 처음 경로를 묻는 곳에 `redis 7.2.4 tomcat 10.1.46`처럼 입력합니다. 아래의 버전은 입력 예시입니다.
-
-```powershell
-.\check.cmd "C:\work\example-project"
-.\check.cmd "C:\work\my-project" --ask
-.\check.cmd redis 7.2.4
-.\check.cmd tomcat 10.1.46
-.\check.cmd --redis 7.2.4 --tomcat 10.1.46 --server java=17.0.12 --server oracle=19.24
-.\check.cmd "C:\work\my-project" --servers ".\examples\servers.json"
-.\check.cmd "C:\work\my-project" --catalog 2026-12-21 --out "D:\reports\검사01"
-```
-
-경로를 명령행에 직접 주면 입력을 기다리지 않습니다. 서버 질문을 받으려면 `--ask`를 붙이세요. `--servers`와 같이 사용하면 감지한 서버 중 버전이 비어 있는 항목만 묻습니다. `--out`은 비어 있는 새 결과 폴더를 지정합니다. 같은 폴더에 덮어쓰지 않습니다.
-
-| 선택 항목 | 동작 |
-|---|---|
-| `--list-only` | 점검 목록과 서버 입력 양식을 먼저 저장 |
-| `--source-only` | target, build, out 빌드 폴더 생략 |
-| `--quiet` | 항목별 로그를 줄이고 집계와 경로만 출력 |
-| `--catalog 날짜` 또는 `--catalog "기준 폴더"` | 특정 시점 자료로 재검사 |
-| `--fail-on high` 또는 `--fail-on any` | 높음 이상 또는 일치 공지 발생 시 종료 코드 2. 일반 완료 0, 실행 오류 1 |
-| `--server 제품=버전` | 다른 운영 제품을 반복해서 지정 |
-
-## 보고서 읽는 순서
-
-- **높음 이상**을 누르면 먼저 검토할 항목만 남습니다. 행을 펼쳐 실제 사용 기능, 버전 근거, 공지별 영향 범위와 수정판을 확인하세요. CVE나 CWE 번호, 이름, 경로도 검색됩니다.
-- **운영 서버 버전 확인**에 새 값을 적으면 보고서 안에서 바로 다시 대조합니다. 서버 입력 옆 결과를 누르면 관련 공지가 펼쳐집니다. 실제 운영 버전을 모르면 비워 두세요. 미입력 후보는 합계에서 제외됩니다.
-- **보고서 저장**은 입력을 반영한 HTML 사본을 내려받습니다. **입력값 저장**은 다음에 `--servers`로 쓸 JSON을 내려받습니다. 원래 검사 결과 파일은 그대로 남습니다. 브라우저의 보안 정책이 다운로드를 차단하면 `servers.json`을 직접 편집하고 다시 실행하세요.
-- **여러 버전 발견**은 소스와 이전 WAR, 서로 다른 모듈에 버전이 섞여 있을 때 나타납니다. 운영에 배포된 파일을 확인하세요.
-- **사용 버전**은 실제 서버에 접속해 확인한 값이 아닙니다. 선언·잠금 파일·배포 파일·사용자 입력을 근거로 합니다. 상위 BOM 추정, JAR 좌표 추정, 번들 추정은 상세에 표시됩니다.
-- **계열 최신**은 보통 같은 주·부 버전 내의 마지막 정식 배포판입니다. **전체 최신**은 등록된 배포처의 정식 버전입니다. 해당 계열 최신판도 공지와 일치할 수 있으므로 바로 업그레이드 대상으로 정하지 마세요.
-- **보안 공지 일치**는 제품과 버전이 공지 범위에 든다는 뜻입니다. 설정, 실제 로딩 여부, 공급사 패치 적용 여부는 따로 확인하세요. CVE/GHSA는 보안 공지 식별자, CWE는 약점 유형, CVSS는 심각도 점수입니다. 점수가 없으면 공지 기관 등급을 사용합니다.
-- **일치 공지 없음**은 해당 구성요소에 공지가 수록돼 있고 검사 버전이 그 영향 범위에 들지 않는다는 뜻입니다. **보안 자료 미수록**은 대조할 공지가 없는 상태입니다. 배포 이력과 라이선스가 있어도 보안 자료는 없을 수 있습니다. 버전이 불명확하거나 일부 범위를 비교할 수 없는 경우와 함께 **확인 필요**에 표시합니다.
-- **하위 의존성 공지**를 선택하면 다른 라이브러리를 통해 보안 공지가 연결된 항목을 볼 수 있습니다. 행을 펼치면 직접 일치한 공지와 하위 라이브러리의 버전·경로·근거가 구분됩니다. 예를 들어 `poi → commons-codec`와 `poi-ooxml → poi → commons-codec`가 같은 공지에 연결되면 전체 공지 수는 한 건입니다. **높음 이상**과 종료 코드의 기준은 실제로 공지에 일치한 해당 라이브러리입니다.
-- **GitHub 미검토**는 GitHub의 검토 상태입니다. 공급사 공지나 공식 CVE에 패키지와 버전이 명시된 경우에도 미검토일 수 있습니다. 상세의 출처 링크로 실제 적용 조건을 확인하세요. 영향 범위의 상한만 확인되면 수정 버전은 원문 확인으로 표시합니다.
-- 같은 패키지와 버전은 위치가 여러 곳이어도 한 항목입니다. 공지 개수는 식별자 기준으로 중복 제거합니다. 보안, 버전, 라이선스 통계는 서로 겹칩니다. 입력한 외부 서버와 내장 모듈은 각각 집계합니다.
-
-## 검사 범위
-
-| 대상 | 확인 방법 |
-|---|---|
-| Java | Maven POM의 상위 프로젝트, 속성, 관리 버전, 프로필, 플러그인, 제한된 공개 BOM과 공개 POM을 이용한 전이 의존성. Gradle의 정적 의존성·잠금 파일. JAR/WAR/EAR의 중첩 JAR, 합쳐진 클래스, Maven 메타데이터, 매니페스트와 파일명 |
-| 웹 | npm package.json, package-lock, shrinkwrap, 일부 Yarn/pnpm 잠금 파일, 정적 JS/CSS의 대표 라이브러리 배너·VERSION·일부 번들 표시, HTML/JSP의 대표 CDN 참조. 일부 jQuery min 파일의 배포처 SHA-256 비교 |
-| 다른 생태계 | Python requirements, pyproject, Poetry, uv, Pipfile, Go go.mod, Rust Cargo, .NET 프로젝트와 NuGet, PHP Composer, Ruby Gemfile. CycloneDX·SPDX JSON의 패키지 정보 |
-| 운영 환경 | Dockerfile, Compose 이미지 태그, 설정 키와 연결 드라이버에 따라 후보 제안. Redis·Tomcat 공식 공지, 2024년 이후 OpenJDK 및 Oracle Database·MySQL CPU/CSPU의 명시된 범위. 그 외 등록 서버는 주로 배포와 지원 이력 대조 |
-
-서버 키는 `redis`, `tomcat`, `java`, `oracle`, `mysql`, `mariadb`, `postgresql`, `mongodb`, `nginx`, `httpd`, `node`, `php`, `python`입니다. Java는 JVM의 패치 번호까지, Oracle은 RU를 포함한 버전을 기재합니다. Redis와 Tomcat은 정식 배포 목록에 있는 x.y.z 형식으로 입력하세요. Redis 라이선스는 공개 서버 배포판 기준입니다. 내장 Tomcat과 실제 외부 WAS, Redis 클라이언트와 Redis 서버를 서로 구분합니다.
-
-정적 검사입니다. 프로젝트의 프로그램이나 빌드 도구를 실행하지 않습니다. 동적 Gradle 스크립트, 상속값 재정의, 일부 프로필·플랫폼별 조건, 이름이나 버전 표기를 제거한 JS, 별도 서버, 운영체제 백포트 등은 완전히 해석할 수 없습니다. 빌드 산출물이 없으면 전이 의존성이 누락될 수 있습니다. 최신 빌드 또는 SBOM을 함께 점검하세요. 소스 코드의 보안 결함, 악성코드, 라이선스 의무 준수 여부를 판정하지 않습니다.
-
-### Maven 전이 의존성 확인
-
-1.2부터 공개 POM에서 수집한 버전별 의존 관계를 오프라인에서 대조합니다. 프로젝트 POM의 기본 의존성 중 compile·runtime 범위를 따라가며, 직접 선언한 버전과 관리 버전, 제외 설정, 가까운 경로를 반영합니다. 선택적 하위 의존성, 테스트·빌드용 의존성, 별도 프로필은 기본 실행 경로 추정에서 제외합니다. 같은 모듈의 배포 파일 또는 SBOM이 있으면 해당 파일에서 확인된 버전을 우선합니다.
-
-공개 POM 추정은 제한된 DB를 사용합니다. 사내 라이브러리, 별도 저장소나 미수록 버전, 빌드 시 활성화되는 프로필 등은 누락될 수 있습니다. 경로는 모듈과 배포 파일별로 구분해 최대 12단계, 한 검사당 4,096개까지 조사합니다. 구버전 DB에도 기본 검사를 실행할 수 있습니다. 의존 경로를 보려면 1.2 이상 검사기와 공개 POM이 포함된 DB를 함께 사용하세요.
-
-## 결과 파일과 보관
-
-- `inventory.json`은 검사 전 목록, 근거 파일, 후보 서버, 모듈별 Maven 경로(`maven_paths`)를 담습니다.
-- `results.json`은 검사 당시의 버전, 라이선스, 직접 일치 공지(`findings`), 하위 의존성 공지(`dependency_findings`)와 집계를 담습니다.
-- `report.html`은 필요한 데이터·스타일·스크립트를 포함한 단일 파일입니다. JavaScript가 제한된 PC에서는 JSON과 명령행 결과를 사용하세요.
-- `servers.json`에는 제품 키와 입력 버전만 저장됩니다. 버전은 따옴표로 감싸세요.
-
-검사 중 네트워크 요청은 하지 않습니다. 명시적으로 원문 링크를 누를 때만 브라우저가 외부 주소를 엽니다. 결과에는 프로젝트명, 파일 상대 경로, 내부 라이브러리 이름과 버전이 들어갑니다. 내부 문서로 관리하세요.
-
-## 폐쇄망 DB 업데이트
-
-검사 PC에서는 온라인 조회나 예약 갱신을 하지 않습니다. 갱신기는 인터넷에 연결되는 별도 PC에서 실행합니다. 프로젝트를 옮길 필요가 없습니다.
-
-갱신기는 GitHub 검토 공지에 공식 CVE List V5와 올해·전년도 NVD JSON 2.0의 Maven 자료를 보완합니다. 공개된 패키지 좌표와 비교 가능한 버전이 명확한 경우만 등록합니다. GitHub 미검토 공지는 지원 생태계의 명시적 패키지·버전 정보 또는 동일 CVE 번호로 확인된 Maven 범위가 필요합니다. 이미 수록된 패키지별 공지는 출처를 연결하고 빠진 정보를 보완합니다. 제품명이나 설명에 등장한 단어만으로 영향 대상을 추정하지 않습니다. 별도 상용 보안 서비스의 독자 공지는 자동 수집 범위에서 제외됩니다.
-
-공식 CVE 저장소에 연결할 수 없으면 일일 배포본을 사용합니다. 두 방법 모두 실패하면 NVD에서 찾은 추가 Maven 공지에 한해 공식 CVE를 개별 조회하고 DB와 보고서에 제한을 표시합니다. 오류로 검증을 마치지 못하면 새 DB가 적용되지 않습니다.
-
-### 클래스 식별 정보와 버전별 해시 갱신
-
-1.5부터는 인터넷 PC와 검사 PC 프로그램을 한 번씩 교체하면 이후 **`update.cmd` 실행과 DB ZIP 반입**으로 클래스 색인도 함께 갱신됩니다. 새 갱신기에는 배포 시점의 색인이 들어 있습니다. 인터넷 PC의 `catalogs`에 이전 수집 폴더를 보관하면 다음 실행에서 검증된 최신 색인을 이어서 사용합니다.
-
-갱신기는 공개 Maven 목록의 최신 버전과 등록된 표본, 공개 POM과 BOM의 의존성, 보안 공지에 나타난 모듈과 영향 범위 주변의 버전, 이전 배포판을 나누어 수집합니다. Maven Central에서 받은 JAR을 실행하지 않고 클래스 경로와 파일 내용을 읽어 버전별 SHA-256 비교값을 계산합니다. 원본 JAR은 보관하지 않습니다. 프로젝트, 검사 기록이나 `manual.json` 항목을 외부 조회에 사용하지 않습니다.
-
-한 번에 기본 512개 배포판을 시도하며 이미 수록된 버전은 다시 받지 않습니다. 인터넷 PC에서 `update.cmd --class-limit 1000`처럼 실행하면 해당 회차의 한도를 1~5,000개로 조정할 수 있습니다. 다운로드 용량과 시간은 JAR별로 다릅니다. 모든 Maven 모듈과 모든 버전이 수록되는 것은 아닙니다.
-
-- **수집 실패**에는 다운로드할 수 없는 배포판, 클래스가 없는 묶음 패키지, 주 패키지 경로가 불분명한 경우, 용량 제한을 넘는 경우 등이 포함됩니다. 기존 식별 정보는 유지하며 다음 수집에서 실패 건도 순차적으로 재시도합니다.
-- **수집 보류**는 아직 수집하지 않은 공개 버전 후보 수입니다. 다음 갱신에서 남은 후보와 새 배포판을 함께 처리합니다. 이 숫자는 취약점 개수와 무관합니다.
-
-### ZIP으로 반입하기
-
-1. 인터넷 PC에 Python 3.11 이상을 준비합니다. `online-update-날짜.zip`을 모두 풀고 **`update.cmd`**를 더블클릭합니다. 소스 배포본이라면 `tools\update.cmd` 또는 `python tools/update.py --zip`을 실행합니다. CVE 전체본의 다운로드와 임시 압축 해제를 위해 수 GB의 여유 공간을 권장합니다. 공개 패키지는 `tools/packages.json`, 추가로 수집할 공개 Maven 버전은 `tools/license-samples.json`에 등록합니다. 갱신기는 등록된 버전과 주요 BOM 및 최신 배포판을 기준으로 Maven Central과 전자정부프레임워크의 공개 POM을 수집합니다. 사내 이름은 넣지 마세요.
-2. 수집이 끝나면 갱신기의 `catalogs` 아래에 날짜별 폴더, **`catalog-날짜.zip`**과 **`catalog-날짜.zip.sha256`**이 생성됩니다. 승인된 절차로 ZIP과 확인 파일을 폐쇄망에 옮기세요.
-3. **DB 업데이트 → ZIP 파일 선택**에서 두 파일을 함께 고르거나 끌어 놓습니다. ZIP만 선택해도 안쪽 파일의 형식과 보안 공지 해시를 검증합니다. SHA-256 확인 파일을 함께 넣으면 ZIP 전체의 전송 오류도 확인합니다. 해시는 배포자 신원을 보증하지 않습니다. 출처를 별도로 확인하세요.
-4. 기준일, 수록 건수와 검증 결과를 확인한 뒤 **DB 적용**을 누릅니다. **이전 수동 등록분도 가져오기**를 선택하면 새 자료에 없는 기존 수동 항목을 함께 보관합니다. 같은 패키지 키나 같은 공지 ID는 새 자료가 우선합니다.
-5. 다음 검사부터 반영됩니다. 이전 폴더와 검사 기록은 보존됩니다. **보관된 DB → 이 DB 사용**으로 특정 날짜를 고정할 수 있습니다. **검증된 가장 최근 날짜 자동 선택**을 켜면 이후 추가되는 최신 자료를 다시 따라갑니다. 설정은 `catalogs\active.json`에 저장되며 명령행에도 적용됩니다. 명령행에서 한 번만 다른 자료를 쓰려면 `--catalog`를 지정하세요.
-
-### 날짜별 폴더를 직접 복사하기
-
-`catalogs\YYYY-MM-DD` 또는 당일 추가분인 `catalogs\YYYY-MM-DD_HHMMSS`에 아래 세 파일을 **같은 수집 시점의 한 세트로** 넣으세요. 프로그램의 `catalogs` 바로 아래에 날짜 폴더가 와야 합니다. 기존 폴더는 덮어쓰지 마세요.
-
-| 파일 | 내용 |
-|---|---|
-| `versions.json` | 기준일, 버전·라이선스, 지원 이력, 상위 BOM, Maven 의존 관계, 대표 클래스 경로와 버전별 해시, 수집 통계, 추가 보안 자료의 출처와 범위, 공지 및 클래스 색인의 SHA-256 |
-| `advisories.json.gz` | 제품별 보안 공지와 영향 버전 범위를 담은 압축 JSON. 압축을 풀거나 직접 편집하지 않습니다. |
-| `manual.json` | 사람이 검토한 추가 자료. 비어 있으면 `{"packages": {}, "advisories": {}}` 형식으로 둡니다. |
-
-자동 선택 모드에서는 다음 검사 시 검증된 가장 최근 폴더를 읽습니다. **폴더 다시 읽기**를 누르면 바로 확인할 수 있습니다. 폴더 날짜와 `versions.json`의 날짜가 일치해야 하며 `advisories.json.gz` 하나만 복사해서는 적용되지 않습니다. 잘못된 새 폴더는 건너뛰고 이전 정상 자료로 검사하며 경고합니다. 날짜를 고정한 경우에는 고정한 자료만 사용합니다. 기준일이 30일을 넘으면 경고합니다.
-
-폴더를 직접 옮기면 수동 등록분이 자동 병합되지 않습니다. 필요한 기존 자료와 공급사 공지 또는 AI가 수집한 자료는 사람이 사용 버전, 수정 버전, 근거 URL과 기준일을 확인한 뒤 새 폴더의 `manual.json`에 기록하세요. `examples/manual.json`에 형식 예시가 있습니다. 수정한 폴더를 다른 PC로 보내려면 해당 DB를 선택한 뒤 **현재 DB 내보내기**로 새 ZIP을 만드세요.
-
-수동 등록 키는 `Maven:그룹:아티팩트`, `npm:이름`, `PyPI:이름`, `Server:제품` 등으로 `results.json`의 key와 같습니다. `from`은 시작 버전을 포함하고 `fix`는 첫 수정 버전으로 포함하지 않습니다. `through`는 마지막 영향 버전까지 포함합니다. `exact`는 명시된 버전 배열만 대조합니다. 서로 다른 계열은 별도 구간으로 등록하세요.
-
-## 다른 운영체제
-
-일반 Python 3.11 이상이 있는 PC에서는 웹 배포본이나 소스 배포본에서 `python webapp.py`를 실행하고 `READY` 뒤의 주소를 여세요. 명령행 검사는 `python scan.py "프로젝트 경로"`로 실행합니다. 검사기는 Python 표준 라이브러리만 사용합니다. 이번 검증 환경은 Windows x64입니다. 자료의 출처와 라이선스는 `NOTICE.txt`를 참조하세요.
+[개인용 라이선스](LICENSE.txt) · [제3자 자료 및 출처](NOTICE.txt)
