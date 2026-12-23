@@ -144,6 +144,10 @@ async function run(){
     await p.waitForFunction(()=>!document.querySelector('#follow').checked);
     await click('#follow');await click('#dialogYes');
     await p.waitForFunction(x=>document.querySelector('#dbSummary').innerText.includes(x),latest);
+  }else{
+    // The bundled snapshot is already active. Close its preview to clear its ZIP checksum.
+    assert.match(await find('#preview').innerText(),/동일한 자료/);
+    await click('#discard');
   }
   assert.equal(await find('#dbSummary .class-coverage').innerText(),previewCoverage);
   const exportFile=p.waitForEvent('download');
