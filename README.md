@@ -53,7 +53,7 @@
       <img src="docs/images/walkthrough.webp" alt="서버 버전 화면에서 Redis와 Tomcat 버전을 입력하고 Redis의 보안 공지와 수정 버전을 펼치는 과정" width="100%">
     </picture>
   </a><br>
-  <sub>Redis와 Tomcat의 예시 버전을 바꿔 보세요. <a href="https://taeyounggwack.github.io/offline-oss-audit/">브라우저에서 직접 비교하기</a></sub>
+  <sub><a href="https://raw.githubusercontent.com/taeyounggwack/offline-oss-audit/main/docs/images/walkthrough.webp">12초 시연 보기</a> · <a href="https://taeyounggwack.github.io/offline-oss-audit/">Redis와 Tomcat 버전 직접 비교하기</a></sub>
 </p>
 
 ## 시작하기
@@ -108,5 +108,7 @@
 ## 라이선스
 
 **개인의 비상업적 용도로만 무료로 사용할 수 있습니다.** 회사·기관·단체의 업무, 유료 점검, 상용 제품 및 서비스에는 사용할 수 없습니다. 재배포에는 저작권자의 별도 서면 허락이 필요합니다.
+
+GitHub 상단의 [MIT 라이선스](LICENSE-endoflife.txt)는 지원 종료일을 제공하는 **endoflife.date** 자료에 적용됩니다. 점검기 자체에는 아래 개인용 라이선스가 적용됩니다.
 
 [개인용 라이선스](LICENSE.txt) · [제3자 자료 및 출처](NOTICE.txt)
