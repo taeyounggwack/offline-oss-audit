@@ -2,6 +2,10 @@
 
 프로젝트의 의존성과 운영 서버 버전을 로컬 DB의 보안 공지, 수정 버전, 지원 종료일과 대조합니다. 검사할 때는 인터넷 연결이 필요 없으며, 결과는 HTML과 JSON으로 저장됩니다.
 
+**[Windows x64 무설치 ZIP 다운로드](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip)** · [전체 배포 파일](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)
+
+압축을 모두 풀고 **`start-web.cmd`**를 더블클릭하세요. Windows x64 무설치판에는 Python과 기준 DB가 포함됩니다.
+
 **[라이브 데모 열기](https://taeyounggwack.github.io/offline-oss-audit/)** · [예제 프로젝트 보고서](https://taeyounggwack.github.io/offline-oss-audit/project.html)
 
 데모에서 Redis와 Tomcat의 예시 버전을 바꾸거나 서버를 추가해 보세요. 입력값은 브라우저 안에서만 처리합니다. 프로젝트 폴더와 JAR 파일 검사는 아래 방법으로 설치한 로컬 프로그램에서 실행하세요.
@@ -14,7 +18,7 @@
 
 ## Windows에서 시작하기
 
-1. 다른 PC에서는 **Python 3.11 이상**을 준비하고 `web-ui-날짜.zip`을 쓰기 가능한 로컬 폴더에 모두 풉니다. 새 배포 ZIP에는 EXE나 Python이 들어 있지 않습니다. 별도 패키지 설치와 DB 서버가 필요 없습니다. 기존 작업 폴더에 웹용 `runtime`이 있으면 그 Python을 먼저 사용합니다.
+1. `offline-oss-audit-windows-x64.zip`을 쓰기 가능한 새 로컬 폴더에 모두 풉니다. Python 3.11 이상이 이미 설치돼 있다면 `web-ui-날짜.zip` 경량판도 사용할 수 있습니다. 둘 다 추가 패키지나 DB 서버가 필요 없습니다.
 2. **`start-web.cmd`**를 더블클릭합니다. 이 PC의 `127.0.0.1`에서만 임시 포트로 서버가 실행되고 기본 브라우저가 열립니다. 창이 열리지 않으면 콘솔에 표시된 주소 전체를 브라우저에 붙여 넣으세요. 이 주소에는 접속 키가 포함되므로 공유하지 마세요.
 3. **프로젝트 검사**에서 폴더를 고르거나 전체 경로를 붙여 넣습니다. **목록 먼저 확인**을 선택한 뒤 **검사 시작**을 누르면 파일 목록을 만든 후 대기합니다. 운영 서버 후보가 있으면 실제 버전을 입력하고 **버전 검사 시작**을 누르세요. 모르는 버전은 비워 두세요. 서버 주소나 계정 정보는 필요 없습니다.
 4. 진행 중에는 항목별 결과가 표시됩니다. 완료 후 **보고서 열기**를 누르세요. **검사 기록**에서 이전 결과를 다시 열고 HTML로 저장할 수 있습니다. 파일은 `reports\프로젝트명-검사시각\report.html`에 보관됩니다.

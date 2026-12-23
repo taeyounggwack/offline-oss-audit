@@ -1,9 +1,12 @@
-"""Create text-only program packages and an independent dated DB. Do not ship an interpreter."""
+"""Build the dated packages, optionally adding a separate Windows x64 distribution."""
+import argparse
 from contextlib import redirect_stdout
 from hashlib import sha256
-from io import StringIO
+from html import escape
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
+import shutil
 import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -18,6 +21,15 @@ from audit.bundles import NOTICES, unpack
 
 ALLOWED={'.py','.cmd','.md','.js','.cjs','.css','.svg','.html','.json','.gz','.txt'}
 
+# Python 3.14.11 Windows embeddable package (64-bit), pinned to the python.org release.
+EMBED_SHA256='52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964'
+RUNTIME_FILES=(
+    'python.exe','python314.dll','python3.dll','python314.zip','LICENSE.txt',
+    'vcruntime140.dll','vcruntime140_1.dll','libcrypto-3.dll','pyexpat.pyd',
+    'unicodedata.pyd','_bz2.pyd','_decimal.pyd','_elementtree.pyd','_hashlib.pyd',
+    '_lzma.pyd','_zstd.pyd','web/_socket.pyd','web/select.pyd',
+)
+
 
 def checksum(path):
     digest=sha256(path.read_bytes()).hexdigest()
@@ -25,20 +37,42 @@ def checksum(path):
     print(path.name,path.stat().st_size,digest)
 
 
-def package(target=None):
+def windows_package(web_ui, runtime_zip):
+    """Copy only known files from the verified archive, never the local runtime folder."""
+    raw=runtime_zip.read_bytes()
+    if sha256(raw).hexdigest()!=EMBED_SHA256:
+        raise ValueError('Python 3.14.11 Windows x64 원본 ZIP의 SHA-256이 일치하지 않습니다.')
+    dest=web_ui.with_name('offline-oss-audit-windows-x64.zip')
+    shutil.copyfile(web_ui,dest)
+    with ZipFile(BytesIO(raw)) as src, ZipFile(dest,'a',compression=ZIP_DEFLATED) as out:
+        for name in RUNTIME_FILES:
+            out.writestr('runtime/'+name,src.read(Path(name).name))
+        out.writestr('runtime/python314._pth',b'python314.zip\r\n.\r\n..\r\n')
+    with ZipFile(dest) as archive:
+        if archive.testzip() or len(set(archive.namelist()))!=len(archive.namelist()):
+            raise ValueError('Windows 배포 파일 압축 오류')
+    checksum(dest)
+
+
+def package(target=None, *, windows_runtime=None):
     target=Path(target) if target else ROOT/'dist'
-    target.mkdir(exist_ok=True)
+    target.mkdir(parents=True,exist_ok=True)
     # Use the same validated DB as the UI, including any explicit selection.
     catalog=Catalog()
     folder=catalog.folder
     stamp=folder.name
     server_form=target/f'servers-{stamp}.html'
-    with TemporaryDirectory(dir=target) as tmp, redirect_stdout(StringIO()):
-        scan.main(['--server-form','--catalog',str(folder),'--out',tmp])
-        server_form.write_bytes((Path(tmp)/'report.html').read_bytes())
-    checksum(server_form)
     credits=[ROOT/name for name in NOTICES]
     docs=[ROOT/'README.md',ROOT/'LICENSE.txt']+credits
+    with TemporaryDirectory(dir=target) as tmp, redirect_stdout(StringIO()):
+        scan.main(['--server-form','--catalog',str(folder),'--out',tmp])
+        # The HTML is also offered as a standalone download without the ZIP.
+        page=(Path(tmp)/'report.html').read_text('utf-8')
+        notices='\n\n'.join(escape(file.read_text('utf-8')) for file in [ROOT/'LICENSE.txt',*credits])
+        disclosure=('<details><summary>개인 비상업용 라이선스 및 자료 출처</summary>'
+                    '<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+notices+'</pre></details>')
+        server_form.write_text(page.replace('<footer>',disclosure+'<footer>',1),encoding='utf-8')
+    checksum(server_form)
     core=[ROOT/file for file in ('check.cmd','start-web.cmd','scan.py','webapp.py','audit/class_index.json')]+docs
     for subdir,exts in [('web',{'.css','.html','.js','.svg'}),('audit',{'.py','.css','.html','.js'}),
                         ('examples',{'.json'})]:
@@ -76,7 +110,13 @@ def package(target=None):
         if name=='catalog':
             unpack(dest.read_bytes())
         checksum(dest)
+        if name=='web-ui' and windows_runtime is not None:
+            windows_package(dest,windows_runtime)
 
 
 if __name__=='__main__':
-    package()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out',type=Path,help='배포 파일을 만들 폴더')
+    parser.add_argument('--windows-runtime',type=Path,help='python-3.14.11-embed-amd64.zip 원본 경로')
+    options=parser.parse_args()
+    package(options.out,windows_runtime=options.windows_runtime)
