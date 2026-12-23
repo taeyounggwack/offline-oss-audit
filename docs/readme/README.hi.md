@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../images/banner-v201.png" alt="Softi CVE OSS Audit — अपने कंप्यूटर पर बिना इंटरनेट के ओपन सोर्स लाइब्रेरी की जाँच करें" width="100%">
+  <img src="../images/banner.png" alt="Softi CVE OSS Audit — अपने कंप्यूटर पर बिना इंटरनेट के ओपन सोर्स लाइब्रेरी की जाँच करें" width="100%">
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="Softi CVE OSS Audit"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#शुरुआत-कैसे-करें"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,9 +76,9 @@
 
 डेस्कटॉप ऐप में ऑफ़लाइन डेटाबेस शामिल है। अलग से Python इंस्टॉल करने या ब्राउज़र खोलने की ज़रूरत नहीं है।
 
-| Softi CVE OSS Audit v2.0.1 | शुरुआत कैसे करें |
+| Softi CVE OSS Audit v1.0.0 | शुरुआत कैसे करें |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | ZIP से `OfflineOSSAudit.exe` निकालें और चलाएँ। सिर्फ़ यही फ़ाइल काफ़ी है। इसके साथ `_internal` फ़ोल्डर रखने की ज़रूरत नहीं है। |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | ZIP से `OfflineOSSAudit.exe` निकालें और चलाएँ। |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | अपने Mac के लिए सही DMG खोलें, `OfflineOSSAudit.app` को Applications फ़ोल्डर में खींचें और ऐप खोलें। |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | आर्काइव की सामग्री निकालें, `OfflineOSSAudit` फ़ोल्डर में जाएँ और `./OfflineOSSAudit` चलाएँ। |
 

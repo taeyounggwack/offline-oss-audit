@@ -15,7 +15,7 @@ param(
     [Parameter(Mandatory = $true)][string] $Publisher,
     [Parameter(Mandatory = $true)][string] $PublisherDisplayName,
     [ValidateNotNullOrEmpty()][string] $DisplayName,
-    [ValidatePattern('^[0-9]+(\.[0-9]+){3}$')][string] $Version = '2.0.1.0',
+    [ValidatePattern('^[0-9]+(\.[0-9]+){3}$')][string] $Version = '1.0.0.0',
     [Parameter(Mandatory = $true)][string] $MakeAppxPath,
     [Parameter(Mandatory = $true)][string] $OutputPath
 )

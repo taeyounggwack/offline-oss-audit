@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../images/banner-v201.png" alt="Softi CVE OSS Audit — 在自己的電腦上離線檢查開放原始碼函式庫" width="100%">
+  <img src="../images/banner.png" alt="Softi CVE OSS Audit — 在自己的電腦上離線檢查開放原始碼函式庫" width="100%">
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="Softi CVE OSS Audit"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#快速入門"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,9 +76,9 @@
 
 桌面版內建離線資料庫，無須另外安裝 Python 或開啟瀏覽器。
 
-| Softi CVE OSS Audit v2.0.1 | 快速入門 |
+| Softi CVE OSS Audit v1.0.0 | 快速入門 |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | 從 ZIP 壓縮檔解壓縮並執行 `OfflineOSSAudit.exe`。只需這個檔案，無須在同一目錄下保留 `_internal` 資料夾。 |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | 從 ZIP 壓縮檔解壓縮並執行 `OfflineOSSAudit.exe`。 |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | 開啟符合 Mac 晶片類型的 DMG 檔案，將 `OfflineOSSAudit.app` 拖到「應用程式」資料夾後開啟。 |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | 解壓縮後進入 `OfflineOSSAudit` 目錄，執行 `./OfflineOSSAudit`。 |
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner-v201.png" alt="Softi CVE OSS Audit — 프레임워크·라이브러리 취약점 점검기" width="100%">
+  <img src="docs/images/banner.png" alt="Softi CVE OSS Audit — 프레임워크·라이브러리 취약점 점검기" width="100%">
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="최신 릴리스"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="버전 v1.0.0"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#시작하기"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,7 +76,7 @@
 
 데스크톱 앱에는 기준 DB가 포함되어 있습니다. Python을 따로 설치하거나 브라우저를 열 필요가 없습니다.
 
-| Softi CVE OSS Audit v2.0.1 | 시작하기 |
+| Softi CVE OSS Audit v1.0.0 | 시작하기 |
 | --- | --- |
 | Windows x64 · [EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) / [ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | 서명된 `OfflineOSSAudit.exe` 하나로 실행됩니다. ZIP을 받았다면 먼저 압축을 풀어 주세요. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Mac의 칩에 맞는 DMG 파일을 열고 `OfflineOSSAudit.app`을 응용 프로그램 폴더로 끌어 놓은 뒤 실행하세요. |

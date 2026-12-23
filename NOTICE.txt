@@ -1,4 +1,4 @@
-오프라인 오픈소스 점검기 1.5
+프레임워크·라이브러리 취약점 점검기 (Softi CVE OSS Audit)
 이 파일을 기준 자료와 함께 보관하세요.
 
 • web-ui, online-update, source 배포 ZIP에는 Python 실행 환경이 포함되지 않습니다.

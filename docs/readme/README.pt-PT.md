@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../images/banner-v201.png" alt="Softi CVE OSS Audit — Verifique as bibliotecas de código aberto do seu PC sem ligação à Internet" width="100%">
+  <img src="../images/banner.png" alt="Softi CVE OSS Audit — Verifique as bibliotecas de código aberto do seu PC sem ligação à Internet" width="100%">
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="Softi CVE OSS Audit"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#primeiros-passos"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,9 +76,9 @@
 
 A aplicação de ambiente de trabalho inclui a base de dados offline. Não precisa de instalar o Python em separado nem de abrir um navegador.
 
-| Softi CVE OSS Audit v2.0.1 | Primeiros passos |
+| Softi CVE OSS Audit v1.0.0 | Primeiros passos |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Extraia o ficheiro `OfflineOSSAudit.exe` do ZIP e execute-o. Basta este ficheiro, sem a pasta `_internal`. |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Extraia o ficheiro `OfflineOSSAudit.exe` do ZIP e execute-o. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Abra o DMG adequado ao seu Mac, arraste `OfflineOSSAudit.app` para a pasta Aplicações e abra a aplicação. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | Extraia o ficheiro, aceda à pasta `OfflineOSSAudit` e execute `./OfflineOSSAudit`. |
 
