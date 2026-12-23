@@ -2,6 +2,7 @@
 .SYNOPSIS
 Build an unsigned x64 MSIX from the Windows PyInstaller onedir distribution.
 .DESCRIPTION
+Build the input with python packaging/desktop/build.py --onedir --out dist/desktop-onedir.
 Use the package identity and publisher values from Partner Center. AppDirectory
 contains OfflineOSSAudit.exe and _internal. OutputPath is the complete .msix
 filename outside that directory. MakeAppxPath is the Windows SDK MakeAppx.exe.
@@ -14,7 +15,7 @@ param(
     [Parameter(Mandatory = $true)][string] $Publisher,
     [Parameter(Mandatory = $true)][string] $PublisherDisplayName,
     [ValidateNotNullOrEmpty()][string] $DisplayName = 'Offline OSS Audit',
-    [ValidatePattern('^[0-9]+(\.[0-9]+){3}$')][string] $Version = '2.0.0.0',
+    [ValidatePattern('^[0-9]+(\.[0-9]+){3}$')][string] $Version = '2.0.1.0',
     [Parameter(Mandatory = $true)][string] $MakeAppxPath,
     [Parameter(Mandatory = $true)][string] $OutputPath
 )

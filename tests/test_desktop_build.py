@@ -1,0 +1,52 @@
+"""Check desktop packaging without installing or running Qt or PyInstaller."""
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+
+script = Path(__file__).resolve().parents[1] / 'packaging' / 'desktop' / 'build.py'
+spec = spec_from_file_location('desktop_build', script)
+build = module_from_spec(spec)
+spec.loader.exec_module(build)
+
+
+class DesktopBuildTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.out = Path(temp.name)
+        self.work = self.out / 'work'
+
+    def freeze(self, platform, **options):
+        with patch.object(build.sys, 'platform', platform), patch.object(build, 'licenses', return_value=self.work), \
+                patch.object(build.subprocess, 'run') as run:
+            bundle, executable = build.freeze(self.out, self.work, 'x86_64', **options)
+        return bundle, executable, run.call_args.args[0]
+
+    def test_windows_zip_only_contains_the_new_exe(self):
+        old = self.out / 'OfflineOSSAudit' / '_internal'
+        old.mkdir(parents=True)
+        (old / 'old.dll').write_bytes(b'previous build')
+        bundle, exe, args = self.freeze('win32')
+        self.assertIn('--onefile', args)
+        self.assertEqual(bundle, self.out / 'OfflineOSSAudit.exe')
+        self.assertEqual(exe, bundle)
+        exe.write_bytes(b'single exe')
+        with patch.object(build.sys, 'platform', 'win32'):
+            path = build.archive(bundle, self.work, 'x86_64')
+        self.assertEqual(path.name, 'OfflineOSSAudit-windows-x64.zip')
+        with ZipFile(path) as archive:
+            self.assertEqual(archive.namelist(), ['OfflineOSSAudit/OfflineOSSAudit.exe'])
+            self.assertEqual(archive.read(archive.namelist()[0]), exe.read_bytes())
+
+    def test_msix_and_linux_keep_directory_layout(self):
+        for platform, options, name in [('win32', {'onedir': True}, 'OfflineOSSAudit.exe'),
+                                        ('linux', {}, 'OfflineOSSAudit')]:
+            with self.subTest(platform=platform):
+                bundle, exe, args = self.freeze(platform, **options)
+                self.assertIn('--onedir', args)
+                self.assertEqual(bundle, self.out / 'OfflineOSSAudit')
+                self.assertEqual(exe, bundle / name)

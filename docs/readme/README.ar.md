@@ -76,9 +76,9 @@
 
 يتضمن تطبيق سطح المكتب قاعدة بيانات للعمل دون اتصال. لا تحتاج إلى تثبيت Python بشكل منفصل أو فتح المتصفح.
 
-| Offline OSS Audit v2.0.0 | بدء الاستخدام |
+| Offline OSS Audit v2.0.1 | بدء الاستخدام |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | استخرج محتويات ملف ZIP بالكامل إلى مجلد جديد، ثم شغّل `OfflineOSSAudit.exe`. |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | استخرج `OfflineOSSAudit.exe` من ملف ZIP وشغّله. يكفي هذا الملف وحده، ولا حاجة إلى مجلد `_internal` بجانبه. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | افتح ملف DMG المناسب لجهاز Mac، واسحب `OfflineOSSAudit.app` إلى مجلد التطبيقات، ثم شغّل التطبيق. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | فك ضغط الأرشيف وانتقل إلى مجلد `OfflineOSSAudit`، ثم شغّل `./OfflineOSSAudit`. |
 

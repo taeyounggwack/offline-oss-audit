@@ -11,6 +11,7 @@ import sys
 import sysconfig
 import tarfile
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -82,9 +83,10 @@ def sign_mac_helper(bundle):
     subprocess.run(['codesign', '--verify', '--deep', '--strict', bundle], check=True)
 
 
-def freeze(output, work, arch):
+def freeze(output, work, arch, onedir=False):
+    onefile = sys.platform == 'win32' and not onedir
     args = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--noupx',
-            '--onedir', '--windowed', '--name', NAME, '--distpath', output,
+            '--onefile' if onefile else '--onedir', '--windowed', '--name', NAME, '--distpath', output,
             '--specpath', work, '--workpath', work / 'build',
             '--hidden-import', 'PySide6.QtWebEngineCore', '--hidden-import', 'PySide6.QtWebEngineWidgets',
             '--add-data', f'{licenses(work)}:licenses']
@@ -98,6 +100,9 @@ def freeze(output, work, arch):
         args.extend(['--icon', mac_icon(work), '--target-arch', arch,
                      '--osx-bundle-identifier', 'io.github.taeyounggwack.offline-oss-audit'])
     subprocess.run([*args, ROOT / 'desktop.py'], cwd=ROOT, check=True)
+    if onefile:
+        executable = output / (NAME + '.exe')
+        return executable, executable
     if sys.platform == 'darwin':
         bundle = output / (NAME + '.app')
         sign_mac_helper(bundle)
@@ -106,9 +111,34 @@ def freeze(output, work, arch):
     return folder, folder / (NAME + '.exe' if sys.platform == 'win32' else NAME)
 
 
+def verify_bundle(bundle, executable):
+    if not executable.is_file():
+        raise FileNotFoundError(executable)
+    if bundle == executable:
+        # The one-file bootloader only extracts the Qt runtime at launch.
+        from PyInstaller.archive.readers import CArchiveReader
+        entries = {Path(name).as_posix() for name in CArchiveReader(executable).toc}
+        required = {path.relative_to(ROOT).as_posix() for path in app_files()}
+        required.update(('PySide6/QtWebEngineProcess.exe', 'PySide6/resources/qtwebengine_resources.pak',
+                         'licenses/README.txt', 'licenses/versions.txt'))
+        missing = required - entries
+        if missing:
+            raise FileNotFoundError('Missing bundled files: ' + ', '.join(sorted(missing)))
+    else:
+        helper = 'QtWebEngineProcess.exe' if sys.platform == 'win32' else 'QtWebEngineProcess'
+        if not any(bundle.rglob(helper)) or not any(bundle.rglob('qtwebengine_resources.pak')):
+            raise FileNotFoundError('Incomplete Qt WebEngine runtime')
+
+
 def archive(bundle, work, arch):
     out = bundle.parent
     if sys.platform == 'win32':
+        if bundle.is_file():
+            # Keep the release signing path and never include a previous onedir build.
+            path = out / (NAME + '-windows-x64.zip')
+            with ZipFile(path, 'w') as package:
+                package.write(bundle, f'{NAME}/{bundle.name}')
+            return path
         return Path(shutil.make_archive(str(out / (NAME + '-windows-x64')), 'zip', out, bundle.name))
     if sys.platform == 'linux':
         path = out / (NAME + '-linux-x64.tar.gz')
@@ -130,6 +160,7 @@ def archive(bundle, work, arch):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=ROOT / 'dist' / 'desktop')
+    parser.add_argument('--onedir', action='store_true', help='Build a Windows directory for MSIX instead of a single EXE')
     parser.add_argument('--smoke-test', action='store_true', help='Run the frozen app before archiving')
     options = parser.parse_args()
     arch = platform.machine().lower().replace('amd64', 'x86_64')
@@ -141,10 +172,8 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix='desktop-', dir=output) as temp:
         work = Path(temp)
-        bundle, executable = freeze(output, work, arch)
-        helper = 'QtWebEngineProcess.exe' if sys.platform == 'win32' else 'QtWebEngineProcess'
-        if not executable.is_file() or not any(bundle.rglob(helper)) or not any(bundle.rglob('qtwebengine_resources.pak')):
-            raise FileNotFoundError('Incomplete application or Qt WebEngine runtime')
+        bundle, executable = freeze(output, work, arch, onedir=options.onedir)
+        verify_bundle(bundle, executable)
         if options.smoke_test:
             subprocess.run([executable, '--smoke-test'], cwd=work, timeout=120, check=True)
         path = archive(bundle, work, arch)

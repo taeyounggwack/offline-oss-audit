@@ -76,9 +76,9 @@
 
 Aplikacja komputerowa zawiera bazę danych offline. Nie wymaga osobnej instalacji Pythona ani przeglądarki.
 
-| Offline OSS Audit v2.0.0 | Pierwsze kroki |
+| Offline OSS Audit v2.0.1 | Pierwsze kroki |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Rozpakuj całe archiwum ZIP do nowego folderu i uruchom `OfflineOSSAudit.exe`. |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Wyodrębnij `OfflineOSSAudit.exe` z archiwum ZIP i uruchom go. Wystarczy sam plik EXE, bez folderu `_internal`. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Otwórz obraz DMG odpowiedni dla swojego Maca, przeciągnij `OfflineOSSAudit.app` do folderu Aplikacje i uruchom aplikację. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | Rozpakuj archiwum, przejdź do katalogu `OfflineOSSAudit` i wykonaj polecenie `./OfflineOSSAudit`. |
 

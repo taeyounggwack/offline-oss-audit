@@ -76,9 +76,9 @@
 
 Aplikasi desktop sudah dilengkapi basis data luring. Anda tidak perlu memasang Python secara terpisah atau membuka peramban.
 
-| Offline OSS Audit v2.0.0 | Mulai menggunakan aplikasi |
+| Offline OSS Audit v2.0.1 | Mulai menggunakan aplikasi |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Ekstrak seluruh isi ZIP ke folder baru, lalu jalankan `OfflineOSSAudit.exe`. |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Ekstrak `OfflineOSSAudit.exe` dari ZIP, lalu jalankan. Aplikasi ini hanya memerlukan satu berkas tersebut dan tidak memerlukan folder `_internal`. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Buka DMG yang sesuai dengan Mac Anda, seret `OfflineOSSAudit.app` ke folder Aplikasi, lalu buka aplikasi. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | Ekstrak arsip, masuk ke direktori `OfflineOSSAudit`, lalu jalankan `./OfflineOSSAudit`. |
 

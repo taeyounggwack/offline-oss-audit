@@ -76,9 +76,9 @@
 
 デスクトップ版にはオフラインデータベースが含まれています。Python のインストールやブラウザーの起動は不要です。
 
-| Offline OSS Audit v2.0.0 | はじめに |
+| Offline OSS Audit v2.0.1 | はじめに |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | ZIP ファイルを新しいフォルダーにすべて展開し、`OfflineOSSAudit.exe` を実行します。 |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | ZIP から `OfflineOSSAudit.exe` を取り出して実行します。EXE ファイル単体で動作するため、`_internal` フォルダーは不要です。 |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | お使いの Mac に合った DMG を開き、`OfflineOSSAudit.app` を「アプリケーション」にドラッグして起動します。 |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | アーカイブを展開し、`OfflineOSSAudit` ディレクトリで `./OfflineOSSAudit` を実行します。 |
 

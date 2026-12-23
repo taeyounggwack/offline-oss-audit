@@ -76,9 +76,9 @@
 
 Masaüstü uygulaması çevrimdışı veritabanını içerir. Ayrıca Python kurmanız veya tarayıcı açmanız gerekmez.
 
-| Offline OSS Audit v2.0.0 | Başlangıç |
+| Offline OSS Audit v2.0.1 | Başlangıç |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | ZIP arşivinin tamamını yeni bir klasöre çıkarın ve `OfflineOSSAudit.exe` dosyasını çalıştırın. |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | `OfflineOSSAudit.exe` dosyasını ZIP arşivinden çıkarıp çalıştırın. Bu dosya tek başına çalışır, yanında `_internal` klasörü gerekmez. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Mac’inize uygun DMG dosyasını açın, `OfflineOSSAudit.app` dosyasını Uygulamalar klasörüne sürükleyin ve uygulamayı başlatın. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | Arşivi çıkarın, `OfflineOSSAudit` dizinine geçin ve `./OfflineOSSAudit` komutunu çalıştırın. |
 

@@ -76,9 +76,9 @@
 
 桌面版內建離線資料庫，無須另外安裝 Python 或開啟瀏覽器。
 
-| Offline OSS Audit v2.0.0 | 快速入門 |
+| Offline OSS Audit v2.0.1 | 快速入門 |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | 將 ZIP 檔完整解壓縮到新資料夾，然後執行 `OfflineOSSAudit.exe`。 |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | 從 ZIP 壓縮檔解壓縮並執行 `OfflineOSSAudit.exe`。只需這個檔案，無須在同一目錄下保留 `_internal` 資料夾。 |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | 開啟符合 Mac 晶片類型的 DMG 檔案，將 `OfflineOSSAudit.app` 拖到「應用程式」資料夾後開啟。 |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | 解壓縮後進入 `OfflineOSSAudit` 目錄，執行 `./OfflineOSSAudit`。 |
 

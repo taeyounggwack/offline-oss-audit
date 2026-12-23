@@ -76,9 +76,9 @@
 
 แอปเดสก์ท็อปมีฐานข้อมูลออฟไลน์ในตัว ไม่ต้องติดตั้ง Python เพิ่มหรือเปิดเบราว์เซอร์
 
-| Offline OSS Audit v2.0.0 | เริ่มต้นใช้งาน |
+| Offline OSS Audit v2.0.1 | เริ่มต้นใช้งาน |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | แตกไฟล์ ZIP ทั้งหมดไปยังโฟลเดอร์ใหม่ แล้วเรียกใช้ `OfflineOSSAudit.exe` |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | แตกไฟล์ ZIP แล้วเรียกใช้ `OfflineOSSAudit.exe` ใช้เพียงไฟล์นี้ไฟล์เดียวได้เลย โดยไม่ต้องมีโฟลเดอร์ `_internal` |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | เปิดไฟล์ DMG ที่ตรงกับชิปของ Mac ลาก `OfflineOSSAudit.app` ไปไว้ในโฟลเดอร์แอปพลิเคชัน แล้วเปิดแอป |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | แตกไฟล์ เข้าไปที่โฟลเดอร์ `OfflineOSSAudit` แล้วเรียกใช้ `./OfflineOSSAudit` |
 

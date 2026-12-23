@@ -14,9 +14,11 @@
 
 | 환경 | 실행 방법 |
 | --- | --- |
-| Windows x64 | `OfflineOSSAudit-windows-x64.zip`을 모두 풀고 `OfflineOSSAudit.exe`를 실행하세요. 옆에 있는 `_internal` 폴더도 필요합니다. |
+| Windows x64 | [서명된 단일 EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe)를 내려받아 실행하세요. ZIP을 받았다면 압축을 풀고 `OfflineOSSAudit.exe`만 옮겨도 됩니다. |
 | macOS | Apple Silicon은 `macos-arm64.dmg`, Intel은 `macos-x64.dmg`로 끝나는 파일을 열고 앱을 응용 프로그램으로 옮기세요. Apple 개발자 공증이 없는 앱은 macOS 보안 설정에 따라 실행이 제한될 수 있습니다. |
 | Linux x64 | 그래픽 데스크톱에서 `tar -xzf OfflineOSSAudit-linux-x64.tar.gz`로 풀고 `./OfflineOSSAudit/OfflineOSSAudit`를 실행하세요. 배포판의 그래픽 라이브러리와 글꼴이 필요합니다. |
+
+Windows 2.0.1부터는 EXE 하나로 실행됩니다. 실행할 때마다 Python과 화면 표시 엔진을 Windows 임시 폴더에 풀기 때문에 창이 뜨기까지 시간이 조금 더 걸릴 수 있습니다. 정상 종료하면 임시 파일이 정리됩니다. 기존 데스크톱 앱의 DB, 언어 설정, 검사 기록은 그대로 사용합니다. 2.0.0도 계속 사용한다면 해당 버전의 `_internal` 폴더를 유지하세요.
 
 1. 첫 실행 언어는 한국어입니다. 오른쪽 위 지구본에서 언어를 선택하면 다음 실행에도 유지됩니다. 세부 공지와 일부 설명은 원문 또는 영어로 표시됩니다.
 2. **폴더 검사 → 폴더 선택**에서 검사할 폴더를 고르고 **검사 시작**을 누르세요. **보고서 열기**를 누르면 앱의 별도 창에 결과가 표시됩니다.
@@ -30,6 +32,8 @@
 저장소를 복제했다면 Python 3.11 이상을 준비하세요. Windows에서는 `start-web.cmd`, 다른 운영체제에서는 `python webapp.py`로 시작합니다. 기본 DB가 포함되어 있어 첫 검사 전에 따로 내려받을 자료는 없습니다.
 
 데스크톱 창을 소스에서 실행하려면 별도 Python 가상 환경에 `python -m pip install -r packaging/desktop/requirements.txt`로 의존성을 설치한 뒤 `python desktop.py`를 실행합니다. 해당 운영체제용 배포 파일을 만들려면 `python packaging/desktop/build.py --smoke-test`를 사용하세요.
+
+Windows에서는 기본으로 `dist/desktop/OfflineOSSAudit.exe`와 이 파일 하나를 담은 배포 ZIP이 생성됩니다. MSIX 제작이나 Qt 라이브러리 교체를 위한 폴더형 빌드는 `python packaging/desktop/build.py --onedir --out dist/desktop-onedir --smoke-test`로 만드세요. 이때 `Build-Msix.ps1`의 `-AppDirectory`는 `dist/desktop-onedir/OfflineOSSAudit`입니다.
 
 ## Windows에서 웹 버전 시작하기
 

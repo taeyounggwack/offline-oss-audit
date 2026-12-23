@@ -19,7 +19,7 @@ from audit.catalog import Catalog, DATA_FILES
 from audit.fingerprints import merge_index
 from audit.bundles import NOTICES, unpack
 
-ALLOWED={'.py','.cmd','.md','.js','.cjs','.css','.svg','.html','.json','.gz','.txt'}
+ALLOWED={'.py','.cmd','.md','.js','.cjs','.css','.svg','.html','.json','.gz','.txt','.ico','.png','.ps1','.in'}
 
 # Python 3.14.11 Windows embeddable package (64-bit), pinned to the python.org release.
 EMBED_SHA256='52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964'
@@ -84,12 +84,19 @@ def package(target=None, *, windows_runtime=None):
              'maven_deps.py','supplement.py','class_index.py','class_update.py',
              'packages.json','license-samples.json','egov.py','egov-bom.json')]
     tests=[p for p in sorted((ROOT/'tests').iterdir()) if p.is_file() and p.suffix in ('.py','.cjs')]
+    # Include only the reviewed build inputs, never local signing files or generated binaries.
+    desktop=[ROOT/'packaging'/f for f in (
+        'desktop/build.py','desktop/requirements.txt','desktop/icon.png',
+        'desktop/licenses/README.txt','desktop/licenses/GPL-3.0.txt',
+        'desktop/licenses/LGPL-2.1.txt','desktop/licenses/LGPL-3.0.txt',
+        'windows/OfflineOSSAudit.ico','windows/Build-Msix.ps1','windows/AppxManifest.xml.in',
+        'windows/Assets/StoreLogo.png','windows/Assets/Square44x44Logo.png','windows/Assets/Square150x150Logo.png')]
     packs={
         'web-ui':core+data,
         'catalog':data+credits,
         'online-update':updater+[ROOT/'audit'/f for f in ('__init__.py','versions.py','catalog.py','java.py',
              'maven_deps.py','fingerprints.py','class_signatures.py')]+docs,
-        'source':core+data+updater+[ROOT/'tools/portable.py',ROOT/'tools/update.cmd',ROOT/'desktop.py']+tests,
+        'source':core+data+updater+[ROOT/'tools/portable.py',ROOT/'tools/update.cmd',ROOT/'desktop.py']+desktop+tests,
     }
     for name,files in packs.items():
         dest=target/f'{name}-{stamp}.zip'

@@ -23,8 +23,12 @@ describe an alternative licensing option.
 
 Users may replace the shared libraries with compatible modified versions
 and reverse-engineer the application to debug modifications to these libraries.
-To do so, extract a writable copy of this distribution and replace the
-corresponding libraries under _internal/PySide6 and _internal/shiboken6.
+The single Windows EXE unpacks these notices and libraries into a temporary
+directory while running. For a persistent, editable copy, build the same
+source release with the dependencies in packaging/desktop/requirements.txt
+and run python packaging/desktop/build.py --onedir --out dist/desktop-onedir.
+In Windows and Linux directory builds, replace the corresponding libraries
+under _internal/PySide6 and _internal/shiboken6 in a writable copy.
 For macOS the libraries are under Contents/Frameworks in the .app bundle.
 Preserve the directory layout, library names, Python ABI and architecture.
 On macOS, sign the modified bundle again with your own signing identity.
