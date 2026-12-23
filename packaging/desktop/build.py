@@ -5,6 +5,8 @@ from importlib.metadata import distribution
 import json
 from pathlib import Path
 import platform
+import plistlib
+from runpy import run_path
 import shutil
 import subprocess
 import sys
@@ -16,6 +18,10 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 NAME = 'OfflineOSSAudit'
+PRODUCT = run_path(str(ROOT / 'audit' / '__init__.py'))
+TITLE = PRODUCT['PRODUCT_NAME']
+TITLE_EN = PRODUCT['PRODUCT_NAME_EN']
+VERSION = PRODUCT['__version__']
 CATALOG = ROOT / 'catalogs' / '2026-12-22_174131'
 NOTICES = ('LICENSE.txt', 'NOTICE.txt', 'LICENSE-endoflife.txt')
 
@@ -56,6 +62,28 @@ def app_files():
     yield HERE / 'icon.png'
 
 
+def windows_version(work):
+    """Give Explorer and Task Manager the display name while keeping the download name stable."""
+    version = tuple(map(int, VERSION.split('.'))) + (0,)
+    info = work / 'version.txt'
+    info.write_text(f"""VSVersionInfo(
+    ffi=FixedFileInfo(filevers={version}, prodvers={version}),
+    kids=[StringFileInfo([StringTable('041204B0', [
+        StringStruct('FileDescription', {TITLE!r}),
+        StringStruct('ProductName', {TITLE!r}),
+        StringStruct('OriginalFilename', '{NAME}.exe'),
+        StringStruct('FileVersion', '{VERSION}'),
+        StringStruct('ProductVersion', '{VERSION}')
+    ]), StringTable('040904B0', [
+        StringStruct('FileDescription', {TITLE_EN!r}),
+        StringStruct('ProductName', {TITLE_EN!r}),
+        StringStruct('OriginalFilename', '{NAME}.exe'),
+        StringStruct('FileVersion', '{VERSION}'),
+        StringStruct('ProductVersion', '{VERSION}')
+    ])]), VarFileInfo([VarStruct('Translation', [0x0412, 1200, 0x0409, 1200])])])""", encoding='utf8')
+    return info
+
+
 def mac_icon(work):
     iconset = work / (NAME + '.iconset')
     iconset.mkdir()
@@ -71,15 +99,19 @@ def mac_icon(work):
 
 def sign_mac_helper(bundle):
     """Retain Qt's own helper entitlements when PyInstaller rewrites framework paths."""
+    info = bundle / 'Contents' / 'Info.plist'
+    properties = plistlib.loads(info.read_bytes())
+    properties.update(CFBundleDisplayName=TITLE, CFBundleShortVersionString=VERSION, CFBundleVersion=VERSION)
+    info.write_bytes(plistlib.dumps(properties))
+    sign = ['codesign', '--force', '--sign', '-', '--timestamp=none']
     framework = next((bundle / 'Contents' / 'Frameworks').rglob('QtWebEngineCore.framework'))
     helper = next(framework.rglob('QtWebEngineProcess.app'))
     entitlements = helper / 'Contents' / 'Resources' / 'QtWebEngineProcess.entitlements'
     if entitlements.is_file():
-        sign = ['codesign', '--force', '--sign', '-', '--timestamp=none']
         subprocess.run([*sign, '--entitlements', entitlements, helper], check=True)
         # Reseal the containing bundles from the inside out, leaving the helper intact.
         subprocess.run([*sign, framework], check=True)
-        subprocess.run([*sign, bundle], check=True)
+    subprocess.run([*sign, bundle], check=True)
     subprocess.run(['codesign', '--verify', '--deep', '--strict', bundle], check=True)
 
 
@@ -95,7 +127,8 @@ def freeze(output, work, arch, onedir=False):
             raise ValueError(f'Expected a regular bundled file: {path}')
         args.extend(['--add-data', f'{path}:{path.parent.relative_to(ROOT)}'])
     if sys.platform == 'win32':
-        args.extend(['--icon', HERE.parent / 'windows' / (NAME + '.ico')])
+        args.extend(['--icon', HERE.parent / 'windows' / (NAME + '.ico'),
+                     '--version-file', windows_version(work)])
     elif sys.platform == 'darwin':
         args.extend(['--icon', mac_icon(work), '--target-arch', arch,
                      '--osx-bundle-identifier', 'io.github.taeyounggwack.offline-oss-audit'])
@@ -152,7 +185,7 @@ def archive(bundle, work, arch):
     subprocess.run(['ditto', bundle, volume / bundle.name], check=True)
     (volume / 'Applications').symlink_to('/Applications', target_is_directory=True)
     subprocess.run(['hdiutil', 'create', '-ov', '-format', 'UDZO', '-fs', 'HFS+',
-                    '-volname', 'Offline OSS Audit', '-srcfolder', volume, path], check=True)
+                    '-volname', TITLE_EN, '-srcfolder', volume, path], check=True)
     subprocess.run(['hdiutil', 'verify', path], check=True)
     return path
 

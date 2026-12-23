@@ -14,7 +14,7 @@ param(
     [Parameter(Mandatory = $true)][string] $IdentityName,
     [Parameter(Mandatory = $true)][string] $Publisher,
     [Parameter(Mandatory = $true)][string] $PublisherDisplayName,
-    [ValidateNotNullOrEmpty()][string] $DisplayName = 'Offline OSS Audit',
+    [ValidateNotNullOrEmpty()][string] $DisplayName,
     [ValidatePattern('^[0-9]+(\.[0-9]+){3}$')][string] $Version = '2.0.1.0',
     [Parameter(Mandatory = $true)][string] $MakeAppxPath,
     [Parameter(Mandatory = $true)][string] $OutputPath
@@ -62,6 +62,9 @@ function Copy-AppPayload([IO.DirectoryInfo] $Source, [string] $Destination) {
 # Assign XML values through the DOM so publisher names and display text are escaped.
 $manifest = New-Object System.Xml.XmlDocument
 $manifest.Load((Join-Path $PSScriptRoot 'AppxManifest.xml.in'))
+if (-not $PSBoundParameters.ContainsKey('DisplayName')) {
+    $DisplayName = $manifest.Package.Properties.DisplayName
+}
 $manifest.Package.Identity.SetAttribute('Name', $IdentityName)
 $manifest.Package.Identity.SetAttribute('Publisher', $Publisher)
 $manifest.Package.Identity.SetAttribute('Version', $Version)

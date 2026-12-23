@@ -13,7 +13,6 @@
     let result;
     if(Object.hasOwn(values.en,key))result=text(key);
     else if(key.startsWith('예) '))result='e.g. '+key.slice(3);
-    else if(key.startsWith('오픈소스 점검기 v'))result=text('오픈소스 점검기')+' '+key.slice('오픈소스 점검기 '.length);
     else if(key.startsWith('＋ '))result='＋ '+text(key.slice(2));
     else{
       const clean=key.replace(/(\d)(?:건|종|개)(?=$|[\s·/)])/gu,'$1');
@@ -60,6 +59,17 @@
       else if(!change.target.closest(protectedFields))update(change.target,change.attributeName);
     }
   });
+  function updateTitle(){
+    const brand=document.querySelector('.brand')?.textContent.trim();
+    if(!brand)return;
+    const heading=document.querySelector('.page:not([hidden]) h1');
+    if(heading)document.title=heading.firstChild.textContent.trim()+' | '+brand;
+    else if(document.getElementById('data')){
+      // Keep the project name verbatim, even for reports saved before the rename.
+      const separator=document.title.lastIndexOf(' · ');
+      if(separator>=0)document.title=document.title.slice(0,separator)+' · '+brand;
+    }
+  }
   function setLanguage(next){
     observer.disconnect();
     const previous=code;
@@ -68,8 +78,7 @@
     document.documentElement.dir=['ar','fa'].includes(code)?'rtl':'ltr';
     if(previous!=='ko'||code!=='ko')apply(document.body);
     if(code!=='ko')observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributeFilter:attrs});
-    const title=document.querySelector('[data-tab][aria-current]');
-    if(title)document.title=title.textContent.trim()+' | Offline OSS Audit';
+    updateTitle();
   }
   function setup(initial,save){
     const select=document.getElementById('language');
@@ -84,7 +93,7 @@
       }finally{select.value=code;select.disabled=false}
     };
   }
-  window.auditLocale={setup};
+  window.auditLocale={setup,updateTitle};
   document.addEventListener('DOMContentLoaded',()=>{
     if(document.getElementById('data')&&!document.getElementById('language'))setLanguage(document.documentElement.lang);
   },{once:true});

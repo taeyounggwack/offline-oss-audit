@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../images/banner.jpg" alt="Offline OSS Audit — ตรวจสอบไลบรารีโอเพนซอร์สแบบออฟไลน์บนคอมพิวเตอร์ของคุณ" width="100%">
+  <img src="../images/banner-v201.png" alt="Softi CVE OSS Audit — ตรวจสอบไลบรารีโอเพนซอร์สแบบออฟไลน์บนคอมพิวเตอร์ของคุณ" width="100%">
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="Offline OSS Audit"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="Softi CVE OSS Audit"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#เริ่มต้นใช้งาน"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,7 +76,7 @@
 
 แอปเดสก์ท็อปมีฐานข้อมูลออฟไลน์ในตัว ไม่ต้องติดตั้ง Python เพิ่มหรือเปิดเบราว์เซอร์
 
-| Offline OSS Audit v2.0.1 | เริ่มต้นใช้งาน |
+| Softi CVE OSS Audit v2.0.1 | เริ่มต้นใช้งาน |
 | --- | --- |
 | [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | แตกไฟล์ ZIP แล้วเรียกใช้ `OfflineOSSAudit.exe` ใช้เพียงไฟล์นี้ไฟล์เดียวได้เลย โดยไม่ต้องมีโฟลเดอร์ `_internal` |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | เปิดไฟล์ DMG ที่ตรงกับชิปของ Mac ลาก `OfflineOSSAudit.app` ไปไว้ในโฟลเดอร์แอปพลิเคชัน แล้วเปิดแอป |

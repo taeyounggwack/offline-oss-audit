@@ -4,10 +4,14 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from audit.catalog import DATA_FILES, folders_in
-from desktop import RESOURCES, allowed_resource, download_name, popup_target, seed_catalog
+from desktop import DATA_APP_NAME, RESOURCES, TITLE, allowed_resource, download_name, popup_target, seed_catalog
 
 
 class CatalogSetup(unittest.TestCase):
+    def test_product_rename_keeps_existing_data_location(self):
+        self.assertEqual(DATA_APP_NAME, 'Offline OSS Audit')
+        self.assertEqual(TITLE, '프레임워크·라이브러리 취약점 점검기')
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

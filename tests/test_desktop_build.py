@@ -19,6 +19,7 @@ class DesktopBuildTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.out = Path(temp.name)
         self.work = self.out / 'work'
+        self.work.mkdir()
 
     def freeze(self, platform, **options):
         with patch.object(build.sys, 'platform', platform), patch.object(build, 'licenses', return_value=self.work), \
@@ -32,6 +33,10 @@ class DesktopBuildTests(unittest.TestCase):
         (old / 'old.dll').write_bytes(b'previous build')
         bundle, exe, args = self.freeze('win32')
         self.assertIn('--onefile', args)
+        info = args[args.index('--version-file') + 1].read_text(encoding='utf8')
+        self.assertIn(build.TITLE, info)
+        self.assertIn(build.TITLE_EN, info)
+        self.assertIn(build.VERSION, info)
         self.assertEqual(bundle, self.out / 'OfflineOSSAudit.exe')
         self.assertEqual(exe, bundle)
         exe.write_bytes(b'single exe')

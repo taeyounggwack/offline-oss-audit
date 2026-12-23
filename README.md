@@ -1,14 +1,16 @@
 <p align="center">
-  <img src="docs/images/banner.jpg" alt="Offline OSS Audit — 내 PC에서 인터넷 없이 오픈소스 라이브러리를 점검하세요" width="100%">
+  <img src="docs/images/banner-v201.png" alt="Softi CVE OSS Audit — 프레임워크·라이브러리 취약점 점검기" width="100%">
 </p>
 
 <p align="center">
-  <b>내 PC에서 인터넷 없이 오픈소스 라이브러리를 점검하세요</b><br>
-  폴더나 JAR 파일을 선택하면 사용 중인 라이브러리의 버전과 관련 보안 공지, 수정 버전을 보여줍니다.
+  <b>프레임워크·라이브러리 취약점 점검기</b><br>
+  프로젝트 폴더나 JAR 파일을 선택하면 사용 중인 버전을 오프라인 DB의 보안 공지와 대조합니다.<br>
+  전자정부 표준프레임워크, Spring, MyBatis, Log4j 등 주요 구성요소를 내 PC에서 확인하세요.
 </p>
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><b>Windows x64 단일 EXE 받기</b></a> ·
+  <a href="#주요-점검-대상">주요 점검 대상</a> ·
   <a href="#시작하기">시작하기</a> ·
   <a href="#명령행">명령행</a> ·
   <a href="GUIDE.md">사용 설명서</a> ·
@@ -48,22 +50,20 @@
   <a href="docs/readme/README.bn-BD.md">বাংলা</a>
 </p>
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <b>폴더 검사</b><br>
-      폴더 안의 설정 파일과 JAR에서 라이브러리 이름과 버전을 찾습니다.
-    </td>
-    <td width="33%" valign="top">
-      <b>서버 버전</b><br>
-      Redis나 Tomcat 버전을 입력하면 관련 공지와 지원 이력을 보여줍니다.
-    </td>
-    <td width="33%" valign="top">
-      <b>로컬 보고서</b><br>
-      내 PC에서 검사하고 결과를 HTML과 JSON으로 저장합니다.
-    </td>
-  </tr>
-</table>
+## 주요 점검 대상
+
+| 분류 | 대표 제품 | 무엇을 확인하나요? |
+| --- | --- | --- |
+| 공공·업무 프레임워크 | 전자정부 표준프레임워크(eGovFrame) | 실행환경 모듈의 버전을 정식 배포 이력과 비교하고, 함께 사용하는 Spring 등은 모듈별로 점검합니다. |
+| 웹·인증 프레임워크 | Spring Framework, Spring Boot, Spring Security | 설정 파일과 배포 파일에서 모듈별 버전을 찾아 보안 공지의 영향 범위와 대조합니다. |
+| 데이터베이스 연동 | MyBatis, MyBatis-Spring, Hibernate | 데이터베이스에 연결할 때 쓰는 라이브러리의 버전과 관련 보안 공지를 확인합니다. |
+| 로깅·데이터 처리 | Log4j, Logback, Jackson | WAR 안의 JAR까지 살펴보고 `log4j-core`와 `log4j-api`처럼 이름이 비슷한 모듈을 구분합니다. |
+| 웹 화면 | jQuery, Bootstrap, React, Vue | 패키지 목록과 잠금 파일, 일부 JS·CSS 파일에 남은 버전 정보를 확인합니다. |
+| 서버·실행 환경 | Tomcat, Redis, Java | 실제 운영 버전을 입력하면 DB에 수록된 보안 공지와 지원 종료 이력을 확인할 수 있습니다. |
+
+예를 들어 **Log4j** 공지가 해당되는지 확인하려면 배포한 WAR가 있는 폴더를 검사하세요. 보고서에서 `log4j-core`가 발견된 위치와 버전을 확인하고, 일치하는 공지에 수정 버전이 있으면 함께 볼 수 있습니다.
+
+검사 결과는 알려진 취약점의 영향 범위와 버전을 비교한 것입니다. 실제 영향은 사용 기능과 적용한 패치에 따라 달라집니다. [지원 형식과 검사 한계](GUIDE.md#검사-범위)
 
 ## 이렇게 사용합니다
 
@@ -76,7 +76,7 @@
 
 데스크톱 앱에는 기준 DB가 포함되어 있습니다. Python을 따로 설치하거나 브라우저를 열 필요가 없습니다.
 
-| Offline OSS Audit v2.0.1 | 시작하기 |
+| Softi CVE OSS Audit v2.0.1 | 시작하기 |
 | --- | --- |
 | Windows x64 · [EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) / [ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | 서명된 `OfflineOSSAudit.exe` 하나로 실행됩니다. ZIP을 받았다면 먼저 압축을 풀어 주세요. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Mac의 칩에 맞는 DMG 파일을 열고 `OfflineOSSAudit.app`을 응용 프로그램 폴더로 끌어 놓은 뒤 실행하세요. |
@@ -134,4 +134,4 @@
 
 [기업·기관 사용 문의 ↗](https://www.softi.co.kr/contact)
 
-소프트아이 문의 양식에서 **관심 서비스 → 기타**를 선택하고, 문의 내용에 **Offline OSS Audit**, 사용 목적과 예상 사용자 수를 적어 주세요. 회사나 기관에서 사용하려면 사전에 별도의 서면 허락을 받아야 합니다.
+소프트아이 문의 양식에서 **관심 서비스 → 기타**를 선택하고, 문의 내용에 **Softi CVE OSS Audit**, 사용 목적과 예상 사용자 수를 적어 주세요. 회사나 기관에서 사용하려면 사전에 별도의 서면 허락을 받아야 합니다.

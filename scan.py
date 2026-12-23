@@ -18,7 +18,7 @@ def offline_only(event, args):
 if __name__ == '__main__':
     sys.addaudithook(offline_only)
 
-from audit import __version__
+from audit import PRODUCT_NAME, __version__
 from audit.catalog import Catalog, ROOT, read_json
 from audit.checks import assess, link_dependencies, summary, STATES
 from audit.discovery import discover
@@ -108,7 +108,7 @@ def interactive_servers(inv,values,catalog):
 
 
 def parse_args(argv):
-    parser = argparse.ArgumentParser(description='구성 파일과 배포 파일을 읽어 로컬 기준 자료와 대조합니다. 인터넷에 연결하지 않습니다.',
+    parser = argparse.ArgumentParser(description=PRODUCT_NAME+' · 구성 파일과 배포 파일을 읽어 로컬 기준 자료와 대조합니다. 인터넷에 연결하지 않습니다.',
         epilog='예) check.cmd "D:\\project" --redis 7.2.4 --tomcat 10.1.46  또는  check.cmd redis 7.2.4')
     parser.add_argument('target',nargs='*',metavar='폴더')
     parser.add_argument('--server',action='append',default=[],metavar='제품=버전',help='여러 번 사용 가능 · '+', '.join(SERVERS))
@@ -151,7 +151,7 @@ def main(argv=None):
     prompt = args.ask
     target = ' '.join(args.target).strip().strip('"')
     if not target and not values:
-        output('오프라인 오픈소스 점검   |   경로를 붙여 넣거나 폴더를 이 창에 끌어 놓으세요.')
+        output(PRODUCT_NAME+'   |   경로를 붙여 넣거나 폴더를 이 창에 끌어 놓으세요.')
         output('서버만 검사하려면  redis 7.2.4  또는  redis 7.2.4 tomcat 10.1.46  형식으로 입력하세요.')
         target = ask('폴더 경로 또는 서버 > ')
         if not target:

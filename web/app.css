@@ -29,10 +29,10 @@ input:not([type=checkbox]):focus,select:focus{border-color:#5984f0;outline:0;box
 .primary,.secondary,.icon-btn,.actions,.project-name,.footrow,.launch-row,.folder-box,.tip,.empty,.searchbox,.badge,.db-row,.strip,.statline,.meta,footer,footer span,.pager{
   display:flex;align-items:center;
 }
-.upper{min-height:76px;gap:clamp(30px,4vw,64px)}
-.brand{gap:10px;white-space:nowrap;letter-spacing:-.055em;font-size:21px;font-weight:780}
-.brand img{width:33px;height:33px;transform:translateY(-1px)}
-nav{align-self:stretch;gap:clamp(22px,2.6vw,39px);font-size:15px;font-weight:560;white-space:nowrap}
+.upper{min-height:76px;gap:22px}
+.brand{gap:10px;min-width:0;max-width:14em;padding-block:8px;line-height:1.3;letter-spacing:-.055em;font-size:19px;font-weight:780;text-wrap:balance}
+.brand img{flex:none;width:33px;height:33px;transform:translateY(-1px)}
+nav{align-self:stretch;gap:24px;font-size:15px;font-weight:560;white-space:nowrap}
 nav a{height:100%;gap:8px;position:relative;color:#526079}
 nav a[aria-current],nav a:hover,.more:hover,.date-link:hover,.power:hover{color:var(--blue)}
 nav a[aria-current]{font-weight:730}
@@ -43,7 +43,7 @@ nav a[aria-current]::after{content:"";position:absolute;bottom:-1px;height:3px;l
 .language select{position:absolute;inset:0;opacity:0;width:100%;min-height:0}
 html:not(:lang(ko)){letter-spacing:normal;word-break:normal}
 html:not(:lang(ko)) nav{gap:15px;overflow-x:auto;min-width:0}
-html:not(:lang(ko)) .upper{column-gap:18px}
+html:not(:lang(ko)) .brand{max-width:19em;letter-spacing:normal;font-size:17px}
 html:not(:lang(ko)) .options{flex-wrap:wrap;row-gap:8px}
 html:not(:lang(ko)) :is(.cluster,.spread,.footrow,.heading){flex-wrap:wrap;gap:10px}
 html:not(:lang(ko)) :is(.secondary,.primary){white-space:normal}
@@ -310,10 +310,13 @@ dialog .cluster{justify-content:flex-end}
   font-size:14px;z-index:3;padding:13px 23px;box-shadow:0 6px 20px #19264126;border-radius:8px}
 #offline{max-width:580px;text-align:center;margin:13vh auto}
 #offline h1{font-size:24px;margin:16px 0 10px}
+@media(max-width:1180px){
+  .upper{gap:0 16px;flex-wrap:wrap;min-height:0}
+  .upper .brand{flex:1 1 0;max-width:none;min-height:63px}.brand img{width:29px;height:29px}
+  nav{order:3;width:100%;height:47px;gap:33px}
+}
 @media(max-width:1120px){
   .shell{width:calc(100% - 72px)}
-  .upper{gap:35px}
-  nav{gap:24px}
   .art{top:30px;right:1%}
   .target{min-height:0;padding:30px}
   .target-inner{width:74%}
@@ -323,9 +326,6 @@ dialog .cluster{justify-content:flex-end}
 }
 @media(max-width:1050px){
   .shell{width:calc(100% - 48px)}
-  .upper{gap:0 20px;flex-wrap:wrap;min-height:0}
-  .brand{height:63px;font-size:19px}.brand img{width:29px;height:29px}
-  nav{order:3;width:100%;height:47px;gap:33px}
   .target-inner{width:100%}.art{display:none}
   .block,.job-top,#reviewBox{padding:23px}
   .heading{margin:26px 0 18px}
@@ -390,7 +390,8 @@ dialog .cluster{justify-content:flex-end}
 }
 @media(max-width:580px){
   .shell{width:calc(100% - 28px)}
-  .upper{gap:0}.brand{font-size:17px;gap:6px;height:56px}.brand img{width:26px}
+  .upper{column-gap:8px}.upper .brand{font-size:16px;gap:6px;min-height:56px}.brand img{width:26px}
+  html:not(:lang(ko)) .upper .brand{font-size:14px}
   nav{height:43px;font-size:clamp(11px,3.24vw,13px);letter-spacing:-.04em;gap:2px}
   nav .icon,.power span,.options .link:before,.date-link>.icon:first-child{display:none}
   .tools{font-size:12px}#live{gap:6px;padding-right:8px}.power{padding-left:8px}

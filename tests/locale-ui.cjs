@@ -16,6 +16,8 @@ const screens = {
 };
 const widths = [1280, 1120, 992, 870, 850, 768, 690, 540, 390, 320];
 const name = '예제 프로젝트';
+const appName = '프레임워크·라이브러리 취약점 점검기';
+const reportName = '프레임워크·라이브러리 취약점 점검 보고서';
 const failures = [];
 
 function prepare(home) {
@@ -69,7 +71,8 @@ async function checkReport(page, code, labels) {
   assert.equal(await page.locator('html').getAttribute('lang'), code);
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).direction),
     ['fa', 'ar'].includes(code) ? 'rtl' : 'ltr');
-  assert.equal((await page.locator('.brand').textContent()).trim(), labels['오픈소스 점검 보고서']);
+  assert.equal((await page.locator('.brand').textContent()).trim(), labels[reportName]);
+  assert.equal(await page.title(), name + ' · ' + labels[reportName]);
   assert.equal((await page.locator('#save').textContent()).trim(), labels['보고서 저장']);
   assert.equal(await page.locator('#title').textContent(), name);
   assert.match(await page.locator('#grid').innerText(), /lodash/);
@@ -98,6 +101,8 @@ async function exercise(browser, url, home, project) {
   assert.deepEqual(codes.sort(), [...languages].sort());
   assert.equal(new URL(page.url()).hash, '#scan');
   const messages = await page.evaluate(() => window.auditMessages.values);
+  assert.equal(messages.en[appName], 'Softi CVE OSS Audit');
+  assert.equal(messages.en[reportName], 'Softi CVE OSS Audit report');
   const korean = Object.fromEntries(Object.keys(messages.en).map(key => [key, key]));
   await page.locator('#path').fill(project);
   await page.locator('#start').click();
@@ -118,6 +123,9 @@ async function exercise(browser, url, home, project) {
     assert.equal(await page.evaluate(() => document.documentElement.dir),
       ['fa', 'ar'].includes(code) ? 'rtl' : 'ltr');
     assert.equal((await page.locator('#start').textContent()).trim(), labels['검사 시작']);
+    assert.equal((await page.locator('.brand').textContent()).trim(), labels[appName]);
+    assert.ok((await page.locator('#version').textContent()).startsWith(labels[appName] + ' v'));
+    assert.equal(await page.title(), labels['폴더 검사'] + ' | ' + labels[appName]);
     assert.equal((await page.locator('#jobBox h2').textContent()).trim(), labels['검사 완료']);
     const link = await page.locator('#jobBox a.primary').getAttribute('href');
     await report.goto(new URL(link, origin).href);

@@ -99,7 +99,7 @@ function go(){
     if(a.dataset.tab===tab)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  document.title=$('page-'+tab).querySelector('h1').firstChild.textContent.trim()+' | Offline OSS Audit';
+  window.auditLocale.updateTitle();
   window.scrollTo(0,0);
   if(!app||closed)return;
   if(tab==='history')refreshHistory().catch(e=>notify(e.message));
@@ -569,11 +569,11 @@ async function init(){
   try{
     $('start').disabled=true;
     app=await request('state');
+    $('version').textContent=document.querySelector('.brand').textContent.trim()+' v'+app.version;
     window.auditLocale.setup(app.language,async language=>{
       try{await request('language',{language});return true}
       catch(e){notify(e.message);return false}
     });
-    $('version').textContent='오픈소스 점검기 v'+app.version;
     $('live').innerHTML='<b></b>로컬 실행 중';$('live').className='connected';
     all('[data-native]').forEach(el=>el.hidden=!app.native);
     libraryForm.init();dbUI();historyUI();fields('server');watch(app.job);

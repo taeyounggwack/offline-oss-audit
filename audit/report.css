@@ -16,8 +16,9 @@ header{border-bottom:1px solid var(--line);background:#f9fbfd}
 .bar,.brand,.bar-actions,.intro,.section-top,.filters,.server-actions,.table-note,#pagination{display:flex;align-items:center;gap:10px}
 .bar,.intro,.section-top,.table-note{justify-content:space-between}
 .bar{min-height:66px}
-.brand{font-weight:700;font-size:16px}
-.brand svg{color:var(--blue)}
+.brand{font-weight:700;font-size:16px;min-width:0;overflow-wrap:anywhere;text-wrap:balance;line-height:1.35}
+.brand:lang(ko){word-break:keep-all}
+.brand svg{flex:none;color:var(--blue)}
 .bar-actions button{background:transparent}
 #save{color:white;background:#174e83;border-color:#174e83}
 #save:hover{background:#0d3966}

@@ -1,4 +1,4 @@
-Offline OSS Audit desktop distribution
+Softi CVE OSS Audit desktop distribution
 
 These notices apply to the bundled third-party libraries. The project's
 personal-use restrictions do not change rights under their respective licenses.

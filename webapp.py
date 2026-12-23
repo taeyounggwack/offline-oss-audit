@@ -21,7 +21,7 @@ import threading
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit, quote, unquote
 
-from audit import __version__
+from audit import PRODUCT_NAME, __version__
 from audit.bundles import MAX_ZIP
 from audit.catalog import CATALOG_ERRORS
 from audit.jar_lookup import MAX_JAR
@@ -344,7 +344,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    args=argparse.ArgumentParser(description='로컬 오픈소스 점검 웹 화면')
+    args=argparse.ArgumentParser(description=PRODUCT_NAME+' 웹 화면')
     args.add_argument('--home',type=Path,default=APP)
     args.add_argument('--open',action='store_true',help='Windows 기본 브라우저에서 열기')
     opts=args.parse_args()
@@ -356,7 +356,7 @@ def main():
     sys.addaudithook(guard)
     with LocalServer(opts.home,instance) as server:
         if opts.open:
-            print('오픈소스 점검기   |   이 컴퓨터에서만 실행 중\n',server.url,
+            print(PRODUCT_NAME+'   |   이 컴퓨터에서만 실행 중\n',server.url,
                   '\n\n브라우저가 열리지 않으면 위 주소를 직접 입력하세요. 이 주소는 다른 사람에게 공유하지 마세요.'
                   '\n검사 중에는 이 창을 열어 두세요. 종료하려면 화면의 종료 버튼이나 Ctrl+C를 사용하세요.',flush=True)
             server.open_browser()

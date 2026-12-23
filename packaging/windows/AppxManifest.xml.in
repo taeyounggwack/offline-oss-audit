@@ -5,7 +5,7 @@
          IgnorableNamespaces="uap rescap">
   <Identity ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName />
+    <DisplayName>프레임워크·라이브러리 취약점 점검기</DisplayName>
     <PublisherDisplayName />
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -17,7 +17,7 @@
   </Resources>
   <Applications>
     <Application Id="App" Executable="OfflineOSSAudit.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements Description="인터넷 연결 없이 오픈소스 라이브러리와 서버 버전을 보안 공지와 대조합니다."
+      <uap:VisualElements Description="인터넷 연결 없이 프레임워크와 라이브러리의 버전을 보안 공지와 대조합니다."
                           BackgroundColor="transparent"
                           Square44x44Logo="Assets\Square44x44Logo.png"
                           Square150x150Logo="Assets\Square150x150Logo.png" />

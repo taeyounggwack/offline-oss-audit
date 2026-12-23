@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../images/banner.jpg" alt="Offline OSS Audit — افحص المكتبات مفتوحة المصدر على حاسوبك دون اتصال بالإنترنت" width="100%">
+  <img src="../images/banner-v201.png" alt="Softi CVE OSS Audit — افحص المكتبات مفتوحة المصدر على حاسوبك دون اتصال بالإنترنت" width="100%">
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="Offline OSS Audit"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="Softi CVE OSS Audit"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#بدء-الاستخدام"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,7 +76,7 @@
 
 يتضمن تطبيق سطح المكتب قاعدة بيانات للعمل دون اتصال. لا تحتاج إلى تثبيت Python بشكل منفصل أو فتح المتصفح.
 
-| Offline OSS Audit v2.0.1 | بدء الاستخدام |
+| Softi CVE OSS Audit v2.0.1 | بدء الاستخدام |
 | --- | --- |
 | [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | استخرج `OfflineOSSAudit.exe` من ملف ZIP وشغّله. يكفي هذا الملف وحده، ولا حاجة إلى مجلد `_internal` بجانبه. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | افتح ملف DMG المناسب لجهاز Mac، واسحب `OfflineOSSAudit.app` إلى مجلد التطبيقات، ثم شغّل التطبيق. |

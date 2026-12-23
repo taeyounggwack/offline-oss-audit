@@ -1,14 +1,15 @@
 <p align="center">
-  <img src="../images/banner.jpg" alt="Offline OSS Audit — Check open-source libraries on your PC, offline" width="100%">
+  <img src="../images/banner-v201.png" alt="Softi CVE OSS Audit — Check open-source libraries on your PC, offline" width="100%">
 </p>
 
 <p align="center">
-  <b>Check open-source libraries on your PC, offline</b><br>
-  Select a folder or JAR file to find library versions, security advisories and available fixes.
+  <b>Softi CVE OSS Audit</b><br>
+  Check framework and library versions against known vulnerabilities and available fixes, offline.<br>
+  Select a project folder or JAR to identify components such as eGovFrame, Spring, MyBatis and Log4j.
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><b>Download for Windows x64</b></a> ·
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><b>Download the Windows x64 EXE</b></a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#command-line">Command line</a> ·
   <a href="../../GUIDE.md">Guide in Korean</a> ·
@@ -17,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="Offline OSS Audit"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="Softi CVE OSS Audit"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#getting-started"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,7 +77,7 @@
 
 The desktop app includes the offline database. No separate Python installation or browser is needed.
 
-| Offline OSS Audit v2.0.1 | Getting started |
+| Softi CVE OSS Audit v2.0.1 | Getting started |
 | --- | --- |
 | [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Extract `OfflineOSSAudit.exe` from the ZIP and run it. The EXE runs on its own without an `_internal` folder. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Open the DMG for your Mac, drag `OfflineOSSAudit.app` to Applications and launch it. |

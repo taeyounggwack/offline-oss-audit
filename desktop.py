@@ -9,12 +9,13 @@ from tempfile import TemporaryDirectory
 import threading
 from urllib.parse import unquote, urlsplit
 
-from audit import __version__
+from audit import PRODUCT_NAME as TITLE, PRODUCT_NAME_EN, __version__
 from audit.catalog import Catalog, DATA_FILES, FOLDER_NAME, folders_in, is_link
 from webapp import Instance, LocalServer, guard
 
 
-TITLE = 'Offline OSS Audit'
+# QStandardPaths uses this stable identifier to locate existing catalogs and reports.
+DATA_APP_NAME = 'Offline OSS Audit'
 RESOURCES = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
 REPORT = re.compile(r'/r/[a-zA-Z0-9_-]{38}/report\.html')
 
@@ -111,7 +112,7 @@ def run_window(app, home, instance, smoke):
     class Window(QMainWindow):
         def __init__(self, parent=None):
             super().__init__(parent, Qt.WindowType.Window)
-            self.setWindowTitle(TITLE)
+            self.setWindowTitle(app.applicationDisplayName())
             area = self.screen().availableGeometry()
             self.resize(min(1340, int(area.width() * .94)), min(870, int(area.height() * .91)))
             self.view = QWebEngineView(self)
@@ -172,6 +173,12 @@ def run_window(app, home, instance, smoke):
         download.accept()
 
     def check_window():
+        title = TITLE if server.language == 'ko' else PRODUCT_NAME_EN
+        if app.applicationDisplayName() != title:
+            app.setApplicationDisplayName(title)
+            for view in app.topLevelWidgets():
+                if isinstance(view, Window):
+                    view.setWindowTitle(title)
         if not worker.is_alive():  # The UI's quit command stopped the server.
             app.quit()
         elif instance.requested():
@@ -193,6 +200,7 @@ def run_window(app, home, instance, smoke):
     folders.requested.connect(folders.open, Qt.ConnectionType.QueuedConnection)
     # Use our own activation handler. The web launcher's handler opens a standalone browser.
     with LocalServer(home, open_folder=folders.requested.emit) as server:
+        app.setApplicationDisplayName(TITLE if server.language == 'ko' else PRODUCT_NAME_EN)
         profile = QWebEngineProfile(app)  # No storage name means off the record.
         interceptor = LocalOnly(profile)
         profile.setUrlRequestInterceptor(interceptor)
@@ -237,7 +245,8 @@ def main(argv=None):
     from PySide6.QtWidgets import QApplication, QMessageBox
 
     app = QApplication([sys.argv[0]])
-    app.setApplicationName(TITLE)
+    app.setApplicationName(DATA_APP_NAME)
+    app.setApplicationDisplayName(TITLE)
     app.setApplicationVersion(__version__)
     app.setWindowIcon(QIcon(str(RESOURCES / 'web' / 'mark.svg')))
     try:
