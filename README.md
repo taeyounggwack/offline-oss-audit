@@ -1,45 +1,66 @@
 <p align="center">
-  <a href="https://taeyounggwack.github.io/offline-oss-audit/">
-    <img src="docs/images/banner.jpg" alt="Offline OSS Audit — 오픈소스 점검, 내 PC에서. 인터넷 없이 보안 공지와 수정 버전 확인" width="100%">
-  </a>
+  <img src="docs/images/banner.jpg" alt="Offline OSS Audit — 내 PC에서 인터넷 없이 오픈소스 라이브러리를 점검하세요" width="100%">
 </p>
 
 <p align="center">
-  <b>개인 프로젝트를 위한 오프라인 오픈소스 점검기</b><br>
-  폴더나 JAR 파일을 선택하면 사용 중인 라이브러리를 찾아 보안 공지와 수정 버전을 보여줍니다.
+  <b>내 PC에서 인터넷 없이 오픈소스 라이브러리를 점검하세요</b><br>
+  폴더나 JAR 파일을 선택하면 사용 중인 라이브러리의 버전과 관련 보안 공지, 수정 버전을 보여줍니다.
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip"><b>Windows 무설치판 받기</b></a> ·
-  <a href="https://taeyounggwack.github.io/offline-oss-audit/"><b>라이브 데모</b></a> ·
-  <a href="https://taeyounggwack.github.io/offline-oss-audit/project.html">예제 보고서</a> ·
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><b>Windows x64 무설치판 받기</b></a> ·
   <a href="#시작하기">시작하기</a> ·
   <a href="#명령행">명령행</a> ·
   <a href="GUIDE.md">사용 설명서</a> ·
+  <a href="https://www.softi.co.kr/contact">기업·기관 사용 문의</a> ·
   <a href="#라이선스">라이선스</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/github/v/release/taeyounggwack/offline-oss-audit?label=release&amp;color=416AFF" alt="최신 릴리스"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64 무설치판"></a>
-  <a href="#시작하기"><img src="https://img.shields.io/badge/Python-3.11%2B-527DCB" alt="소스 실행 환경 Python 3.11 이상"></a>
-  <a href="GUIDE.md#결과-파일과-보관"><img src="https://img.shields.io/badge/reports-HTML%20%2B%20JSON-098579" alt="HTML 및 JSON 보고서"></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-Personal%20Use-6957C3" alt="개인 비상업용 라이선스"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="#시작하기"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
+  <a href="#다른-실행-방법과-db-갱신"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
+  <a href="GUIDE.md#결과-파일과-보관"><img src="https://img.shields.io/badge/reports-HTML%20%2B%20JSON-098579" alt="HTML + JSON"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-Personal%20Use-6957C3" alt="개인의 비상업적 용도로만 무료로 사용할 수 있습니다."></a>
+</p>
+
+<p align="center">
+  <b>한국어</b> ·
+  <a href="docs/readme/README.en.md">English</a> ·
+  <a href="docs/readme/README.es.md">Español</a> ·
+  <a href="docs/readme/README.ja.md">日本語</a> ·
+  <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
+  <a href="docs/readme/README.zh-TW.md">繁體中文</a> ·
+  <a href="docs/readme/README.pl.md">Polski</a> ·
+  <a href="docs/readme/README.hi.md">हिन्दी</a> ·
+  <a href="docs/readme/README.ru.md">Русский</a> ·
+  <a href="docs/readme/README.fa.md">فارسی</a> ·
+  <a href="docs/readme/README.ar.md">العربية</a><br>
+  <a href="docs/readme/README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="docs/readme/README.pt-PT.md">Português (Portugal)</a> ·
+  <a href="docs/readme/README.fr.md">Français</a> ·
+  <a href="docs/readme/README.th.md">ไทย</a> ·
+  <a href="docs/readme/README.tr.md">Türkçe</a> ·
+  <a href="docs/readme/README.id.md">Bahasa Indonesia</a> ·
+  <a href="docs/readme/README.it.md">Italiano</a> ·
+  <a href="docs/readme/README.bn-BD.md">বাংলা</a>
 </p>
 
 <table>
   <tr>
     <td width="33%" valign="top">
-      <b>의존성 검사</b><br>
-      프로젝트 설정 파일과 JAR에서 라이브러리 이름과 버전을 찾습니다.
+      <b>폴더 검사</b><br>
+      폴더 안의 설정 파일과 JAR에서 라이브러리 이름과 버전을 찾습니다.
     </td>
     <td width="33%" valign="top">
-      <b>서버 점검</b><br>
-      Redis, Tomcat 등의 버전만 입력하면 관련 공지와 지원 이력을 보여줍니다.
+      <b>서버 버전</b><br>
+      Redis나 Tomcat 버전을 입력하면 관련 공지와 지원 이력을 보여줍니다.
     </td>
     <td width="33%" valign="top">
-      <b>로컬 저장</b><br>
-      소스 코드를 올릴 필요 없이 내 PC에서 검사하고 HTML과 JSON으로 저장합니다.
+      <b>로컬 보고서</b><br>
+      내 PC에서 검사하고 결과를 HTML과 JSON으로 저장합니다.
     </td>
   </tr>
 </table>
@@ -47,54 +68,52 @@
 ## 이렇게 사용합니다
 
 <p align="center">
-  <a href="https://taeyounggwack.github.io/offline-oss-audit/">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/servers.png">
-      <img src="docs/images/walkthrough.webp" alt="서버 버전 화면에서 Redis와 Tomcat 버전을 입력하고 Redis의 보안 공지와 수정 버전을 펼치는 과정" width="100%">
-    </picture>
-  </a><br>
-  <sub><a href="https://raw.githubusercontent.com/taeyounggwack/offline-oss-audit/main/docs/images/walkthrough.webp">12초 시연 보기</a> · <a href="https://taeyounggwack.github.io/offline-oss-audit/">Redis와 Tomcat 버전 직접 비교하기</a></sub>
+  <img src="docs/images/walkthrough.webp" alt="폴더를 선택해 검사하고 보고서를 여는 과정" width="100%"><br>
+  <sub>폴더 선택 → 검사 시작 → 보고서 열기 · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">동영상 다운로드 (MP4, 16초)</a></sub>
 </p>
 
 ## 시작하기
 
-### Windows x64 무설치판
+데스크톱 앱에는 기준 DB가 포함되어 있습니다. Python을 따로 설치하거나 브라우저를 열 필요가 없습니다.
 
-1. [Windows x64 ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip)을 내려받아 새 폴더에 모두 풉니다. Python과 기준 DB가 들어 있습니다.
-2. `start-web.cmd`를 더블클릭하면 기본 브라우저에서 점검기가 열립니다.
-3. **프로젝트 검사**에서 폴더를 고르고 **검사 시작**을 누릅니다. 검사가 끝나면 **보고서 열기**에서 결과를 확인하세요.
-
-사용을 마치면 화면 오른쪽 위의 **종료**를 누르세요. 로컬 화면 주소에는 접속 키가 포함되므로 공유하지 마세요.
-
-### 다른 실행 방법
-
-| 원하는 작업 | 실행 방법 |
+| Offline OSS Audit v2.0.0 | 시작하기 |
 | --- | --- |
-| 서버 버전만 확인 | [릴리스](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)에서 `servers-날짜.html`을 받아 브라우저로 열기 |
-| Python 3.11 이상이 설치된 PC에서 실행 | 저장소나 [경량판](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)의 폴더에서 `python webapp.py` 실행 |
-| 오프라인 PC의 DB 갱신 | 인터넷이 연결된 PC에서 갱신기로 ZIP을 만든 뒤 [DB 업데이트](GUIDE.md#zip으로-반입하기)에서 가져오기 |
+| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | ZIP 파일을 새 폴더에 모두 푼 뒤 `OfflineOSSAudit.exe`를 실행하세요. |
+| macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Mac의 칩에 맞는 DMG 파일을 열고 `OfflineOSSAudit.app`을 응용 프로그램 폴더로 끌어 놓은 뒤 실행하세요. |
+| [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | 압축을 풀고 `OfflineOSSAudit` 폴더에서 `./OfflineOSSAudit`를 실행하세요. |
+
+기본 언어는 한국어입니다. 지구본 아이콘을 눌러 19개 언어 중 하나를 선택할 수 있습니다.
+
+**폴더 검사**에서 **폴더 선택**을 눌러 검사할 폴더를 고른 뒤 **검사 시작**을 누르세요. 검사가 끝나면 **보고서 열기**에서 결과를 확인할 수 있습니다.
+
+### 다른 실행 방법과 DB 갱신
+
+- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — 브라우저에서 사용하려면 Windows 웹 버전 ZIP을 모두 풀고 `start-web.cmd`를 더블클릭하세요. **종료**를 누르면 로컬 서버가 종료됩니다. 접속 키가 포함된 로컬 주소는 공유하지 마세요.
+- Python 3.11 이상이 설치되어 있다면 저장소의 루트 폴더나 [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)을 푼 폴더에서 `python webapp.py`를 실행하세요.
+- 서버 버전만 확인하려면 [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)을 내려받아 브라우저에서 여세요.
+- 인터넷에 연결된 별도 PC에서 갱신기의 [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)를 실행한 뒤, 검사할 PC의 [**DB 업데이트**](GUIDE.md#zip으로-반입하기)에서 생성된 ZIP을 가져오세요.
 
 ## 검사 화면
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="docs/images/project.png"><img src="docs/images/project.png" width="100%" alt="프로젝트 폴더 선택과 빌드 결과 포함 옵션"></a></td>
-    <td width="50%" valign="top"><a href="docs/images/libraries.png"><img src="docs/images/libraries.png" width="100%" alt="Log4j Core 2.14.1의 보안 공지, 영향 범위와 수정 버전"></a></td>
+    <td width="50%" valign="top"><a href="docs/images/folder.png"><img src="docs/images/folder.png" width="100%" alt="폴더 검사"></a></td>
+    <td width="50%" valign="top"><a href="docs/images/libraries.png"><img src="docs/images/libraries.png" width="100%" alt="라이브러리 조회"></a></td>
   </tr>
   <tr>
-    <td valign="top"><b>프로젝트 검사</b><br>폴더를 선택해 소스와 빌드 결과를 함께 점검합니다.</td>
+    <td valign="top"><b>폴더 검사</b><br>빌드 결과 포함을 켜면 폴더 안의 빌드 결과까지 검사합니다.</td>
     <td valign="top"><b>라이브러리 조회</b><br>이름과 버전을 입력하거나 JAR 파일을 끌어 놓습니다.</td>
   </tr>
 </table>
 
-[예제 프로젝트 보고서](https://taeyounggwack.github.io/offline-oss-audit/project.html)에서 `log4j`를 검색하고 항목을 펼쳐 보세요. 어떤 파일에서 버전을 확인했는지, 각 공지에서 안내하는 수정 버전은 무엇인지 볼 수 있습니다.
-
 ## 명령행
 
+아래 명령은 Windows 웹 버전이나 소스 코드의 루트 폴더에서 실행하세요.
+
 ```powershell
-.\check.cmd "C:\work\my-project"
+.\check.cmd "C:\work\sample"
 .\check.cmd --redis 7.2.4 --tomcat 10.1.46
-.\check.cmd "C:\work\my-project" --fail-on high
+.\check.cmd "C:\work\sample" --fail-on high
 ```
 
 마지막 명령은 높음 이상 등급의 보안 공지와 일치하는 항목이 있으면 종료 코드 `2`를 반환합니다. [전체 옵션 보기](GUIDE.md#명령행에서-실행하기)
@@ -107,8 +126,12 @@
 
 ## 라이선스
 
-**개인의 비상업적 용도로만 무료로 사용할 수 있습니다.** 회사·기관·단체의 업무, 유료 점검, 상용 제품 및 서비스에는 사용할 수 없습니다. 재배포에는 저작권자의 별도 서면 허락이 필요합니다.
+**개인의 비상업적 용도로만 무료로 사용할 수 있습니다.** 회사·기관·단체의 업무, 유료 점검, 상용 제품 및 서비스에는 사용할 수 없습니다. 재배포에는 저작권자의 사전 서면 허락이 필요합니다.
 
-GitHub 상단의 [MIT 라이선스](LICENSE-endoflife.txt)는 지원 종료일을 제공하는 **endoflife.date** 자료에 적용됩니다. 점검기 자체에는 아래 개인용 라이선스가 적용됩니다.
+[MIT](LICENSE-endoflife.txt) 라이선스는 **endoflife.date**에서 제공하는 지원 종료일 자료에만 적용됩니다.
 
 [개인용 라이선스](LICENSE.txt) · [제3자 자료 및 출처](NOTICE.txt)
+
+[기업·기관 사용 문의 ↗](https://www.softi.co.kr/contact)
+
+소프트아이 문의 양식에서 **관심 서비스 → 기타**를 선택하고, 문의 내용에 **Offline OSS Audit**, 사용 목적과 예상 사용자 수를 적어 주세요. 회사나 기관에서 사용하려면 사전에 별도의 서면 허락을 받아야 합니다.
