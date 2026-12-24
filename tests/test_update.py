@@ -6,6 +6,7 @@ import shutil
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from audit.bundles import Library
 from audit.catalog import Catalog, ROOT
@@ -15,6 +16,38 @@ try:
     import update
 finally:
     sys.path.remove(str(ROOT/'tools'))
+
+
+class EgovRuntimeTests(unittest.TestCase):
+    def test_official_4x_modules_are_verified_per_release(self):
+        group = 'org.egovframe.rte'
+        mvc, reactive = group+'.ptl.mvc', group+'.ptl.reactive'
+        root = group+'.root'
+        releases = [{'tag_name':'v'+v+'-Final'} for v in ('5.0.0','4.3.2','4.2.0','3.10.0')]
+        releases.extend([{'tag_name':'v4.3.3','prerelease':True},{'tag_name':'v4.4.0','draft':True}])
+        responses = {update.feeds.GH_API+'eGovFramework/egovframe-runtime/releases?per_page=100':json.dumps(releases)}
+        def pom(art,v,body='',inherited=False):
+            identity = f'<groupId>{group}</groupId><version>{v}</version>'
+            if inherited:
+                identity = f'<parent>{identity}<artifactId>{root}</artifactId></parent>'
+            url = update.egov.url(group+':'+art,v)
+            responses[url] = f'<project>{identity}<artifactId>{art}</artifactId>{body}</project>'.encode()
+        for v,modules in [('4.2.0',[mvc]),('4.3.2',[mvc,reactive])]:
+            names = ''.join(f'<module>Presentation/{art}</module>' for art in modules)
+            pom(root,v,f'<modules>{names}<module>other/third-party</module></modules>')
+            for art in modules:
+                pom(art,v,inherited=v=='4.3.2')
+        versions = {}
+        with patch.dict(update.feeds.EOL,clear=True), patch.object(update.public,'fetch',side_effect=lambda url,*args: responses[url]):
+            update.add_servers(versions,[],{})
+            self.assertEqual(versions['Framework:egovframe']['latest'],'5.0.0')
+            self.assertEqual(versions['Maven:'+group+':'+mvc]['releases'],['4.2.0','4.3.2'])
+            self.assertEqual(versions['Maven:'+group+':'+reactive]['releases'],['4.3.2'])
+            self.assertEqual(len(versions),3)
+            # A mismatched POM must not silently turn an older version into the latest.
+            responses[update.egov.url(group+':'+mvc,'4.3.2')] = responses[update.egov.url(group+':'+mvc,'4.2.0')]
+            with self.assertRaisesRegex(ValueError,'모듈 POM'):
+                update.add_servers({},[],{})
 
 
 class PublicationTests(unittest.TestCase):

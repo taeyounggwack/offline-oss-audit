@@ -80375,6 +80375,991 @@
         "5.1.0"
       ]
     },
+    "Maven:org.egovframe.rte:org.egovframe.rte.bat.core": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.bat.core/4.3.2/org.egovframe.rte.bat.core-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.bat.core/4.0.0/org.egovframe.rte.bat.core-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.bat.core/4.1.0/org.egovframe.rte.bat.core-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.bat.core/4.2.0/org.egovframe.rte.bat.core-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.bat.core/4.3.0/org.egovframe.rte.bat.core-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.bat.core/4.3.1/org.egovframe.rte.bat.core-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.bat.core/4.3.2/org.egovframe.rte.bat.core-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.access": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.access/4.3.2/org.egovframe.rte.fdl.access-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.access/4.0.0/org.egovframe.rte.fdl.access-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.access/4.1.0/org.egovframe.rte.fdl.access-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.access/4.2.0/org.egovframe.rte.fdl.access-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.access/4.3.0/org.egovframe.rte.fdl.access-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.access/4.3.1/org.egovframe.rte.fdl.access-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.access/4.3.2/org.egovframe.rte.fdl.access-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.cmmn": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.cmmn/4.3.2/org.egovframe.rte.fdl.cmmn-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.cmmn/4.0.0/org.egovframe.rte.fdl.cmmn-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.cmmn/4.1.0/org.egovframe.rte.fdl.cmmn-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.cmmn/4.2.0/org.egovframe.rte.fdl.cmmn-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.cmmn/4.3.0/org.egovframe.rte.fdl.cmmn-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.cmmn/4.3.1/org.egovframe.rte.fdl.cmmn-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.cmmn/4.3.2/org.egovframe.rte.fdl.cmmn-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.crypto": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.crypto/4.3.2/org.egovframe.rte.fdl.crypto-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.crypto/4.0.0/org.egovframe.rte.fdl.crypto-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.crypto/4.1.0/org.egovframe.rte.fdl.crypto-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.crypto/4.2.0/org.egovframe.rte.fdl.crypto-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.crypto/4.3.0/org.egovframe.rte.fdl.crypto-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.crypto/4.3.1/org.egovframe.rte.fdl.crypto-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.crypto/4.3.2/org.egovframe.rte.fdl.crypto-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.excel": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.excel/4.3.2/org.egovframe.rte.fdl.excel-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.excel/4.0.0/org.egovframe.rte.fdl.excel-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.excel/4.1.0/org.egovframe.rte.fdl.excel-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.excel/4.2.0/org.egovframe.rte.fdl.excel-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.excel/4.3.0/org.egovframe.rte.fdl.excel-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.excel/4.3.1/org.egovframe.rte.fdl.excel-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.excel/4.3.2/org.egovframe.rte.fdl.excel-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.filehandling": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.filehandling/4.3.2/org.egovframe.rte.fdl.filehandling-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.filehandling/4.0.0/org.egovframe.rte.fdl.filehandling-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.filehandling/4.1.0/org.egovframe.rte.fdl.filehandling-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.filehandling/4.2.0/org.egovframe.rte.fdl.filehandling-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.filehandling/4.3.0/org.egovframe.rte.fdl.filehandling-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.filehandling/4.3.1/org.egovframe.rte.fdl.filehandling-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.filehandling/4.3.2/org.egovframe.rte.fdl.filehandling-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.idgnr": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.idgnr/4.3.2/org.egovframe.rte.fdl.idgnr-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.idgnr/4.0.0/org.egovframe.rte.fdl.idgnr-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.idgnr/4.1.0/org.egovframe.rte.fdl.idgnr-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.idgnr/4.2.0/org.egovframe.rte.fdl.idgnr-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.idgnr/4.3.0/org.egovframe.rte.fdl.idgnr-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.idgnr/4.3.1/org.egovframe.rte.fdl.idgnr-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.idgnr/4.3.2/org.egovframe.rte.fdl.idgnr-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.logging": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.logging/4.3.2/org.egovframe.rte.fdl.logging-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.logging/4.0.0/org.egovframe.rte.fdl.logging-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.logging/4.1.0/org.egovframe.rte.fdl.logging-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.logging/4.2.0/org.egovframe.rte.fdl.logging-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.logging/4.3.0/org.egovframe.rte.fdl.logging-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.logging/4.3.1/org.egovframe.rte.fdl.logging-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.logging/4.3.2/org.egovframe.rte.fdl.logging-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.property": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.property/4.3.2/org.egovframe.rte.fdl.property-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.property/4.0.0/org.egovframe.rte.fdl.property-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.property/4.1.0/org.egovframe.rte.fdl.property-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.property/4.2.0/org.egovframe.rte.fdl.property-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.property/4.3.0/org.egovframe.rte.fdl.property-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.property/4.3.1/org.egovframe.rte.fdl.property-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.property/4.3.2/org.egovframe.rte.fdl.property-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.reactive": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.reactive/4.3.2/org.egovframe.rte.fdl.reactive-4.3.2.pom",
+      "lines": {
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.reactive/4.2.0/org.egovframe.rte.fdl.reactive-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.reactive/4.3.0/org.egovframe.rte.fdl.reactive-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.reactive/4.3.1/org.egovframe.rte.fdl.reactive-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.reactive/4.3.2/org.egovframe.rte.fdl.reactive-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.security": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.security/4.3.2/org.egovframe.rte.fdl.security-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.security/4.0.0/org.egovframe.rte.fdl.security-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.security/4.1.0/org.egovframe.rte.fdl.security-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.security/4.2.0/org.egovframe.rte.fdl.security-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.security/4.3.0/org.egovframe.rte.fdl.security-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.security/4.3.1/org.egovframe.rte.fdl.security-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.security/4.3.2/org.egovframe.rte.fdl.security-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.string": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.string/4.3.2/org.egovframe.rte.fdl.string-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.string/4.0.0/org.egovframe.rte.fdl.string-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.string/4.1.0/org.egovframe.rte.fdl.string-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.string/4.2.0/org.egovframe.rte.fdl.string-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.string/4.3.0/org.egovframe.rte.fdl.string-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.string/4.3.1/org.egovframe.rte.fdl.string-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.string/4.3.2/org.egovframe.rte.fdl.string-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.fdl.xml": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.xml/4.3.2/org.egovframe.rte.fdl.xml-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.xml/4.0.0/org.egovframe.rte.fdl.xml-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.xml/4.1.0/org.egovframe.rte.fdl.xml-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.xml/4.2.0/org.egovframe.rte.fdl.xml-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.xml/4.3.0/org.egovframe.rte.fdl.xml-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.xml/4.3.1/org.egovframe.rte.fdl.xml-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.fdl.xml/4.3.2/org.egovframe.rte.fdl.xml-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.itl.integration": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.integration/4.3.2/org.egovframe.rte.itl.integration-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.integration/4.0.0/org.egovframe.rte.itl.integration-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.integration/4.1.0/org.egovframe.rte.itl.integration-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.integration/4.2.0/org.egovframe.rte.itl.integration-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.integration/4.3.0/org.egovframe.rte.itl.integration-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.integration/4.3.1/org.egovframe.rte.itl.integration-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.integration/4.3.2/org.egovframe.rte.itl.integration-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.itl.webservice": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.webservice/4.3.2/org.egovframe.rte.itl.webservice-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.webservice/4.0.0/org.egovframe.rte.itl.webservice-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.webservice/4.1.0/org.egovframe.rte.itl.webservice-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.webservice/4.2.0/org.egovframe.rte.itl.webservice-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.webservice/4.3.0/org.egovframe.rte.itl.webservice-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.webservice/4.3.1/org.egovframe.rte.itl.webservice-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.itl.webservice/4.3.2/org.egovframe.rte.itl.webservice-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.psl.data.jpa": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.jpa/4.3.2/org.egovframe.rte.psl.data.jpa-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.jpa/4.0.0/org.egovframe.rte.psl.data.jpa-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.jpa/4.1.0/org.egovframe.rte.psl.data.jpa-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.jpa/4.2.0/org.egovframe.rte.psl.data.jpa-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.jpa/4.3.0/org.egovframe.rte.psl.data.jpa-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.jpa/4.3.1/org.egovframe.rte.psl.data.jpa-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.jpa/4.3.2/org.egovframe.rte.psl.data.jpa-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.psl.data.mongodb": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.mongodb/4.3.2/org.egovframe.rte.psl.data.mongodb-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.mongodb/4.0.0/org.egovframe.rte.psl.data.mongodb-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.mongodb/4.1.0/org.egovframe.rte.psl.data.mongodb-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.mongodb/4.2.0/org.egovframe.rte.psl.data.mongodb-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.mongodb/4.3.0/org.egovframe.rte.psl.data.mongodb-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.mongodb/4.3.1/org.egovframe.rte.psl.data.mongodb-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.data.mongodb/4.3.2/org.egovframe.rte.psl.data.mongodb-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.psl.dataaccess": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.dataaccess/4.3.2/org.egovframe.rte.psl.dataaccess-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.dataaccess/4.0.0/org.egovframe.rte.psl.dataaccess-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.dataaccess/4.1.0/org.egovframe.rte.psl.dataaccess-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.dataaccess/4.2.0/org.egovframe.rte.psl.dataaccess-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.dataaccess/4.3.0/org.egovframe.rte.psl.dataaccess-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.dataaccess/4.3.1/org.egovframe.rte.psl.dataaccess-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.dataaccess/4.3.2/org.egovframe.rte.psl.dataaccess-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.psl.reactive.cassandra": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.cassandra/4.3.2/org.egovframe.rte.psl.reactive.cassandra-4.3.2.pom",
+      "lines": {
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.cassandra/4.2.0/org.egovframe.rte.psl.reactive.cassandra-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.cassandra/4.3.0/org.egovframe.rte.psl.reactive.cassandra-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.cassandra/4.3.1/org.egovframe.rte.psl.reactive.cassandra-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.cassandra/4.3.2/org.egovframe.rte.psl.reactive.cassandra-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.psl.reactive.mongodb": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.mongodb/4.3.2/org.egovframe.rte.psl.reactive.mongodb-4.3.2.pom",
+      "lines": {
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.mongodb/4.2.0/org.egovframe.rte.psl.reactive.mongodb-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.mongodb/4.3.0/org.egovframe.rte.psl.reactive.mongodb-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.mongodb/4.3.1/org.egovframe.rte.psl.reactive.mongodb-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.mongodb/4.3.2/org.egovframe.rte.psl.reactive.mongodb-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.psl.reactive.r2dbc": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.r2dbc/4.3.2/org.egovframe.rte.psl.reactive.r2dbc-4.3.2.pom",
+      "lines": {
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.r2dbc/4.2.0/org.egovframe.rte.psl.reactive.r2dbc-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.r2dbc/4.3.0/org.egovframe.rte.psl.reactive.r2dbc-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.r2dbc/4.3.1/org.egovframe.rte.psl.reactive.r2dbc-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.r2dbc/4.3.2/org.egovframe.rte.psl.reactive.r2dbc-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.psl.reactive.redis": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.redis/4.3.2/org.egovframe.rte.psl.reactive.redis-4.3.2.pom",
+      "lines": {
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.redis/4.2.0/org.egovframe.rte.psl.reactive.redis-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.redis/4.3.0/org.egovframe.rte.psl.reactive.redis-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.redis/4.3.1/org.egovframe.rte.psl.reactive.redis-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.psl.reactive.redis/4.3.2/org.egovframe.rte.psl.reactive.redis-4.3.2.pom"
+        }
+      }
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.ptl.mvc": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.mvc/4.3.2/org.egovframe.rte.ptl.mvc-4.3.2.pom",
+      "lines": {
+        "4.0": "4.0.0",
+        "4.1": "4.1.0",
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.0.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.mvc/4.0.0/org.egovframe.rte.ptl.mvc-4.0.0.pom"
+        },
+        "4.1.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.mvc/4.1.0/org.egovframe.rte.ptl.mvc-4.1.0.pom"
+        },
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.mvc/4.2.0/org.egovframe.rte.ptl.mvc-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.mvc/4.3.0/org.egovframe.rte.ptl.mvc-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.mvc/4.3.1/org.egovframe.rte.ptl.mvc-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.mvc/4.3.2/org.egovframe.rte.ptl.mvc-4.3.2.pom"
+        }
+      },
+      "note": "같은 Maven 좌표의 4.x 배포판과 비교했습니다. 5.x에서는 모듈 이름이 egovframe-rte-ptl-mvc로 변경되었습니다."
+    },
+    "Maven:org.egovframe.rte:org.egovframe.rte.ptl.reactive": {
+      "latest": "4.3.2",
+      "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.reactive/4.3.2/org.egovframe.rte.ptl.reactive-4.3.2.pom",
+      "lines": {
+        "4.2": "4.2.0",
+        "4.3": "4.3.2"
+      },
+      "releases": [
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.3.2"
+      ],
+      "licenses": {
+        "4.2.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.reactive/4.2.0/org.egovframe.rte.ptl.reactive-4.2.0.pom"
+        },
+        "4.3.0": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.reactive/4.3.0/org.egovframe.rte.ptl.reactive-4.3.0.pom"
+        },
+        "4.3.1": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.reactive/4.3.1/org.egovframe.rte.ptl.reactive-4.3.1.pom"
+        },
+        "4.3.2": {
+          "name": "Apache-2.0",
+          "url": "https://maven.egovframe.go.kr/maven/org/egovframe/rte/org.egovframe.rte.ptl.reactive/4.3.2/org.egovframe.rte.ptl.reactive-4.3.2.pom"
+        }
+      }
+    },
     "Maven:io.opentelemetry.javaagent:opentelemetry-javaagent": {
       "latest": "2.34.0",
       "url": "https://repo.maven.apache.org/maven2/io/opentelemetry/javaagent/opentelemetry-javaagent/maven-metadata.xml",

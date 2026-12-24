@@ -125,7 +125,9 @@ Windows에서는 기본으로 `dist/desktop/OfflineOSSAudit.exe`와 이 파일 �
 
 ## 검사 범위
 
-전자정부 표준프레임워크 프로젝트에서는 실행환경 모듈을 정식 릴리스 이력과 비교합니다. 함께 쓰는 Spring Framework, Spring Boot, MyBatis, Log4j 등은 각 모듈의 버전을 따로 확인합니다. 예를 들어 WAR 파일이 있는 폴더를 검사하면 내부 JAR에서 찾은 `log4j-core`와 `log4j-api`를 구분해 관련 보안 공지를 확인할 수 있습니다.
+전자정부 표준프레임워크 4.x 실행환경은 갱신기가 [공식 릴리스](https://github.com/eGovFramework/egovframe-runtime/releases)와 [공식 Maven 저장소](https://maven.egovframe.go.kr/maven/)의 상위 POM·모듈별 POM을 대조해 배포 이력을 수집합니다. 예를 들어 `org.egovframe.rte.ptl.mvc` 4.2.0의 **계열 최신**은 4.2.x 안에서, **전체 최신**은 같은 Maven 좌표로 배포한 모든 버전에서 찾습니다. [5.x의 MVC 모듈](https://www.egovframe.go.kr/docs/5.0/egovframe-development/deployment-tool/build-tool/gradle/to-gradle/)은 `egovframe-rte-ptl-mvc`로 이름이 바뀌어 별도로 비교합니다.
+
+함께 쓰는 Spring Framework, Spring Boot, MyBatis, Log4j 등은 각 모듈의 버전을 따로 확인합니다. 예를 들어 WAR 파일이 있는 폴더를 검사하면 내부 JAR에서 찾은 `log4j-core`와 `log4j-api`를 구분해 관련 보안 공지를 확인할 수 있습니다.
 
 | 대상 | 확인 방법 |
 |---|---|

@@ -14,6 +14,7 @@ from zipfile import ZipFile
 from audit.catalog import Catalog, choose
 from audit.checks import assess, summary, severity
 from audit.discovery import discover
+from audit.library_lookup import lookup
 from audit.model import Component
 from audit.report import safe_json, server_matrix
 from audit.versions import branch, cvss3, matches, number, stable
@@ -145,6 +146,25 @@ class CatalogTests(WithCatalog):
 
 
 class DiscoverTests(WithCatalog):
+    def test_egov4_mvc_pom_and_jar_use_same_coordinate(self):
+        name = 'org.egovframe.rte.ptl.mvc'
+        key = 'Maven:org.egovframe.rte:'+name
+        self.file('pom.xml','''<project><properties><org.egovframe.rte.version>4.2.0</org.egovframe.rte.version></properties>
+          <dependencies><dependency><groupId>org.egovframe.rte</groupId><artifactId>org.egovframe.rte.ptl.mvc</artifactId>
+          <version>${org.egovframe.rte.version}</version></dependency></dependencies></project>''')
+        _,rows = self.report()
+        row = rows[key,'4.2.0']
+        self.assertEqual((row['version_state'],row['latest'],row['line_latest']),('업데이트 있음','4.3.2','4.2.0'))
+        self.assertEqual(row['security'],'보안 자료 미수록')
+        self.assertTrue(row['source_url'].endswith('/4.3.2/'+name+'-4.3.2.pom'))
+        self.assertTrue(row['license_url'].endswith('/4.2.0/'+name+'-4.2.0.pom'))
+        jar = lookup(self.catalog,{'query':name+'-4.2.0.jar'})['result']
+        self.assertEqual((jar['key'],jar['version'],jar['latest']),(key,'4.2.0',row['latest']))
+        self.assertEqual(lookup(self.catalog,{'key':key,'version':'4.3.2'})['result']['version_state'],'최신 일치')
+        self.assertEqual(lookup(self.catalog,{'key':key,'version':'4.2.99'})['result']['version_state'],'배포 미확인')
+        self.assertFalse(self.catalog.metadata('Maven:other:'+name))
+        self.assertTrue(self.catalog.metadata('Maven:org.egovframe.rte:egovframe-rte-ptl-mvc')['latest'].startswith('5.'))
+
     def test_jar_manifest_with_advisory_only_coordinate(self):
         key='Maven:io.opentelemetry.javaagent:opentelemetry-javaagent'
         with ZipFile(self.root/'opentelemetry-javaagent.jar','w') as jar:

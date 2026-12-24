@@ -6,13 +6,15 @@ used as a network input. The scanner reads only the resulting JSON.
 """
 from concurrent.futures import Future, ThreadPoolExecutor
 import json
+import re
 from threading import Lock
 import xml.etree.ElementTree as ET
 
 import public
 import egov
-from audit.java import exclusions, resolve, text, xml
+from audit.java import exclusions, pom_license, resolve, text, xml
 from audit.maven_deps import coordinate, validate
+from audit.versions import number
 
 
 def _seeds(versions, managed):
@@ -173,6 +175,42 @@ class PublicPoms:
                 edge['exclude'] = blocked[:256]
             deps.append(edge)
         return deps[:512], unresolved+max(0,len(deps)-512)
+
+
+def egov4_packages(releases):
+    """The 4.x repository publishes versioned POMs but no maven-metadata.xml."""
+    repository = PublicPoms(512)
+    modules = {}
+    for version in sorted({v for v in releases if re.fullmatch(r'4\.\d+\.\d+', v)}, key=number):
+        gav = 'org.egovframe.rte:org.egovframe.rte.root:'+version
+        root = repository.read(gav)
+        if root is None:
+            raise ValueError('전자정부 표준프레임워크 상위 POM 확인 실패 · '+gav)
+        # Module membership changes between releases. Boot and third-party
+        # modules in the same build do not use these runtime coordinates.
+        artifacts = {(node.text or '').strip().rsplit('/',1)[-1] for node in root.findall('modules/module')}
+        names = ['org.egovframe.rte:'+art for art in sorted(artifacts)
+                 if re.fullmatch(r'org\.egovframe\.rte(?:\.[a-z0-9]+)+',art)]
+        if not names:
+            raise ValueError('전자정부 표준프레임워크 실행환경 모듈 목록 누락 · '+gav)
+        for name in names:
+            modules.setdefault(name,[]).append(version)
+
+    packages = {}
+    with ThreadPoolExecutor(3) as pool:
+        for name, versions in sorted(modules.items()):
+            info = public.release_info(versions,None,egov.url(name,versions[-1]))
+            # PublicPoms verifies the GAV, including inherited group/version.
+            gavs = [name+':'+v for v in versions]
+            for v, doc in zip(versions,pool.map(repository.read,gavs)):
+                if doc is None:
+                    raise ValueError('전자정부 표준프레임워크 모듈 POM 확인 실패 · '+name+':'+v)
+                if license_name := pom_license(doc):
+                    info.setdefault('licenses',{})[v] = {'name':license_name,'url':egov.url(name,v)}
+            if name == 'org.egovframe.rte:org.egovframe.rte.ptl.mvc':
+                info['note'] = '같은 Maven 좌표의 4.x 배포판과 비교했습니다. 5.x에서는 모듈 이름이 egovframe-rte-ptl-mvc로 변경되었습니다.'
+            packages['Maven:'+name] = info
+    return packages
 
 
 def _expand_imports(repository, managed):

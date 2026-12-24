@@ -50,11 +50,12 @@ def add_servers(versions, tags, updates):
                         releases=src['releases'],latest=src['latest'])
         meta['eol_url'] = 'https://endoflife.date/'+slug
         versions['Server:'+server] = meta
-    egov = json.loads(public.fetch(feeds.GH_API+'eGovFramework/egovframe-runtime/releases','egov-releases.json'))
-    releases = [m[1] for r in egov if not r.get('draft') and not r.get('prerelease')
+    runtime = json.loads(public.fetch(feeds.GH_API+'eGovFramework/egovframe-runtime/releases?per_page=100','egov-releases.json'))
+    releases = [m[1] for r in runtime if not r.get('draft') and not r.get('prerelease')
                 if (m:=re.fullmatch(r'v?(\d+\.\d+\.\d+)(?:-final)?',r['tag_name'],re.I))]
     versions['Framework:egovframe'] = public.release_info(releases,None,feeds.EGOV_PAGE,'Apache-2.0',
                                                           'https://github.com/eGovFramework/egovframe-runtime')
+    versions.update(maven_deps.egov4_packages(versions['Framework:egovframe']['releases']))
     # Old releases indexed by date have much larger numeric values (e.g. 20040616).
     coll = versions.get('Maven:commons-collections:commons-collections')
     if coll:
