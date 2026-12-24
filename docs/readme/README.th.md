@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><b>ดาวน์โหลดสำหรับ Windows x64</b></a> ·
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><b>ดาวน์โหลดสำหรับ Windows x64</b></a> ·
   <a href="#เริ่มต้นใช้งาน">เริ่มต้นใช้งาน</a> ·
   <a href="#บรรทัดคำสั่ง">บรรทัดคำสั่ง</a> ·
   <a href="../../GUIDE.md">คู่มือภาษาเกาหลี</a> ·
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#เริ่มต้นใช้งาน"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
   <a href="#ตัวเลือกอื่น-ๆ"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
@@ -69,7 +69,7 @@
 
 <p align="center">
   <img src="../images/walkthrough.webp" alt="วิดีโอสาธิตการสแกนโฟลเดอร์" width="100%"><br>
-  <sub>เลือกโฟลเดอร์ → เริ่มสแกน → เปิดรายงาน · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">ดาวน์โหลดวิดีโอ (MP4, 16 วินาที)</a></sub>
+  <sub>เลือกโฟลเดอร์ → เริ่มสแกน → เปิดรายงาน · <a href="https://github.com/taeyounggwack/offline-oss-audit/raw/main/docs/images/folder-scan.mp4">ดาวน์โหลดวิดีโอ (MP4, 16 วินาที)</a></sub>
 </p>
 
 ## เริ่มต้นใช้งาน
@@ -78,7 +78,7 @@
 
 | Softi CVE OSS Audit v1.0.0 | เริ่มต้นใช้งาน |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | แตกไฟล์ ZIP แล้วเรียกใช้ `OfflineOSSAudit.exe` |
+| [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | ดาวน์โหลด `OfflineOSSAudit.exe` แล้วเรียกใช้ได้เลย |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | เปิดไฟล์ DMG ที่ตรงกับชิปของ Mac ลาก `OfflineOSSAudit.app` ไปไว้ในโฟลเดอร์แอปพลิเคชัน แล้วเปิดแอป |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | แตกไฟล์ เข้าไปที่โฟลเดอร์ `OfflineOSSAudit` แล้วเรียกใช้ `./OfflineOSSAudit` |
 
@@ -88,10 +88,13 @@
 
 ### ตัวเลือกอื่น ๆ
 
-- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — หากต้องการใช้เวอร์ชันเว็บบน Windows ให้แตกไฟล์ ZIP ของเวอร์ชันเว็บทั้งหมด แล้วดับเบิลคลิก `start-web.cmd` คลิก **ออก** เพื่อหยุดเซิร์ฟเวอร์ในเครื่อง อย่าแชร์ URL ในเครื่องกับผู้อื่น เพราะ URL นี้มีคีย์เซสชันอยู่ด้วย
-- หากติดตั้ง Python 3.11 ขึ้นไปแล้ว ให้เรียกใช้ `python webapp.py` ในโฟลเดอร์รากของรีโพซิทอรีหรือในโฟลเดอร์ที่แตกไฟล์ [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) ไว้
-- หากต้องการตรวจสอบเฉพาะเวอร์ชันเซิร์ฟเวอร์ ให้ดาวน์โหลดไฟล์ [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) แล้วเปิดในเบราว์เซอร์ได้เลยโดยไม่ต้องติดตั้งแอป
-- หากต้องการอัปเดตฐานข้อมูลออฟไลน์ ให้เรียกใช้ [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) บนคอมพิวเตอร์อีกเครื่องที่เชื่อมต่ออินเทอร์เน็ต แล้วนำเข้าไฟล์ ZIP ที่ได้ผ่านเมนู **ฐานข้อมูล**
+ดาวน์โหลด [`OfflineOSSAudit-tools.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip) แล้วแตกไฟล์ทั้งหมด
+
+- หากต้องการใช้เวอร์ชันเว็บบน Windows ให้ดับเบิลคลิก `web/start-web.cmd` คลิก **ออก** เพื่อหยุดเซิร์ฟเวอร์ในเครื่อง อย่าแชร์ URL ในเครื่องกับผู้อื่น เพราะ URL นี้มีคีย์เซสชันอยู่ด้วย
+- หากติดตั้ง Python 3.11 ขึ้นไปแล้ว ให้เรียกใช้ `python webapp.py` ในโฟลเดอร์ `web`
+- หากต้องการตรวจสอบเฉพาะเวอร์ชันของเซิร์ฟเวอร์ ให้เปิด `servers.html` ในเบราว์เซอร์
+- หากต้องการอัปเดตฐานข้อมูลออฟไลน์ ให้เรียกใช้ `update/update.cmd` บนคอมพิวเตอร์อีกเครื่องที่เชื่อมต่ออินเทอร์เน็ต แล้วนำเข้าไฟล์ ZIP ที่ได้ผ่านเมนู **ฐานข้อมูล**
+- โฟลเดอร์ `catalog/` มีไฟล์ ZIP ของฐานข้อมูลที่มาพร้อมแอปและไฟล์ `.sha256` สำหรับตรวจสอบความถูกต้อง
 
 ## ตัวอย่างหน้าจอ
 
@@ -108,7 +111,7 @@
 
 ## บรรทัดคำสั่ง
 
-เรียกใช้คำสั่งเหล่านี้จากโฟลเดอร์หลักของแพ็กเกจเว็บสำหรับ Windows หรือโฟลเดอร์รากของคลังซอร์สโค้ด
+เรียกใช้คำสั่งเหล่านี้จากโฟลเดอร์ `web` หรือโฟลเดอร์รากของคลังซอร์สโค้ด
 
 ```powershell
 .\check.cmd "C:\work\sample"

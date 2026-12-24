@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><b>下载 Windows x64 版</b></a> ·
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><b>下载 Windows x64 版</b></a> ·
   <a href="#快速上手">快速上手</a> ·
   <a href="#命令行">命令行</a> ·
   <a href="../../GUIDE.md">使用指南（韩文）</a> ·
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#快速上手"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
   <a href="#其他使用方式"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
@@ -69,7 +69,7 @@
 
 <p align="center">
   <img src="../images/walkthrough.webp" alt="文件夹扫描演示" width="100%"><br>
-  <sub>选择文件夹 → 开始扫描 → 打开报告 · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">下载视频 (MP4, 16 秒)</a></sub>
+  <sub>选择文件夹 → 开始扫描 → 打开报告 · <a href="https://github.com/taeyounggwack/offline-oss-audit/raw/main/docs/images/folder-scan.mp4">下载视频 (MP4, 16 秒)</a></sub>
 </p>
 
 ## 快速上手
@@ -78,7 +78,7 @@
 
 | Softi CVE OSS Audit v1.0.0 | 快速上手 |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | 从 ZIP 压缩包中解压并运行 `OfflineOSSAudit.exe`。 |
+| [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | 下载 `OfflineOSSAudit.exe` 后直接运行。 |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | 打开适合你 Mac 芯片的 DMG 文件，将 `OfflineOSSAudit.app` 拖到“应用程序”文件夹中，然后启动应用。 |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | 解压后进入 `OfflineOSSAudit` 目录，运行 `./OfflineOSSAudit`。 |
 
@@ -88,10 +88,13 @@
 
 ### 其他使用方式
 
-- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — 如需在 Windows 上使用浏览器版，请完整解压网页版 ZIP 文件，双击 `start-web.cmd`。 点击 **退出**即可停止本地服务器。本地网址中包含会话密钥，请勿分享给他人。
-- 如果已安装 Python 3.11 或更高版本，请在仓库根目录或 [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) 解压后的文件夹中运行 `python webapp.py`。
-- 如果只需检查服务器版本，下载可独立运行的 [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) 文件，用浏览器打开即可。
-- 要更新离线数据库，请在另一台可联网的电脑上运行 [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)，然后在 **数据库更新**页面导入生成的 ZIP 文件。
+下载 [`OfflineOSSAudit-tools.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip) 并解压全部文件。
+
+- 如需在 Windows 上使用浏览器版，请双击 `web/start-web.cmd`。 点击 **退出**即可停止本地服务器。本地网址中包含会话密钥，请勿分享给他人。
+- 如果已安装 Python 3.11 或更高版本，请在 `web` 文件夹中运行 `python webapp.py`。
+- 如果只需检查服务器版本，请用浏览器打开 `servers.html`。
+- 要更新离线数据库，请在另一台可联网的电脑上运行 `update/update.cmd`，然后在 **数据库更新**页面导入生成的 ZIP 文件。
+- `catalog/` 文件夹中有应用自带的数据库 ZIP 压缩包和对应的 `.sha256` 校验文件。
 
 ## 应用界面
 
@@ -108,7 +111,7 @@
 
 ## 命令行
 
-请在 Windows 网页版的解压目录或源代码仓库的根目录下运行以下命令。
+请在 `web` 文件夹或源代码仓库的根目录下运行以下命令。
 
 ```powershell
 .\check.cmd "C:\work\sample"

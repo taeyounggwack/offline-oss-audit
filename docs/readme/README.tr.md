@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><b>Windows x64 için indir</b></a> ·
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><b>Windows x64 için indir</b></a> ·
   <a href="#başlangıç">Başlangıç</a> ·
   <a href="#komut-satırı">Komut satırı</a> ·
   <a href="../../GUIDE.md">Korece kullanım kılavuzu</a> ·
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#başlangıç"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
   <a href="#diğer-seçenekler"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
@@ -69,7 +69,7 @@
 
 <p align="center">
   <img src="../images/walkthrough.webp" alt="Adım adım klasör taraması" width="100%"><br>
-  <sub>Klasör seçin → Taramayı başlatın → Raporu açın · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">Videoyu indir (MP4, 16 sn)</a></sub>
+  <sub>Klasör seçin → Taramayı başlatın → Raporu açın · <a href="https://github.com/taeyounggwack/offline-oss-audit/raw/main/docs/images/folder-scan.mp4">Videoyu indir (MP4, 16 sn)</a></sub>
 </p>
 
 ## Başlangıç
@@ -78,7 +78,7 @@ Masaüstü uygulaması çevrimdışı veritabanını içerir. Ayrıca Python kur
 
 | Softi CVE OSS Audit v1.0.0 | Başlangıç |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | `OfflineOSSAudit.exe` dosyasını ZIP arşivinden çıkarıp çalıştırın. |
+| [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | `OfflineOSSAudit.exe` dosyasını indirip doğrudan çalıştırın. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Mac’inize uygun DMG dosyasını açın, `OfflineOSSAudit.app` dosyasını Uygulamalar klasörüne sürükleyin ve uygulamayı başlatın. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | Arşivi çıkarın, `OfflineOSSAudit` dizinine geçin ve `./OfflineOSSAudit` komutunu çalıştırın. |
 
@@ -88,10 +88,13 @@ Uygulamanın varsayılan dili Korecedir. Küre simgesine tıklayarak 19 dil aras
 
 ### Diğer seçenekler
 
-- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — Windows’ta tarayıcı sürümünü kullanmak için web sürümünün ZIP arşivini tamamen çıkarın ve `start-web.cmd` dosyasına çift tıklayın. Yerel sunucuyu durdurmak için **Çıkış** düğmesine tıklayın. Yerel URL bir oturum anahtarı içerdiği için bu adresi kimseyle paylaşmayın.
-- Python 3.11 veya daha yeni bir sürüm yüklüyse `python webapp.py` komutunu deponun kök dizininde ya da [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) arşivini çıkardığınız klasörde çalıştırın.
-- Yalnızca sunucu sürümlerini denetlemek için bağımsız [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) dosyasını indirip tarayıcınızda açın.
-- Çevrimdışı veritabanını güncellemek için internete bağlı ayrı bir bilgisayarda [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) dosyasını çalıştırın. Ardından **Veritabanı** sekmesinden ZIP arşivini içe aktarın.
+[`OfflineOSSAudit-tools.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip) arşivini indirin ve tüm içeriğini çıkarın.
+
+- Windows’ta tarayıcı sürümünü kullanmak için `web/start-web.cmd` dosyasına çift tıklayın. Yerel sunucuyu durdurmak için **Çıkış** düğmesine tıklayın. Yerel URL bir oturum anahtarı içerdiği için bu adresi kimseyle paylaşmayın.
+- Python 3.11 veya daha yeni bir sürüm yüklüyse `web` klasöründe `python webapp.py` komutunu çalıştırın.
+- Yalnızca sunucu sürümlerini denetlemek için `servers.html` dosyasını tarayıcınızda açın.
+- Çevrimdışı veritabanını güncellemek için internete bağlı ayrı bir bilgisayarda `update/update.cmd` dosyasını çalıştırın. Ardından **Veritabanı** sekmesinden ZIP arşivini içe aktarın.
+- `catalog/` klasöründe uygulamayla birlikte gelen veritabanının ZIP arşivi ve doğrulama için `.sha256` dosyası bulunur.
 
 ## Uygulama ekranları
 
@@ -108,7 +111,7 @@ Uygulamanın varsayılan dili Korecedir. Küre simgesine tıklayarak 19 dil aras
 
 ## Komut satırı
 
-Bu komutları Windows web paketinin veya kaynak kod deposunun kök dizininde çalıştırın.
+Bu komutları `web` klasöründe veya kaynak kod deposunun kök dizininde çalıştırın.
 
 ```powershell
 .\check.cmd "C:\work\sample"

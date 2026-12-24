@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="버전 v1.0.0"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#시작하기"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
   <a href="#다른-실행-방법과-db-갱신"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
@@ -69,7 +69,7 @@
 
 <p align="center">
   <img src="docs/images/walkthrough.webp" alt="폴더를 선택해 검사하고 보고서를 여는 과정" width="100%"><br>
-  <sub>폴더 선택 → 검사 시작 → 보고서 열기 · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">동영상 다운로드 (MP4, 16초)</a></sub>
+  <sub>폴더 선택 → 검사 시작 → 보고서 열기 · <a href="https://github.com/taeyounggwack/offline-oss-audit/raw/main/docs/images/folder-scan.mp4">동영상 다운로드 (MP4, 16초)</a></sub>
 </p>
 
 ## 시작하기
@@ -78,7 +78,7 @@
 
 | Softi CVE OSS Audit v1.0.0 | 시작하기 |
 | --- | --- |
-| Windows x64 · [EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) / [ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | 서명된 `OfflineOSSAudit.exe` 하나로 실행됩니다. ZIP을 받았다면 먼저 압축을 풀어 주세요. |
+| [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | 서명된 `OfflineOSSAudit.exe`를 내려받아 실행하세요. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Mac의 칩에 맞는 DMG 파일을 열고 `OfflineOSSAudit.app`을 응용 프로그램 폴더로 끌어 놓은 뒤 실행하세요. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | 압축을 풀고 `OfflineOSSAudit` 폴더에서 `./OfflineOSSAudit`를 실행하세요. |
 
@@ -88,10 +88,15 @@
 
 ### 다른 실행 방법과 DB 갱신
 
-- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — 브라우저에서 사용하려면 Windows 웹 버전 ZIP을 모두 풀고 `start-web.cmd`를 더블클릭하세요. **종료**를 누르면 로컬 서버가 종료됩니다. 접속 키가 포함된 로컬 주소는 공유하지 마세요.
-- Python 3.11 이상이 설치되어 있다면 저장소의 루트 폴더나 [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)을 푼 폴더에서 `python webapp.py`를 실행하세요.
-- 서버 버전만 확인하려면 [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)을 내려받아 브라우저에서 여세요.
-- 인터넷에 연결된 별도 PC에서 갱신기의 [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)를 실행한 뒤, 검사할 PC의 [**DB 업데이트**](GUIDE.md#zip으로-반입하기)에서 생성된 ZIP을 가져오세요.
+웹 버전이나 DB 갱신기가 필요하면 [**추가 도구 ZIP**](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip)을 내려받아 압축을 풀어 주세요. 데스크톱 앱으로 검사할 때는 이 파일을 따로 받을 필요가 없습니다.
+
+| 용도 | 실행 방법 |
+| --- | --- |
+| 웹 버전 | Windows x64에서는 `web/start-web.cmd`를 더블클릭하세요. Python 3.11 이상이 있다면 `web` 폴더에서 `python webapp.py`를 실행해도 됩니다. |
+| 서버 버전 점검 | `servers.html`을 브라우저에서 여세요. |
+| DB 갱신 | 인터넷에 연결된 PC에서 `update/update.cmd`를 실행한 뒤 검사 PC의 [**DB 업데이트**](GUIDE.md#zip으로-반입하기)에서 생성된 ZIP을 가져오세요. 배포 시점의 DB ZIP과 SHA-256 확인 파일은 `catalog` 폴더에 있습니다. |
+
+웹 버전의 로컬 주소에는 접속 키가 포함되어 있으니 공유하지 마세요. 사용을 마치면 **종료**를 눌러 로컬 서버를 끄세요.
 
 ## 검사 화면
 
@@ -108,7 +113,7 @@
 
 ## 명령행
 
-아래 명령은 Windows 웹 버전이나 소스 코드의 루트 폴더에서 실행하세요.
+아래 명령은 추가 도구의 `web` 폴더나 소스 코드의 루트 폴더에서 실행하세요.
 
 ```powershell
 .\check.cmd "C:\work\sample"

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><b>Windows x64 版をダウンロード</b></a> ·
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><b>Windows x64 版をダウンロード</b></a> ·
   <a href="#はじめに">はじめに</a> ·
   <a href="#コマンドライン">コマンドライン</a> ·
   <a href="../../GUIDE.md">使い方ガイド（韓国語）</a> ·
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#はじめに"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
   <a href="#その他の使い方"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
@@ -69,7 +69,7 @@
 
 <p align="center">
   <img src="../images/walkthrough.webp" alt="フォルダーのスキャン手順" width="100%"><br>
-  <sub>フォルダーを選択 → スキャンを開始 → レポートを開く · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">動画をダウンロード (MP4, 16秒)</a></sub>
+  <sub>フォルダーを選択 → スキャンを開始 → レポートを開く · <a href="https://github.com/taeyounggwack/offline-oss-audit/raw/main/docs/images/folder-scan.mp4">動画をダウンロード (MP4, 16秒)</a></sub>
 </p>
 
 ## はじめに
@@ -78,7 +78,7 @@
 
 | Softi CVE OSS Audit v1.0.0 | はじめに |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | ZIP から `OfflineOSSAudit.exe` を取り出して実行します。 |
+| [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | `OfflineOSSAudit.exe` をダウンロードして、そのまま実行します。 |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | お使いの Mac に合った DMG を開き、`OfflineOSSAudit.app` を「アプリケーション」にドラッグして起動します。 |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | アーカイブを展開し、`OfflineOSSAudit` ディレクトリで `./OfflineOSSAudit` を実行します。 |
 
@@ -88,10 +88,13 @@
 
 ### その他の使い方
 
-- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — Windows でブラウザー版を使うには、Web 版の ZIP をすべて展開し、`start-web.cmd` をダブルクリックします。 **終了**をクリックするとローカルサーバーが停止します。ローカルURLにはセッションキーが含まれるため、他の人と共有しないでください。
-- Python 3.11 以降がインストールされている場合は、リポジトリのルートまたは [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) を展開したフォルダーで `python webapp.py` を実行します。
-- サーバーのバージョンだけを確認する場合は、単体で動作する [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) をダウンロードし、ブラウザーで開きます。
-- オフラインデータベースを更新するには、インターネットに接続できる別のPCで [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) を実行し、生成されたZIPファイルを **DB 更新**から取り込みます。
+[`OfflineOSSAudit-tools.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip) をダウンロードし、すべてのファイルを展開します。
+
+- Windows でブラウザー版を使うには、`web/start-web.cmd` をダブルクリックします。 **終了**をクリックするとローカルサーバーが停止します。ローカルURLにはセッションキーが含まれるため、他の人と共有しないでください。
+- Python 3.11 以降がインストールされている場合は、`web` フォルダーで `python webapp.py` を実行します。
+- サーバーのバージョンだけを確認する場合は、`servers.html` をブラウザーで開きます。
+- オフラインデータベースを更新するには、インターネットに接続できる別のPCで `update/update.cmd` を実行し、生成されたZIPファイルを **DB 更新**から取り込みます。
+- `catalog/` には、付属データベースの ZIP ファイルと検証用の `.sha256` ファイルが入っています。
 
 ## アプリの画面
 
@@ -108,7 +111,7 @@
 
 ## コマンドライン
 
-以下のコマンドは Windows 用 Web 版の展開先またはソースリポジトリのルートで実行します。
+以下のコマンドは `web` フォルダーまたはソースリポジトリのルートで実行します。
 
 ```powershell
 .\check.cmd "C:\work\sample"

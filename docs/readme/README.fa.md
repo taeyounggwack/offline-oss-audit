@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><b>دانلود برای Windows x64</b></a> ·
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><b>دانلود برای Windows x64</b></a> ·
   <a href="#شروع-کار">شروع کار</a> ·
   <a href="#خط-فرمان">خط فرمان</a> ·
   <a href="../../GUIDE.md">راهنما به زبان کره‌ای</a> ·
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#شروع-کار"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
   <a href="#گزینههای-دیگر"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
@@ -69,7 +69,7 @@
 
 <p align="center">
   <img src="../images/walkthrough.webp" alt="آموزش گام‌به‌گام بررسی پوشه" width="100%"><br>
-  <sub>انتخاب پوشه ← شروع بررسی ← باز کردن گزارش · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">دانلود ویدئو (MP4, ۱۶ ثانیه)</a></sub>
+  <sub>انتخاب پوشه ← شروع بررسی ← باز کردن گزارش · <a href="https://github.com/taeyounggwack/offline-oss-audit/raw/main/docs/images/folder-scan.mp4">دانلود ویدئو (MP4, ۱۶ ثانیه)</a></sub>
 </p>
 
 ## شروع کار
@@ -78,7 +78,7 @@
 
 | Softi CVE OSS Audit v1.0.0 | شروع کار |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | فایل `OfflineOSSAudit.exe` را از ZIP استخراج و اجرا کنید. |
+| [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | فایل `OfflineOSSAudit.exe` را دانلود و مستقیماً اجرا کنید. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | فایل DMG مناسب مک خود را باز کنید، `OfflineOSSAudit.app` را به پوشهٔ Applications بکشید و برنامه را اجرا کنید. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | فایل فشرده را استخراج کنید، به پوشهٔ `OfflineOSSAudit` بروید و `./OfflineOSSAudit` را اجرا کنید. |
 
@@ -88,10 +88,13 @@
 
 ### گزینه‌های دیگر
 
-- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — برای استفاده از نسخهٔ وب در ویندوز، همهٔ محتوای فایل ZIP این نسخه را استخراج کنید و روی `start-web.cmd` دوبار کلیک کنید. برای توقف سرور محلی، روی **خروج** کلیک کنید. نشانی محلی را با دیگران به اشتراک نگذارید، چون حاوی کلید نشست است.
-- اگر Python 3.11 یا نسخه‌ای جدیدتر نصب است، دستور `python webapp.py` را در پوشهٔ اصلی مخزن یا در پوشه‌ای که محتویات [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) را در آن استخراج کرده‌اید اجرا کنید.
-- اگر فقط می‌خواهید نسخهٔ سرورها را بررسی کنید، فایل مستقل [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) را دانلود کنید و در مرورگر باز کنید.
-- برای به‌روزرسانی پایگاه دادهٔ آفلاین، [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) را روی رایانهٔ دیگری که به اینترنت متصل است اجرا کنید. سپس فایل ZIP را از طریق زبانهٔ **پایگاه داده** وارد کنید.
+[`OfflineOSSAudit-tools.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip) را دانلود کنید و همهٔ محتویات آن را استخراج کنید.
+
+- برای استفاده از نسخهٔ وب در ویندوز، روی `web/start-web.cmd` دوبار کلیک کنید. برای توقف سرور محلی، روی **خروج** کلیک کنید. نشانی محلی را با دیگران به اشتراک نگذارید، چون حاوی کلید نشست است.
+- اگر Python 3.11 یا نسخه‌ای جدیدتر نصب است، دستور `python webapp.py` را در پوشهٔ `web` اجرا کنید.
+- اگر فقط می‌خواهید نسخهٔ سرورها را بررسی کنید، `servers.html` را در مرورگر باز کنید.
+- برای به‌روزرسانی پایگاه دادهٔ آفلاین، `update/update.cmd` را روی رایانهٔ دیگری که به اینترنت متصل است اجرا کنید. سپس فایل ZIP را از طریق زبانهٔ **پایگاه داده** وارد کنید.
+- پوشهٔ `catalog/` شامل فایل ZIP پایگاه دادهٔ همراه برنامه و فایل `.sha256` برای بررسی صحت آن است.
 
 ## نماهایی از برنامه
 
@@ -108,7 +111,7 @@
 
 ## خط فرمان
 
-این دستورها را در پوشهٔ اصلی نسخهٔ وب ویندوز یا ریشهٔ مخزن کد منبع اجرا کنید.
+این دستورها را در پوشهٔ `web` یا ریشهٔ مخزن کد منبع اجرا کنید.
 
 ```powershell
 .\check.cmd "C:\work\sample"

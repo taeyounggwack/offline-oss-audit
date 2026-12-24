@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#getting-started"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
   <a href="#other-options"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
@@ -70,7 +70,7 @@
 
 <p align="center">
   <img src="../images/walkthrough.webp" alt="Folder scan walkthrough" width="100%"><br>
-  <sub>Select a folder → Start the scan → Open the report · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">Download video (MP4, 16 s)</a></sub>
+  <sub>Select a folder → Start the scan → Open the report · <a href="https://github.com/taeyounggwack/offline-oss-audit/raw/main/docs/images/folder-scan.mp4">Download video (MP4, 16 s)</a></sub>
 </p>
 
 ## Getting started
@@ -79,7 +79,7 @@ The desktop app includes the offline database. No separate Python installation o
 
 | Softi CVE OSS Audit v1.0.0 | Getting started |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Extract `OfflineOSSAudit.exe` from the ZIP and run it. |
+| [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | Download `OfflineOSSAudit.exe` and run it directly. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Open the DMG for your Mac, drag `OfflineOSSAudit.app` to Applications and launch it. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | Extract the archive, open the `OfflineOSSAudit` directory and run `./OfflineOSSAudit`. |
 
@@ -89,10 +89,13 @@ On **Folder scan**, click **Select folder**, choose a folder and click **Start s
 
 ### Other options
 
-- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — To use the browser version on Windows, extract the entire web ZIP and double-click `start-web.cmd`. Click **Exit** to stop the local server. Keep the local URL private because it contains a session key.
-- With Python 3.11 or later, run `python webapp.py` from the repository root or the extracted [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) folder.
-- For server versions only, download the standalone [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) file and open it in your browser.
-- To refresh the offline database, run [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) on a separate PC with internet access and import the ZIP using **Database**.
+Download [`OfflineOSSAudit-tools.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip) and extract all the files.
+
+- To use the browser version on Windows, double-click `web/start-web.cmd`. Click **Exit** to stop the local server. Keep the local URL private because it contains a session key.
+- With Python 3.11 or later, run `python webapp.py` from the `web` folder.
+- To check server versions only, open `servers.html` in your browser.
+- To refresh the offline database, run `update/update.cmd` on a separate PC with internet access and import the ZIP using **Database**.
+- The `catalog/` folder contains the bundled database ZIP and its `.sha256` checksum file.
 
 ## Inside the app
 
@@ -109,7 +112,7 @@ On **Folder scan**, click **Select folder**, choose a folder and click **Start s
 
 ## Command line
 
-Run these commands from the root of the Windows web package or the source repository.
+Run these commands from the `web` folder or the root of the source repository.
 
 ```powershell
 .\check.cmd "C:\work\sample"

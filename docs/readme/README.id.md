@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><b>Unduh untuk Windows x64</b></a> ·
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><b>Unduh untuk Windows x64</b></a> ·
   <a href="#mulai-menggunakan-aplikasi">Mulai menggunakan aplikasi</a> ·
   <a href="#baris-perintah">Baris perintah</a> ·
   <a href="../../GUIDE.md">Panduan berbahasa Korea</a> ·
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#mulai-menggunakan-aplikasi"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
   <a href="#pilihan-lain"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
@@ -69,7 +69,7 @@
 
 <p align="center">
   <img src="../images/walkthrough.webp" alt="Video panduan pemindaian folder" width="100%"><br>
-  <sub>Pilih folder → Mulai pemindaian → Buka laporan · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">Unduh video (MP4, 16 detik)</a></sub>
+  <sub>Pilih folder → Mulai pemindaian → Buka laporan · <a href="https://github.com/taeyounggwack/offline-oss-audit/raw/main/docs/images/folder-scan.mp4">Unduh video (MP4, 16 detik)</a></sub>
 </p>
 
 ## Mulai menggunakan aplikasi
@@ -78,7 +78,7 @@ Aplikasi desktop sudah dilengkapi basis data luring. Anda tidak perlu memasang P
 
 | Softi CVE OSS Audit v1.0.0 | Mulai menggunakan aplikasi |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Ekstrak `OfflineOSSAudit.exe` dari ZIP, lalu jalankan. |
+| [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | Unduh `OfflineOSSAudit.exe` dan jalankan langsung. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Buka DMG yang sesuai dengan Mac Anda, seret `OfflineOSSAudit.app` ke folder Aplikasi, lalu buka aplikasi. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | Ekstrak arsip, masuk ke direktori `OfflineOSSAudit`, lalu jalankan `./OfflineOSSAudit`. |
 
@@ -88,10 +88,13 @@ Di halaman **Pindai folder**, klik **Pilih folder**, pilih folder yang ingin dip
 
 ### Pilihan lain
 
-- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — Untuk menggunakan versi web di Windows, ekstrak seluruh isi ZIP versi web, lalu klik dua kali `start-web.cmd`. Klik **Keluar** untuk menghentikan server lokal. Jangan bagikan URL lokal kepada siapa pun karena URL tersebut memuat kunci sesi.
-- Jika Python 3.11 atau versi yang lebih baru sudah terpasang, jalankan `python webapp.py` dari direktori utama repositori atau folder hasil ekstraksi [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest).
-- Jika Anda hanya ingin memeriksa versi server, unduh berkas mandiri [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) dan buka di peramban.
-- Untuk memperbarui basis data luring, jalankan [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) di PC lain yang terhubung ke internet, lalu impor berkas ZIP yang dihasilkan melalui **Basis data**.
+Unduh [`OfflineOSSAudit-tools.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip) dan ekstrak seluruh isinya.
+
+- Untuk menggunakan versi web di Windows, klik dua kali `web/start-web.cmd`. Klik **Keluar** untuk menghentikan server lokal. Jangan bagikan URL lokal kepada siapa pun karena URL tersebut memuat kunci sesi.
+- Jika Python 3.11 atau versi yang lebih baru sudah terpasang, jalankan `python webapp.py` dari folder `web`.
+- Jika Anda hanya ingin memeriksa versi server, buka `servers.html` di peramban.
+- Untuk memperbarui basis data luring, jalankan `update/update.cmd` di PC lain yang terhubung ke internet, lalu impor berkas ZIP yang dihasilkan melalui **Basis data**.
+- Folder `catalog/` berisi berkas ZIP basis data bawaan dan berkas `.sha256` untuk memverifikasinya.
 
 ## Tampilan aplikasi
 
@@ -108,7 +111,7 @@ Di halaman **Pindai folder**, klik **Pilih folder**, pilih folder yang ingin dip
 
 ## Baris perintah
 
-Jalankan perintah ini dari direktori utama paket web Windows atau direktori utama repositori kode sumber.
+Jalankan perintah ini dari folder `web` atau direktori utama repositori kode sumber.
 
 ```powershell
 .\check.cmd "C:\work\sample"

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><b>Télécharger pour Windows x64</b></a> ·
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><b>Télécharger pour Windows x64</b></a> ·
   <a href="#prise-en-main">Prise en main</a> ·
   <a href="#ligne-de-commande">Ligne de commande</a> ·
   <a href="../../GUIDE.md">Guide en coréen</a> ·
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#prise-en-main"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
   <a href="#autres-options"><img src="https://img.shields.io/badge/Python%20%28web%29-3.11%2B-527DCB" alt="Python 3.11+ (web)"></a>
@@ -69,7 +69,7 @@
 
 <p align="center">
   <img src="../images/walkthrough.webp" alt="Analyse d’un dossier pas à pas" width="100%"><br>
-  <sub>Sélectionnez un dossier → Lancez l’analyse → Ouvrez le rapport · <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/folder-scan.mp4">Télécharger la vidéo (MP4, 16 s)</a></sub>
+  <sub>Sélectionnez un dossier → Lancez l’analyse → Ouvrez le rapport · <a href="https://github.com/taeyounggwack/offline-oss-audit/raw/main/docs/images/folder-scan.mp4">Télécharger la vidéo (MP4, 16 s)</a></sub>
 </p>
 
 ## Prise en main
@@ -78,7 +78,7 @@ L’application de bureau inclut la base de données hors ligne. Vous n’avez p
 
 | Softi CVE OSS Audit v1.0.0 | Prise en main |
 | --- | --- |
-| [Windows x64 · ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-windows-x64.zip) | Extrayez `OfflineOSSAudit.exe` de l’archive ZIP et lancez-le. |
+| [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | Téléchargez `OfflineOSSAudit.exe` et lancez-le directement. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Ouvrez le DMG adapté à votre Mac, faites glisser `OfflineOSSAudit.app` dans le dossier Applications et lancez l’application. |
 | [Linux x64 · tar.gz](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz) | Extrayez l’archive, ouvrez le répertoire `OfflineOSSAudit` et exécutez `./OfflineOSSAudit`. |
 
@@ -88,10 +88,13 @@ Dans **Analyse de dossier**, cliquez sur **Choisir un dossier**, choisissez un d
 
 ### Autres options
 
-- [Windows x64 · Web ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/offline-oss-audit-windows-x64.zip) — Pour utiliser la version web sous Windows, extrayez tout le contenu de son archive ZIP et double-cliquez sur `start-web.cmd`. Cliquez sur **Quitter** pour arrêter le serveur local. Ne partagez pas l’URL locale, car elle contient une clé de session.
-- Avec Python 3.11 ou une version ultérieure, exécutez `python webapp.py` à la racine du dépôt ou dans le dossier où vous avez extrait [`web-ui-*.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest).
-- Pour vérifier uniquement les versions des serveurs, téléchargez le fichier autonome [`servers-*.html`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) et ouvrez-le dans votre navigateur.
-- Pour actualiser la base de données hors ligne, exécutez [`update.cmd`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest) sur un autre PC connecté à Internet, puis importez l’archive ZIP via **Base de données**.
+Téléchargez [`OfflineOSSAudit-tools.zip`](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip) et extrayez tout son contenu.
+
+- Pour utiliser la version web sous Windows, double-cliquez sur `web/start-web.cmd`. Cliquez sur **Quitter** pour arrêter le serveur local. Ne partagez pas l’URL locale, car elle contient une clé de session.
+- Avec Python 3.11 ou une version ultérieure, exécutez `python webapp.py` dans le dossier `web`.
+- Pour vérifier uniquement les versions des serveurs, ouvrez `servers.html` dans votre navigateur.
+- Pour actualiser la base de données hors ligne, exécutez `update/update.cmd` sur un autre PC connecté à Internet, puis importez l’archive ZIP via **Base de données**.
+- Le dossier `catalog/` contient l’archive ZIP de la base de données fournie et son fichier de vérification `.sha256`.
 
 ## Aperçu de l’application
 
@@ -108,7 +111,7 @@ Dans **Analyse de dossier**, cliquez sur **Choisir un dossier**, choisissez un d
 
 ## Ligne de commande
 
-Exécutez ces commandes à la racine du dossier de la version web pour Windows ou du dépôt de code source.
+Exécutez ces commandes dans le dossier `web` ou à la racine du dépôt de code source.
 
 ```powershell
 .\check.cmd "C:\work\sample"

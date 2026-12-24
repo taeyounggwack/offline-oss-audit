@@ -2,7 +2,7 @@
 
 프레임워크·라이브러리 취약점 점검기(Softi CVE OSS Audit)는 폴더에서 찾은 라이브러리와 운영 서버 버전을 로컬 DB의 보안 공지, 수정 버전, 지원 종료일과 대조합니다. 검사할 때는 인터넷 연결이 필요 없으며, 결과는 HTML과 JSON으로 저장됩니다.
 
-**[데스크톱 앱과 기준 DB 다운로드](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)** · [개인정보 처리 안내](https://github.com/taeyounggwack/offline-oss-audit/blob/main/PRIVACY.md)
+**[데스크톱 앱 다운로드](https://github.com/taeyounggwack/offline-oss-audit/releases/latest)** · [추가 도구 ZIP 다운로드](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip) · [개인정보 처리 안내](https://github.com/taeyounggwack/offline-oss-audit/blob/main/PRIVACY.md)
 
 **개인 비상업용으로만 무료로 사용할 수 있습니다.** 회사·기관·단체의 업무, 유료 점검, 상용 제품 및 서비스에는 사용할 수 없습니다. [개인용 라이선스 전문](LICENSE.txt)과 [제3자 자료 고지](NOTICE.txt)를 확인하세요.
 
@@ -14,7 +14,7 @@
 
 | 환경 | 실행 방법 |
 | --- | --- |
-| Windows x64 | [서명된 단일 EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe)를 내려받아 실행하세요. ZIP을 받았다면 압축을 풀고 `OfflineOSSAudit.exe`만 옮겨도 됩니다. |
+| Windows x64 | [서명된 단일 EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe)를 내려받아 실행하세요. |
 | macOS | Apple Silicon은 `macos-arm64.dmg`, Intel은 `macos-x64.dmg`로 끝나는 파일을 열고 앱을 응용 프로그램으로 옮기세요. Apple 개발자 공증이 없는 앱은 macOS 보안 설정에 따라 실행이 제한될 수 있습니다. |
 | Linux x64 | 그래픽 데스크톱에서 `tar -xzf OfflineOSSAudit-linux-x64.tar.gz`로 풀고 `./OfflineOSSAudit/OfflineOSSAudit`를 실행하세요. 배포판의 그래픽 라이브러리와 글꼴이 필요합니다. |
 
@@ -37,7 +37,7 @@ Windows에서는 기본으로 `dist/desktop/OfflineOSSAudit.exe`와 이 파일 �
 
 ## Windows에서 웹 버전 시작하기
 
-1. `offline-oss-audit-windows-x64.zip`을 쓰기 가능한 새 로컬 폴더에 모두 풉니다. Python 3.11 이상이 이미 설치돼 있다면 `web-ui-날짜.zip` 경량판도 사용할 수 있습니다. 둘 다 추가 패키지나 DB 서버가 필요 없습니다.
+1. [추가 도구 ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip)을 쓰기 가능한 새 로컬 폴더에 모두 풀고 `web` 폴더를 엽니다. Windows x64용 Python이 포함되어 있습니다.
 2. `start-web.cmd`를 더블클릭합니다. 이 PC의 `127.0.0.1`에서만 임시 포트로 서버가 실행되고 기본 브라우저가 열립니다. 창이 열리지 않으면 콘솔에 표시된 주소 전체를 브라우저에 붙여 넣으세요. 이 주소에는 접속 키가 포함되므로 공유하지 마세요.
 3. **폴더 검사**에서 폴더를 고르거나 전체 경로를 붙여 넣습니다. **목록 먼저 확인**을 선택한 뒤 **검사 시작**을 누르면 파일 목록을 만든 후 대기합니다. 운영 서버 후보가 있으면 실제 버전을 입력하고 **버전 검사 시작**을 누르세요. 모르는 버전은 비워 두세요. 서버 주소나 계정 정보는 필요 없습니다.
 4. 진행 중에는 항목별 결과가 표시됩니다. 완료 후 **보고서 열기**를 누르세요. **검사 기록**에서 이전 결과를 다시 열고 HTML로 저장할 수 있습니다. 파일은 `reports\폴더명-검사시각\report.html`에 보관됩니다.
@@ -49,7 +49,7 @@ Windows에서는 기본으로 `dist/desktop/OfflineOSSAudit.exe`와 이 파일 �
 
 **서버 버전** 화면에서 Redis와 Tomcat의 실제 버전을 입력하면 수록된 보안 공지, 수정 버전과 지원 이력을 바로 대조합니다. **서버 추가**에서 다른 제품을 고를 수 있습니다. 직접 입력한 결과는 HTML 보고서로도 남길 수 있습니다. 프로젝트의 Spring Data Redis나 Redis 연결 설정만으로 운영 Redis 버전을 알 수 없으므로 실제 서버 버전을 따로 입력하세요.
 
-Python을 사용할 수 없는 PC에서도 `servers-날짜.html`을 단독으로 열어 서버 버전을 확인할 수 있습니다. 이 파일에는 생성 당시 기준 자료가 포함되며 DB를 바꿔도 기존 HTML은 바뀌지 않습니다. 새 기준을 반영한 서버 전용 HTML은 Python이 있는 PC에서 다음 명령으로 만듭니다.
+추가 도구 ZIP을 풀고 `servers.html`을 브라우저에서 열면 Python이 없는 PC에서도 서버 버전을 확인할 수 있습니다. 이 파일에는 생성 당시 기준 자료가 포함되며 DB를 바꿔도 기존 HTML은 바뀌지 않습니다. 새 기준을 반영한 서버 전용 HTML은 `web` 폴더에서 다음 명령으로 만듭니다.
 
 ```powershell
 .\check.cmd --server-form
@@ -174,7 +174,9 @@ Python을 사용할 수 없는 PC에서도 `servers-날짜.html`을 단독으로
 
 ### ZIP으로 반입하기
 
-1. 인터넷 PC에 Python 3.11 이상을 준비합니다. `online-update-날짜.zip`을 모두 풀고 `update.cmd`를 더블클릭합니다. 소스 배포본이라면 `tools\update.cmd` 또는 `python tools/update.py --zip`을 실행합니다. CVE 전체본의 다운로드와 임시 압축 해제를 위해 수 GB의 여유 공간을 권장합니다. 공개 패키지는 `tools/packages.json`, 추가로 수집할 공개 Maven 버전은 `tools/license-samples.json`에 등록합니다. 갱신기는 등록된 버전과 주요 BOM 및 최신 배포판을 기준으로 Maven Central과 전자정부프레임워크의 공개 POM을 수집합니다. 사내 이름은 넣지 마세요.
+배포 시점의 기준 DB를 다시 적용하려면 [추가 도구 ZIP](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-tools.zip)을 풀고 `catalog` 폴더 안의 ZIP과 `.sha256` 파일을 준비한 뒤 3단계부터 진행하세요. 더 최근 자료를 수집하려면 1단계부터 진행하세요.
+
+1. 인터넷 PC에 Python 3.11 이상을 준비합니다. 추가 도구 ZIP을 풀고 `update\update.cmd`를 더블클릭합니다. 소스 배포본이라면 `tools\update.cmd` 또는 `python tools/update.py --zip`을 실행합니다. CVE 전체본의 다운로드와 임시 압축 해제를 위해 수 GB의 여유 공간을 권장합니다. 공개 패키지는 `tools/packages.json`, 추가로 수집할 공개 Maven 버전은 `tools/license-samples.json`에 등록합니다. 갱신기는 등록된 버전과 주요 BOM 및 최신 배포판을 기준으로 Maven Central과 전자정부프레임워크의 공개 POM을 수집합니다. 사내 이름은 넣지 마세요.
 2. 수집이 끝나면 갱신기의 `catalogs` 아래에 날짜별 폴더, `catalog-날짜.zip`과 `catalog-날짜.zip.sha256`이 생성됩니다. 승인된 절차로 ZIP과 확인 파일을 폐쇄망에 옮기세요.
 3. **DB 업데이트 → ZIP 파일 선택**에서 두 파일을 함께 고르거나 끌어 놓습니다. ZIP만 선택해도 안쪽 파일의 형식과 보안 공지 해시를 검증합니다. SHA-256 확인 파일을 함께 넣으면 ZIP 전체의 전송 오류도 확인합니다. 해시는 배포자 신원을 보증하지 않습니다. 출처를 별도로 확인하세요.
 4. 기준일, 수록 건수와 검증 결과를 확인한 뒤 **DB 적용**을 누릅니다. **이전 수동 등록분도 가져오기**를 선택하면 새 자료에 없는 기존 수동 항목을 함께 보관합니다. 같은 패키지 키나 같은 공지 ID는 새 자료가 우선합니다.
@@ -198,4 +200,4 @@ Python을 사용할 수 없는 PC에서도 `servers-날짜.html`을 단독으로
 
 ## 다른 운영체제
 
-일반 Python 3.11 이상이 있는 PC에서는 웹 배포본이나 소스 배포본에서 `python webapp.py`를 실행하고 `READY` 뒤의 주소를 여세요. 명령행 검사는 `python scan.py "폴더 경로"`로 실행합니다. 검사기는 Python 표준 라이브러리만 사용합니다. 이번 검증 환경은 Windows x64입니다. 자료의 출처와 라이선스는 `NOTICE.txt`를 참조하세요.
+Python 3.11 이상이 있는 PC에서는 추가 도구의 `web` 폴더나 소스 코드의 루트 폴더에서 `python webapp.py`를 실행하고 `READY` 뒤의 주소를 여세요. 명령행 검사는 `python scan.py "폴더 경로"`로 실행합니다. 검사기는 Python 표준 라이브러리만 사용합니다. 자료의 출처와 라이선스는 `NOTICE.txt`를 참조하세요.
