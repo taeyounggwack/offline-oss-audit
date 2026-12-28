@@ -1,6 +1,7 @@
 """Check desktop packaging without installing or running Qt or PyInstaller."""
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -55,3 +56,14 @@ class DesktopBuildTests(unittest.TestCase):
                 self.assertIn('--onedir', args)
                 self.assertEqual(bundle, self.out / 'OfflineOSSAudit')
                 self.assertEqual(exe, bundle / name)
+
+    def test_retry_busy_dmg_and_verify_image(self):
+        success = CompletedProcess([], 0)
+        busy = CompletedProcess([], 1, stderr=b'hdiutil: create failed - Resource busy')
+        with patch.object(build.sys, 'platform', 'darwin'), patch.object(build.time, 'sleep') as sleep, \
+                patch.object(Path, 'symlink_to'), patch.object(build.sys, 'stderr'), \
+                patch.object(build.subprocess, 'run', side_effect=[success, busy, success, success]) as run:
+            path = build.archive(self.out / 'OfflineOSSAudit.app', self.work, 'arm64')
+        self.assertEqual(run.call_args_list[1], run.call_args_list[2])
+        sleep.assert_called_once()
+        run.assert_called_with(['hdiutil', 'verify', path], check=True)

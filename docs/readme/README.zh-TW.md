@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.1-416AFF" alt="Softi CVE OSS Audit"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#快速入門"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,7 +76,7 @@
 
 桌面版內建離線資料庫，無須另外安裝 Python 或開啟瀏覽器。
 
-| Softi CVE OSS Audit v1.0.0 | 快速入門 |
+| Softi CVE OSS Audit v1.0.1 | 快速入門 |
 | --- | --- |
 | [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | 下載 `OfflineOSSAudit.exe` 後直接執行。 |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | 開啟符合 Mac 晶片類型的 DMG 檔案，將 `OfflineOSSAudit.app` 拖到「應用程式」資料夾後開啟。 |

@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.1-416AFF" alt="Softi CVE OSS Audit"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#mulai-menggunakan-aplikasi"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,7 +76,7 @@
 
 Aplikasi desktop sudah dilengkapi basis data luring. Anda tidak perlu memasang Python secara terpisah atau membuka peramban.
 
-| Softi CVE OSS Audit v1.0.0 | Mulai menggunakan aplikasi |
+| Softi CVE OSS Audit v1.0.1 | Mulai menggunakan aplikasi |
 | --- | --- |
 | [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | Unduh `OfflineOSSAudit.exe` dan jalankan langsung. |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | Buka DMG yang sesuai dengan Mac Anda, seret `OfflineOSSAudit.app` ke folder Aplikasi, lalu buka aplikasi. |

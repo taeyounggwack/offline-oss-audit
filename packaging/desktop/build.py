@@ -13,6 +13,7 @@ import sys
 import sysconfig
 import tarfile
 from tempfile import TemporaryDirectory
+import time
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
@@ -22,7 +23,7 @@ PRODUCT = run_path(str(ROOT / 'audit' / '__init__.py'))
 TITLE = PRODUCT['PRODUCT_NAME']
 TITLE_EN = PRODUCT['PRODUCT_NAME_EN']
 VERSION = PRODUCT['__version__']
-CATALOG = ROOT / 'catalogs' / '2026-12-22_174131'
+CATALOG = ROOT / 'catalogs' / '2026-12-22_174132'
 NOTICES = ('LICENSE.txt', 'NOTICE.txt', 'LICENSE-endoflife.txt')
 
 
@@ -184,8 +185,16 @@ def archive(bundle, work, arch):
     volume.mkdir()
     subprocess.run(['ditto', bundle, volume / bundle.name], check=True)
     (volume / 'Applications').symlink_to('/Applications', target_is_directory=True)
-    subprocess.run(['hdiutil', 'create', '-ov', '-format', 'UDZO', '-fs', 'HFS+',
-                    '-volname', TITLE_EN, '-srcfolder', volume, path], check=True)
+    # On hosted Macs the disk image helper can briefly hold the volume busy.
+    for attempt in range(3):
+        result = subprocess.run(['hdiutil', 'create', '-ov', '-format', 'UDZO', '-fs', 'HFS+',
+                                 '-volname', TITLE_EN, '-srcfolder', volume, path], stderr=subprocess.PIPE)
+        if not result.returncode:
+            break
+        sys.stderr.write(result.stderr.decode(errors='replace'))
+        if b'Resource busy' not in result.stderr or attempt == 2:
+            result.check_returncode()
+        time.sleep(5 * (attempt + 1))
     subprocess.run(['hdiutil', 'verify', path], check=True)
     return path
 

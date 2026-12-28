@@ -1,6 +1,7 @@
 """Native window for the existing loopback application. Qt is optional for CLI users."""
 import argparse
 from contextlib import ExitStack
+from datetime import datetime
 from pathlib import Path
 import re
 import shutil
@@ -10,7 +11,7 @@ import threading
 from urllib.parse import unquote, urlsplit
 
 from audit import PRODUCT_NAME as TITLE, PRODUCT_NAME_EN, __version__
-from audit.catalog import Catalog, DATA_FILES, FOLDER_NAME, folders_in, is_link
+from audit.catalog import CATALOG_ERRORS, Catalog, DATA_FILES, folders_in, is_link
 from webapp import Instance, LocalServer, guard
 
 
@@ -21,26 +22,52 @@ REPORT = re.compile(r'/r/[a-zA-Z0-9_-]{38}/report\.html')
 
 
 def seed_catalog(home, source):
-    """Install one verified snapshot atomically, only for an empty catalog library."""
+    """Append a newer bundled snapshot. Catalog's normal selection honors explicit pins."""
     root = home / 'catalogs'
-    if any(is_link(path) for path in (home, root, home / 'reports')):
+    if any(is_link(path) for path in (home, root, home / 'reports', root / 'active.json')):
         raise ValueError('Invalid application data path')
     root.mkdir(parents=True, exist_ok=True)
-    if any(p.name == 'active.json' or FOLDER_NAME.fullmatch(p.name) for p in root.iterdir()):
-        return
-    snapshots = folders_in(source)
-    if not snapshots:
-        raise ValueError('Missing bundled catalog')
-    bundle = snapshots[-1]
-    with TemporaryDirectory(dir=root) as tmp:
-        staged = Path(tmp) / bundle.name
-        staged.mkdir()
-        for name in DATA_FILES:
-            shutil.copyfile(bundle / name, staged / name)
-        Catalog(staged)
+    installed = folders_in(root)
+    try:
+        snapshots = folders_in(source)
+        if not snapshots:
+            raise ValueError('Missing bundled catalog')
+        bundle = snapshots[-1]
         destination = root / bundle.name
-        if not destination.exists() and not is_link(destination):
+        if destination.exists() or is_link(destination):
+            return
+        current = Catalog(directory=root) if installed else None
+        if current and current.folder.name >= bundle.name:
+            return
+        with TemporaryDirectory(dir=root, prefix='.bundle-') as tmp:
+            staged = Path(tmp) / bundle.name
+            staged.mkdir()
+            for name in DATA_FILES:
+                # Release builds ship an empty manual.json. Carry the active user's
+                # entries forward without editing the snapshot used for rollback.
+                origin = current.folder if current and name == 'manual.json' else bundle
+                if is_link(origin / name):
+                    raise ValueError('Invalid catalog file')
+                shutil.copyfile(origin / name, staged / name)
+            candidate = Catalog(staged)
+            if current and current.date == candidate.date and collected_later(current, candidate):
+                return
+            if destination.exists() or is_link(destination):
+                return
             staged.rename(destination)
+    except CATALOG_ERRORS:
+        # Never block access to existing reports or the DB recovery screen.
+        if not installed and not (root / 'active.json').exists():
+            raise
+
+
+def collected_later(current, candidate):
+    """A user's newer same-day export may have a date-only folder name."""
+    try:
+        return (datetime.fromisoformat(current.info['collected']) >
+                datetime.fromisoformat(candidate.info['collected']))
+    except (KeyError, ValueError, TypeError):
+        return False
 
 
 def allowed_resource(url, origin):

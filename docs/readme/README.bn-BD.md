@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.0-416AFF" alt="Softi CVE OSS Audit"></a>
+  <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest"><img src="https://img.shields.io/badge/version-v1.0.1-416AFF" alt="Softi CVE OSS Audit"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe"><img src="https://img.shields.io/badge/Windows-x64-315AC7" alt="Windows x64"></a>
   <a href="#শুরু-করার-পদ্ধতি"><img src="https://img.shields.io/badge/macOS-arm64%20%7C%20x64-475569" alt="macOS arm64 / x64"></a>
   <a href="https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-875000" alt="Linux x64"></a>
@@ -76,7 +76,7 @@
 
 ডেস্কটপ অ্যাপের সঙ্গেই অফলাইন ডেটাবেস থাকে। আলাদা করে Python ইনস্টল করতে বা ব্রাউজার খুলতে হয় না।
 
-| Softi CVE OSS Audit v1.0.0 | শুরু করার পদ্ধতি |
+| Softi CVE OSS Audit v1.0.1 | শুরু করার পদ্ধতি |
 | --- | --- |
 | [Windows x64 · EXE](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit.exe) | `OfflineOSSAudit.exe` ডাউনলোড করে সরাসরি চালান। |
 | macOS · [Apple silicon](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-arm64.dmg) / [Intel](https://github.com/taeyounggwack/offline-oss-audit/releases/latest/download/OfflineOSSAudit-macos-x64.dmg) | আপনার Mac-এর উপযোগী DMG ফাইলটি খুলুন। `OfflineOSSAudit.app` টেনে Applications ফোল্ডারে নিয়ে যান এবং অ্যাপটি চালু করুন। |
